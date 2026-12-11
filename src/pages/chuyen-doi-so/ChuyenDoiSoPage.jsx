@@ -5,7 +5,7 @@ import { CATEGORIES, OVERVIEW, SOFTWARE } from '../../data/chuyenDoiSoData';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, CountUpText, FONT, Pagination, ParticleNetwork, Reveal, SoftwareCard, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
-import { FeaturedNews } from './ChuyenDoiSoNews';
+import { FeaturedNews, TopicNewsBlocks } from './ChuyenDoiSoNews';
 import { DocumentsBlock } from './ChuyenDoiSoDocs';
 import { FeaturedSystems } from './ChuyenDoiSoFeatured';
 
@@ -239,6 +239,9 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
             <div className="relative container mx-auto px-4 max-w-[1100px]">
                 {/* ================= TIN TỨC NỔI BẬT ================= */}
                 <FeaturedNews />
+
+                {/* ================= 2 CHUYÊN MỤC: DOANH NGHIỆP CÔNG NGHỆ SỐ / HỌC TẬP SỐ ================= */}
+                <TopicNewsBlocks />
 
                 {/* ================= HỆ THỐNG TIÊU BIỂU (SLIDE) ================= */}
                 <FeaturedSystems />

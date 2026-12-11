@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, ChevronRight, Clock } from 'lucide-react';
-import { NEWS, getCategory, getSoftware } from '../../data/chuyenDoiSoData';
+import { NEWS, NEWS_TOPICS, getCategory, getSoftware, getTopic } from '../../data/chuyenDoiSoData';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Pagination, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
@@ -71,8 +71,11 @@ const NewsLink = ({ item, className = '', style, children }) => {
 export const FeaturedNews = () => {
     const { base } = useCds();
     const listUrl = `${base}/tin-tuc`;
-    const main = NEWS.find((n) => n.image) || NEWS[0];
-    const rest = NEWS.filter((n) => n !== main).slice(0, 6);
+    // Không lặp lại tin đã hiển thị ở 2 khối chuyên mục bên dưới
+    const topicKeys = new Set(NEWS_TOPICS.flatMap((t) => t.keys));
+    const pool = NEWS.filter((n) => !topicKeys.has(n.key));
+    const main = pool.find((n) => n.image) || pool[0];
+    const rest = pool.filter((n) => n !== main).slice(0, 6);
     const left = rest.slice(0, 4);
     const right = rest.slice(4, 6);
 
@@ -137,6 +140,55 @@ export const FeaturedNews = () => {
     );
 };
 
+/* ===================== 2 khối chuyên mục tin (mỗi khối 50%) ===================== */
+
+const TopicBlock = ({ topic, delay = 0 }) => {
+    const { base } = useCds();
+    const url = `${base}/chuyen-muc/${topic.key}`;
+    const items = NEWS.filter((n) => topic.keys.includes(n.key)).slice(0, 3);
+    const [first, ...rest] = items;
+    return (
+        <Reveal delay={delay} className="flex flex-col min-w-0">
+            <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
+                <h2 className="text-[21px] md:text-[23px] font-semibold leading-snug">
+                    <Link to={url} className="group inline-flex items-center gap-1.5" style={titleGradient}>
+                        {topic.title}
+                        <ChevronRight size={22} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                    </Link>
+                </h2>
+            </div>
+            {first && (
+                <NewsLink item={first} className="flex flex-col">
+                    <NewsThumb item={first} medium className="rounded-xl border border-white/10" />
+                    <span className="cds-news-title mt-3 text-[17px] font-semibold leading-snug line-clamp-2 transition-colors" style={{ color: C.text }}>{first.title}</span>
+                    <span className="mt-1.5"><Meta item={first} size={12} /></span>
+                    {first.sapo && <span className="mt-1.5 text-[14px] leading-relaxed line-clamp-2" style={{ color: C.meta }}>{first.sapo}</span>}
+                </NewsLink>
+            )}
+            <div className="mt-2">
+                {rest.map((n) => (
+                    <NewsLink key={n.key} item={n} className="flex items-start gap-3 py-3.5 border-t" style={DIVIDER}>
+                        <NewsThumb item={n} className="w-[34%] shrink-0 rounded-md" />
+                        <span className="flex flex-col min-w-0 gap-1.5">
+                            <span className="cds-news-title font-semibold text-[14px] leading-snug line-clamp-3 transition-colors" style={{ color: C.text }}>{n.title}</span>
+                            <Meta item={n} size={11} />
+                        </span>
+                    </NewsLink>
+                ))}
+            </div>
+        </Reveal>
+    );
+};
+
+export const TopicNewsBlocks = () => (
+    <section className="pt-14" aria-label="Chuyên mục tin">
+        <style>{NEWS_CSS}</style>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {NEWS_TOPICS.map((t, i) => <TopicBlock key={t.key} topic={t} delay={i * 80} />)}
+        </div>
+    </section>
+);
+
 /* ===================== Trang danh sách tin tức chuyển đổi số ===================== */
 
 const NEWS_SIZES = [5, 10, 20];
@@ -144,15 +196,20 @@ const NEWS_SIZES = [5, 10, 20];
 export default function ChuyenDoiSoNewsPage({ mode = 'dark' }) {
     const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
     useSectionFont();
+    const { topic: topicKey } = useParams();
+    const topic = topicKey ? getTopic(topicKey) : null;
+    const list = useMemo(() => (topic ? NEWS.filter((n) => topic.keys.includes(n.key)) : NEWS), [topic]);
     const [page, setPage] = useState(1);
     const [size, setSize] = useState(10);
 
     useEffect(() => {
-        document.title = 'Tin tức chuyển đổi số - Cổng Pháp luật quốc gia';
-    }, []);
+        document.title = `${topic ? topic.title : 'Tin tức chuyển đổi số'} - Cổng Pháp luật quốc gia`;
+        setPage(1);
+    }, [topic]);
     useEffect(() => { window.scrollTo({ top: 0, behavior: page === 1 && size === 10 ? 'auto' : 'smooth' }); }, [page, size]);
 
-    const items = useMemo(() => NEWS.slice((page - 1) * size, page * size), [page, size]);
+    const items = useMemo(() => list.slice((page - 1) * size, page * size), [list, page, size]);
+    if (topicKey && !topic) return <Navigate to={`${base}/tin-tuc`} replace />;
 
     return (
         <CdsTheme.Provider value={{ mode, base }}>
@@ -160,9 +217,11 @@ export default function ChuyenDoiSoNewsPage({ mode = 'dark' }) {
                 <ChuyenDoiSoStyles />
                 <style>{NEWS_CSS}</style>
                 <PageBanner
-                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Tin tức' }]}
-                    title="Tin tức chuyển đổi số"
-                    desc="Tổng hợp tin, bài về chuyển đổi số trong xây dựng và thi hành pháp luật của Bộ, ngành Tư pháp."
+                    crumbs={topic
+                        ? [{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Tin tức', to: `${base}/tin-tuc` }, { label: topic.title }]
+                        : [{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Tin tức' }]}
+                    title={topic ? topic.title : 'Tin tức chuyển đổi số'}
+                    desc={topic ? topic.desc : 'Tổng hợp tin, bài về chuyển đổi số trong xây dựng và thi hành pháp luật của Bộ, ngành Tư pháp.'}
                 />
 
                 <div className="relative container mx-auto px-4 max-w-[1100px] pb-24">
@@ -187,7 +246,7 @@ export default function ChuyenDoiSoNewsPage({ mode = 'dark' }) {
                     <Pagination
                         page={page}
                         pageSize={size}
-                        total={NEWS.length}
+                        total={list.length}
                         sizes={NEWS_SIZES}
                         unit="tin"
                         onPage={setPage}

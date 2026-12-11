@@ -14,6 +14,31 @@ import {
 /* ============================== NGUỒN ============================== */
 
 export const SOURCES = {
+    dcpl0625: {
+        site: 'danchuphapluat.vn', date: '03/06/2025',
+        title: "Cổng Pháp luật quốc gia phải trở thành nền tảng kết nối giữa Nhà nước pháp quyền và người dân trong kỷ nguyên số",
+        url: 'https://danchuphapluat.vn/cong-phap-luat-quoc-gia-phai-tro-thanh-nen-tang-ket-noi-giua-nha-nuoc-phap-quyen-va-nguoi-dan-trong-ky-nguyen-so-6420.html',
+    },
+    lsvnDeAn: {
+        site: 'lsvn.vn', date: '21/10/2026',
+        title: "Bộ Tư pháp triển khai Đề án phát triển Cổng Pháp luật quốc gia giai đoạn 2026 – 2030",
+        url: 'https://lsvn.vn/bo-tu-phap-trien-khai-de-an-phat-trien-cong-phap-luat-quoc-gia-giai-doan-2026-2030-a181206.html',
+    },
+    ndBdhvs: {
+        site: 'nhandan.vn', date: '24/07/2025',
+        title: "Bộ Tư pháp: Triển khai sâu rộng Phong trào “Bình dân học vụ số”",
+        url: 'https://nhandan.vn/bo-tu-phap-trien-khai-sau-rong-phong-trao-binh-dan-hoc-vu-so-post896198.html',
+    },
+    dbndBdhvs: {
+        site: 'daibieunhandan.vn', date: '19/10/2026',
+        title: "Tuyên truyền pháp luật gắn với phong trào “Bình dân học vụ số”",
+        url: 'https://daibieunhandan.vn/tuyen-truyen-phap-luat-gan-voi-phong-trao-binh-dan-hoc-vu-so-10434608.html',
+    },
+    ndPhaLong: {
+        site: 'nhandan.vn', date: '02/07/2026',
+        title: "Đưa pháp luật và “Bình dân học vụ số” đến với đồng bào biên giới Pha Long",
+        url: 'https://nhandan.vn/dua-phap-luat-va-binh-dan-hoc-vu-so-den-voi-dong-bao-bien-gioi-pha-long-post972885.html',
+    },
     dcpl1025: {
         site: 'danchuphapluat.vn', date: '27/10/2025',
         title: 'Hoạt động ứng dụng công nghệ thông tin, chuyển đổi số tại Bộ, ngành Tư pháp – Thực trạng và định hướng phát triển trong kỷ nguyên mới',
@@ -721,6 +746,7 @@ export const SITE_NAMES = {
     'vietnamplus.vn': 'VietnamPlus',
     'viettimes.vn': 'VietTimes',
     'sggp.org.vn': 'Báo Sài Gòn Giải Phóng',
+    'nhandan.vn': 'Báo Nhân Dân',
 };
 
 // Nguồn là văn bản pháp luật hoặc trang giới thiệu hệ thống, không phải tin bài
@@ -728,6 +754,11 @@ export const SITE_NAMES = {
 const NEWS_EXCLUDE = new Set(['dataMoj', 'luatHt', 'thads0113', 'vbpl', 'nd52', 'lvn2626', 'lvn35', 'aipl', 'dcpl2023gdbd']);
 // Tóm lược nội dung (biên tập lại, không sao chép nguyên văn) và ảnh đại diện của bài gốc
 export const NEWS_CONTENT = {
+    dcpl0625: { image: "https://danchuphapluat.vn/stores/news_dataimages/2025/062025/03/01/in_social/026-bo-tuong-kl220250603013040.png?v=2.720260907143942", sapo: "Chiều 02/6, Bộ trưởng Nguyễn Hải Ninh chủ trì buổi làm việc với các đơn vị về hoàn thiện Cổng Pháp luật quốc gia; Thứ trưởng Nguyễn Thanh Tịnh đồng chủ trì.", points: ["Với các doanh nghiệp công nghệ mong muốn hợp tác, Bộ Tư pháp sẽ đưa ra các “bài toán mở” về dịch vụ, yêu cầu kỹ thuật và kinh phí, trên tinh thần minh bạch, hiệu quả.", "Cơ chế định mức, đơn giá có thể được xây dựng linh hoạt, cập nhật hằng năm theo hiệu quả vận hành thực tế.", "Mô hình hợp tác công – tư tiếp tục được phát huy trên nguyên tắc rõ ràng, hài hòa lợi ích giữa khu vực công và tư, minh bạch trách nhiệm và chi phí."] },
+    lsvnDeAn: { image: "http://img.lsvn.vn/resize/862qvqci5hp4spWhLQdwDg2/upload/2026/10/21/doi-moi-manh-me-cong-tac-pho-bien-giao-duc-phap-luat-tren-moi-truong-so-2264-10024915.jpg", sapo: "Ngày 20/10/2026, Bộ trưởng Bộ Tư pháp ký Quyết định số 2285/QĐ-BTP ban hành Kế hoạch triển khai Đề án “Phát triển Cổng Pháp luật quốc gia giai đoạn 2026 – 2030”.", points: ["Kế hoạch xác định 6 nhóm nhiệm vụ, giải pháp, triển khai theo hai giai đoạn.", "Từ năm 2027 đến năm 2030, Bộ Tư pháp thúc đẩy hợp tác phát triển các sản phẩm, dịch vụ ứng dụng công nghệ số, khai thác dữ liệu và trí tuệ nhân tạo phục vụ nhu cầu của xã hội trong lĩnh vực xây dựng, thi hành pháp luật.", "Bộ Tư pháp tăng cường hợp tác, thu hút cá nhân, cơ quan, tổ chức, doanh nghiệp tham gia cung cấp, phát triển sản phẩm, dịch vụ ứng dụng công nghệ số trong lĩnh vực pháp luật."] },
+    ndBdhvs: { image: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-DGVXsdcMNSAR4cJbWyx-FCoqoBIYryjD5c5BawCpvoIjmazFDnuVqBulG_K2WR9Slz6zV7omNGBApAQlI2YRqA/cna-bo-truc-tuyen-1082.jpg.webp", sapo: "Bộ Tư pháp ban hành Kế hoạch thực hiện Phong trào “Bình dân học vụ số” nhằm nâng cao nhận thức và hành động về vai trò của chuyển đổi số trong bộ, ngành tư pháp.", points: ["Mục tiêu đến năm 2026, 100% công chức, viên chức và người lao động thuộc Bộ có hiểu biết về chuyển đổi số, kiến thức, kỹ năng số; 80% tham gia các khóa đào tạo do Bộ phát động trên Nền tảng học trực tuyến “Bình dân học vụ số”.", "Kế hoạch yêu cầu lồng ghép nội dung phổ biến, giáo dục pháp luật vào phong trào “học tập số”.", "Xây dựng bộ tài liệu truyền thông (infographic, video clip, tài liệu hỏi đáp) phục vụ phổ biến kiến thức pháp luật và kỹ năng số."] },
+    dbndBdhvs: { image: "https://dbnd.1cdn.vn/thumbs/1200x630/2026/10/18/file_000000004a108206b060d688d7113596.png", sapo: "Bộ đội Biên phòng tỉnh Lào Cai phối hợp với UBND xã Bát Xát tổ chức hội nghị tuyên truyền phong trào “Bình dân học vụ số”, phổ biến, giáo dục pháp luật và thông tin đối ngoại năm 2026, thu hút 400 đại biểu tham dự.", points: ["Đại biểu được phổ biến nội dung 3 văn kiện pháp lý về biên giới đất liền Việt Nam – Trung Quốc.", "Người dân được hướng dẫn thực hành bán hàng, sản xuất video trên nền tảng số.", "Nội dung tuyên truyền chú trọng kỹ năng nhận diện thông tin xấu, độc trên không gian mạng và cảnh giác trước thủ đoạn lừa đảo trực tuyến."] },
+    ndPhaLong: { image: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-HR-Vx6ud9cs41GODlKwgFrff0KuI0wIuKwUu8zTN5p-dLrlVWNnF8WidOn98E98eQ/pha-long2.jpg.webp", sapo: "Trong hai ngày 30/6 và 1/7, Bộ đội Biên phòng tỉnh Lào Cai phối hợp Sở Tư pháp và Sở Văn hóa, Thể thao và Du lịch tổ chức tuyên truyền pháp luật, thông tin đối ngoại và Phong trào “Bình dân học vụ số” cho cán bộ, nhân dân xã biên giới Pha Long.", points: ["Các Đồn Biên phòng Pha Long và Tả Gia Khâu phối hợp với chính quyền địa phương vận động đông đảo nhân dân các dân tộc tham gia.", "Địa bàn biên giới có địa hình rộng, dân cư phân tán, điều kiện tiếp cận thông tin còn hạn chế.", "Lực lượng biên phòng đổi mới nội dung, đa dạng hình thức tuyên truyền, bám sát phong tục, tập quán từng khu vực."] },
     dbnd1130: { image: "https://dbnd.1cdn.vn/thumbs/1200x630/2026/11/30/1795881078674_6693587633655878866_g6454210391152977063_4279c19591aaa82528999a1bd1a58ad5-50ac1c0421d2248d524f1d97737590d3.jpg", sapo: "Bộ Tư pháp hoàn thành toàn bộ nhiệm vụ trong Chiến dịch 100 ngày xử lý điểm nghẽn chuyển đổi số, nhiều nhiệm vụ về đích trước hạn; dữ liệu sau khi làm sạch được đưa vào phục vụ thực tiễn, giảm thời gian và chi phí cho người dân, doanh nghiệp.", points: ["Theo Báo cáo số 160/BC-CNTT ngày 27/11/2026, đến ngày 26/11/2026 Bộ hoàn thành 21/21 nhiệm vụ Trung ương giao (67% trước hạn) và 28/28 nhiệm vụ nội bộ (79% trước hạn).","Công tác chỉ đạo bám sát nguyên tắc “6 rõ”: rõ người, rõ việc, rõ trách nhiệm, rõ thẩm quyền, rõ thời gian, rõ kết quả; tiến độ được giám sát qua 10 phiên họp liên tiếp.","Hoàn thành 2/2 nhiệm vụ hoàn thiện thể chế; nhiệm vụ rà soát quy định mâu thuẫn, chồng chéo, cản trở chuyển đổi số về đích sớm 2 tháng."] },
     lsvn1130: { image: "http://img.lsvn.vn/resize/C1MObpz_eHzNshcIvrrmdw2/upload/2026/11/30/images-11024405.jpg", sapo: "Theo báo cáo tổng kết của Cục Công nghệ thông tin, đến hết ngày 26/11/2026 Bộ Tư pháp đã hoàn thành toàn bộ mục tiêu của Kế hoạch hành động 100 ngày xử lý điểm nghẽn về chuyển đổi số.", points: ["21/21 nhiệm vụ được theo dõi trên hệ thống của Văn phòng Trung ương Đảng đã hoàn thành: 14 nhiệm vụ trước hạn, 7 nhiệm vụ đúng hạn.","Phong trào thi đua cao điểm được phát động theo Quyết định số 1858/QĐ-BTP ngày 09/8/2026; tiến độ được rà soát tại 10 phiên họp Ban Chỉ đạo 57 của Bộ (Phiên XI – XX).","Hoàn thành 7/7 nhiệm vụ về dữ liệu số và 5/5 nhiệm vụ về hạ tầng số; ban hành Khung kiến trúc dữ liệu, Khung quản trị dữ liệu và Từ điển dữ liệu dùng chung phiên bản 1.0."] },
     moj1128: { image: "https://portalmedia.moj.gov.vn/api/v1/images/2-01a222ba0dba7d1798d4e91812aab217.jpg?width=1200&format=jpg&quality=90", sapo: "Bộ Tư pháp hoàn thành 100% nhiệm vụ trong Chiến dịch 100 ngày xử lý điểm nghẽn chuyển đổi số; 67% nhiệm vụ Trung ương giao và 79% nhiệm vụ nội bộ về đích trước thời hạn.", points: ["Bên cạnh tháo gỡ vướng mắc pháp lý và làm sạch hàng trăm triệu bản ghi dữ liệu, trọng tâm của chiến dịch là đưa dữ liệu vào phục vụ đời sống.","Kết quả hướng tới cắt giảm thời gian, chi phí cho người dân và doanh nghiệp."] },
@@ -771,6 +802,7 @@ SOFTWARE.forEach((s) => new Set(s.sources || []).forEach((k) => { (NEWS_REFS[k] 
 
 // Giờ đăng (giờ Việt Nam) lấy từ siêu dữ liệu bài gốc; bài trên Cổng TTĐT Bộ Tư pháp không công bố giờ đăng
 const NEWS_TIMES = {
+    dcpl0625: '16:47', lsvnDeAn: '10:40', ndBdhvs: '22:39', dbndBdhvs: '10:18', ndPhaLong: '13:13',
     dbnd1130: '23:11',
     lsvn1130: '11:24',
     nd1027: '11:31',
@@ -796,6 +828,21 @@ const NEWS_TIMES = {
 };
 
 const toTime = (d, t = '00:00') => { const [dd, mm, yy] = d.split('/').map(Number); const [h, mi] = t.split(':').map(Number); return new Date(yy, mm - 1, dd, h, mi).getTime(); };
+
+// Chuyên mục tin
+export const NEWS_TOPICS = [
+    {
+        key: 'doanh-nghiep-cong-nghe-so', title: 'Đồng hành cùng doanh nghiệp công nghệ số',
+        desc: 'Chính sách, hợp tác công – tư thúc đẩy doanh nghiệp công nghệ số tham gia cung cấp sản phẩm, dịch vụ, tiện ích số trong lĩnh vực pháp luật.',
+        keys: ['lsvnDeAn', 'dcpl0625', 'bpl0531'],
+    },
+    {
+        key: 'hoc-tap-so', title: 'Pháp luật trong phong trào Học tập số',
+        desc: 'Lồng ghép phổ biến, giáo dục pháp luật vào phong trào “Bình dân học vụ số”, “học tập số”.',
+        keys: ['dbndBdhvs', 'ndPhaLong', 'ndBdhvs'],
+    },
+];
+export const getTopic = (key) => NEWS_TOPICS.find((t) => t.key === key);
 
 export const NEWS = (() => {
     const seen = new Set();

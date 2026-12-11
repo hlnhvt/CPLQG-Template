@@ -515,6 +515,7 @@ const AppLayout = () => {
                     <Route path="/chuyen-doi-so/van-ban" element={<ChuyenDoiSoDocsPage />} />
                     <Route path="/chuyen-doi-so/van-ban/:key" element={<ChuyenDoiSoDocDetail />} />
                     <Route path="/chuyen-doi-so/tin-tuc" element={<ChuyenDoiSoNewsPage />} />
+                    <Route path="/chuyen-doi-so/chuyen-muc/:topic" element={<ChuyenDoiSoNewsPage />} />
                     <Route path="/chuyen-doi-so/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail />} />
                     <Route path="/chuyen-doi-so/:slug" element={<ChuyenDoiSoDetailPage />} />
                     <Route path="/chuyen-doi-so-sang" element={<ChuyenDoiSoPage mode="light" />} />
@@ -522,6 +523,7 @@ const AppLayout = () => {
                     <Route path="/chuyen-doi-so-sang/van-ban" element={<ChuyenDoiSoDocsPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/van-ban/:key" element={<ChuyenDoiSoDocDetail mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/tin-tuc" element={<ChuyenDoiSoNewsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/chuyen-muc/:topic" element={<ChuyenDoiSoNewsPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/:slug" element={<ChuyenDoiSoDetailPage mode="light" />} />
                     <Route path="/chuyen-doi-so-can-can" element={<ChuyenDoiSoPage hero="scale" />} />
