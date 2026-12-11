@@ -68,13 +68,13 @@ export const DocumentsBlock = () => {
         <section id="van-ban-phap-luat" className="pt-14 scroll-mt-6" aria-labelledby="cds-docs-title">
             <style>{DOC_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-docs-title" className="text-[28px] md:text-[32px] font-semibold leading-tight">
-                    <Link to={listUrl} className="group inline-flex items-center gap-2" style={titleGradient}>
+                <h2 id="cds-docs-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+                    <Link to={listUrl} className="group inline" style={titleGradient}>
                         Văn bản pháp luật về chuyển đổi số
-                        <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
-                <Link to={listUrl} className="group shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
+                <Link to={listUrl} className="group shrink-0 hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
                     Xem tất cả <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
             </div>
@@ -189,7 +189,7 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
                         </button>
                     )}
                 </label>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo loại văn bản">
+                <div className="cds-chip-scroll flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0" role="group" aria-label="Lọc theo loại văn bản">
                     {TYPE_FILTERS.map((t) => {
                         const on = type === t.key;
                         return (
@@ -221,7 +221,7 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
                         <li key={d.key} className={i ? 'border-t' : ''} style={DIVIDER}>
                             <Reveal delay={(i % 5) * 50}>
                                 <DocLink doc={d} className="flex flex-col sm:flex-row gap-4 sm:gap-6 py-5">
-                                    <DocThumb doc={d} className="w-full sm:w-[220px] shrink-0 aspect-video" />
+                                    <DocThumb doc={d} className="w-full sm:w-[220px] shrink-0 aspect-[16/7] sm:aspect-video" />
                                     <span className="flex flex-col min-w-0 gap-2 sm:py-1">
                                         <span className="text-[13px] font-semibold" style={{ color: C.gold }}>{docName(d)}</span>
                                         <span className="cds-doc-title text-[18px] md:text-[19px] font-semibold leading-snug transition-colors" style={{ color: C.text }}>{d.title}</span>
@@ -263,8 +263,8 @@ const TextViewer = ({ url }) => {
                 if (/^[A-ZÀ-Ỹ\s,]{6,}$/.test(p)) return <p key={i} className="text-center font-bold text-[16px]">{p}</p>;
                 if (/^Mục \d+/.test(p)) return <p key={i} className="mt-4 text-center font-bold text-[16px]">{p}</p>;
                 if (/^Điều \d+\./.test(p)) return <p key={i} className="mt-4 font-bold text-[16px]">{p}</p>;
-                if (/^(Căn cứ|Theo đề nghị)/.test(p)) return <p key={i} className="mt-1.5 italic text-[16px] leading-[1.7] text-justify indent-8">{p}</p>;
-                return <p key={i} className="mt-2 text-[16px] leading-[1.7] text-justify indent-8">{p}</p>;
+                if (/^(Căn cứ|Theo đề nghị)/.test(p)) return <p key={i} className="mt-1.5 italic text-[16px] leading-[1.7] sm:text-justify indent-8">{p}</p>;
+                return <p key={i} className="mt-2 text-[16px] leading-[1.7] sm:text-justify indent-8">{p}</p>;
             })}
         </div>
     );
@@ -292,7 +292,21 @@ const PdfViewer = ({ files, title }) => {
                     ))}
                 </div>
             )}
-            <div className="cds-keep rounded-xl overflow-hidden border border-white/10 bg-[#525659] shadow-[0_20px_50px_-30px_rgba(0,0,0,0.7)]">
+            {/* Điện thoại: nhiều trình duyệt không hiển thị PDF nhúng, mở bằng nút */}
+            <a
+                href={f.url}
+                target="_blank"
+                rel="noreferrer"
+                className="md:hidden flex items-center justify-between gap-3 rounded-xl border px-4 py-4"
+                style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
+            >
+                <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold" style={{ color: C.text }}>{f.label === 'Toàn văn' ? 'Mở toàn văn' : `Mở ${f.label}`}</span>
+                    <span className="block mt-0.5 text-[13px]" style={{ color: C.meta }}>Tệp PDF Công báo điện tử Chính phủ</span>
+                </span>
+                <span className="shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold" style={{ background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440' }}>Xem PDF</span>
+            </a>
+            <div className="hidden md:block cds-keep rounded-xl overflow-hidden border border-white/10 bg-[#525659] shadow-[0_20px_50px_-30px_rgba(0,0,0,0.7)]">
                 <iframe key={f.url} src={`${f.url}#view=FitH`} title={`${title} – ${f.label}`} className="block w-full h-[85vh] min-h-[560px]" />
             </div>
         </div>

@@ -120,7 +120,7 @@ const ScrollNavButton = () => {
             type="button"
             onClick={go}
             aria-label={down ? 'Di chuyển xuống khối hệ thống tiêu biểu' : 'Di chuyển lên đầu trang'}
-            className={`cds-scroll-btn group fixed left-1/2 bottom-3 z-[90] flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md pl-4 pr-1 py-1 text-[12.5px] text-white/70 transition-all duration-500 hover:text-white hover:bg-white/[0.1] hover:border-white/30 ${ready ? 'opacity-80 hover:opacity-100' : 'opacity-0 translate-y-3 pointer-events-none'}`}
+            className={`cds-scroll-btn group fixed left-1/2 bottom-3 z-[90] hidden md:flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md pl-4 pr-1 py-1 text-[12.5px] text-white/70 transition-all duration-500 hover:text-white hover:bg-white/[0.1] hover:border-white/30 ${ready ? 'opacity-80 hover:opacity-100' : 'opacity-0 translate-y-3 pointer-events-none'}`}
             style={{ translate: '-50% 0', fontFamily: FONT }}
         >
             <span className="relative h-[18px] overflow-hidden min-w-[132px] text-left">
@@ -225,7 +225,7 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                                     trong Xây dựng và Thi hành pháp luật
                                 </span>
                             </h1>
-                            <p className="text-[17px] leading-[1.7] mt-[clamp(12px,2vh,20px)] text-justify cds-in" style={{ color: C.text, animationDelay: '120ms', textWrap: 'pretty' }}>
+                            <p className="text-[17px] leading-[1.7] mt-[clamp(12px,2vh,20px)] sm:text-justify cds-in" style={{ color: C.text, animationDelay: '120ms', textWrap: 'pretty' }}>
                                 Đẩy mạnh ứng dụng công nghệ số trong xây dựng và tổ chức thi hành pháp luật; các hệ thống thông tin, cơ sở dữ liệu của Ngành được triển khai đồng bộ, kết nối thông suốt từ Trung ương đến địa phương, phục vụ người dân, doanh nghiệp ngày càng tốt hơn.
                             </p>
                             <CycleLink to={`${base}/gioi-thieu`} />
@@ -238,8 +238,8 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                     {/* ================= SỐ LIỆU (hiển thị ngay khi mở trang) ================= */}
                     <div className="relative grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/[0.08] overflow-hidden backdrop-blur-md mt-4 cds-in" style={{ background: 'var(--cds-panel)', animationDelay: '240ms' }}>
                         {OVERVIEW.map((o, i) => (
-                            <div key={o.label} className={`flex items-center gap-3 px-5 py-4 ${i % 2 ? 'border-l border-white/[0.07]' : ''} ${i >= 2 ? 'border-t lg:border-t-0 border-white/[0.07]' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
-                                <CountUpText value={o.value} className="text-[24px] md:text-[26px] font-bold leading-none whitespace-nowrap" style={{ color: C.gold }} />
+                            <div key={o.label} className={`flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-3 px-4 py-3.5 sm:px-5 sm:py-4 ${i % 2 ? 'border-l border-white/[0.07]' : ''} ${i >= 2 ? 'border-t lg:border-t-0 border-white/[0.07]' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
+                                <CountUpText value={o.value} className="text-[22px] sm:text-[24px] md:text-[26px] font-bold leading-none whitespace-nowrap" style={{ color: C.gold }} />
                                 <span className="text-[12.5px] leading-snug" style={{ color: C.meta }}>{o.label}</span>
                             </div>
                         ))}

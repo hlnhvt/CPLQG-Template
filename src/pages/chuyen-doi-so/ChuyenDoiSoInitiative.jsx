@@ -164,7 +164,7 @@ export const InitiativeBlock = () => {
     return (
         <section ref={ref} id="dong-gop-sang-kien" className="pt-14 scroll-mt-6" aria-labelledby="cds-init-title">
             <div className="pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-init-title" className="text-[28px] md:text-[32px] font-semibold leading-tight" style={titleGradient}>Đóng góp sáng kiến trong công tác chuyển đổi số</h2>
+                <h2 id="cds-init-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight" style={titleGradient}>Đóng góp sáng kiến trong công tác chuyển đổi số</h2>
             </div>
 
             <Reveal className="relative overflow-hidden rounded-2xl border" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
@@ -177,7 +177,7 @@ export const InitiativeBlock = () => {
                         <span className="inline-flex items-center gap-2 text-[13px] font-semibold" style={{ color: C.gold }}>
                             <Lightbulb size={16} /> Chung tay hoàn thiện, thúc đẩy chuyển đổi số
                         </span>
-                        <p className="mt-3 text-[16px] leading-[1.75] text-justify max-w-[900px]" style={{ color: C.text }}>
+                        <p className="mt-3 text-[16px] leading-[1.75] sm:text-justify max-w-[900px]" style={{ color: C.text }}>
                             Cổng Pháp luật quốc gia trân trọng mời người dân, doanh nghiệp, cơ quan, tổ chức, chuyên gia, nhà khoa học tham gia đóng góp ý kiến, sáng kiến, giải pháp nhằm hoàn thiện và thúc đẩy công tác chuyển đổi số trong xây dựng và thi hành pháp luật, góp phần xây dựng hệ thống pháp luật công khai, minh bạch, dễ tiếp cận, lấy người dân, doanh nghiệp làm trung tâm.
                         </p>
                     </div>

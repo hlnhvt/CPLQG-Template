@@ -238,7 +238,7 @@ const AwardBlock = ({ award, refIndex }) => (
                 </div>
             </div>
         </div>
-        <div className="relative px-5 md:px-7 pb-6 pt-1 space-y-3 text-[15.5px] leading-[1.8] text-justify" style={{ color: C.text }}>
+        <div className="relative px-5 md:px-7 pb-6 pt-1 space-y-3 text-[15.5px] leading-[1.8] sm:text-justify" style={{ color: C.text }}>
             {award.description.map((p, i) => (
                 <p key={p.slice(0, 30)} className="indent-6">
                     {p}{' '}
@@ -457,7 +457,7 @@ export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
 
                         <Reveal as="section">
                             <SectionTitle icon={FileText}>Giới thiệu</SectionTitle>
-                            <div className="space-y-4 text-[16px] leading-[1.8] text-justify" style={{ color: C.text }}>
+                            <div className="space-y-4 text-[16px] leading-[1.8] sm:text-justify" style={{ color: C.text }}>
                                 {item.description.map((p) => <p key={p.slice(0, 40)} className="indent-6">{p}</p>)}
                             </div>
                         </Reveal>
@@ -515,12 +515,12 @@ export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
                 {/* ================= HỆ THỐNG KHÁC ================= */}
                 <section className="mt-16">
                     <div className="flex items-end justify-between gap-4 mb-5">
-                        <h2 className="text-[28px] md:text-[32px] font-semibold" style={titleGradient}>Hệ thống khác</h2>
+                        <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold" style={titleGradient}>Hệ thống khác</h2>
                         <Link to={base} className="inline-flex items-center gap-1 text-[14px] font-medium hover:text-white transition-colors" style={{ color: '#f7a81b' }}>Xem tất cả <ArrowRight size={15} /></Link>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="cds-hscroll flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
                         {others.map((s, i) => (
-                            <Reveal key={s.slug} delay={i * 70} className="h-full"><SoftwareCard item={s} /></Reveal>
+                            <Reveal key={s.slug} delay={i * 70} className="h-full w-[80%] shrink-0 snap-start sm:w-auto"><SoftwareCard item={s} /></Reveal>
                         ))}
                     </div>
                 </section>

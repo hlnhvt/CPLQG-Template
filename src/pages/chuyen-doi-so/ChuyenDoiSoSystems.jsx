@@ -76,7 +76,7 @@ export default function ChuyenDoiSoSystemsPage({ mode = 'dark' }) {
                                 </button>
                             )}
                         </label>
-                        <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo nhóm hệ thống">
+                        <div className="cds-chip-scroll flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0" role="group" aria-label="Lọc theo nhóm hệ thống">
                             {groups.map((g) => {
                                 const on = group === g.key;
                                 return (

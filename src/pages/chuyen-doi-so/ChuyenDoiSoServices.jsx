@@ -99,10 +99,10 @@ export const ServicesBlock = () => {
             <style>{SVC_CSS}</style>
             <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
                 <div>
-                    <h2 id="cds-svc-title" className="text-[28px] md:text-[32px] font-semibold leading-tight">
-                        <Link to={listUrl} className="group inline-flex items-center gap-2" style={titleGradient}>
+                    <h2 id="cds-svc-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+                        <Link to={listUrl} className="group inline" style={titleGradient}>
                             Dịch vụ pháp lý số
-                            <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                            <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                         </Link>
                     </h2>
                     <p className="mt-1 text-[14.5px]" style={{ color: C.meta }}>Thực hiện trực tuyến các dịch vụ pháp lý, thủ tục hành chính lĩnh vực tư pháp.</p>
@@ -147,7 +147,7 @@ export default function ChuyenDoiSoServicesPage({ mode = 'dark' }) {
                 />
                 <div className="relative container mx-auto px-4 max-w-[1100px] pb-24">
                     <div className="flex flex-col gap-3 pb-5 border-b" style={DIVIDER}>
-                        <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo nhu cầu">
+                        <div className="cds-chip-scroll flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0" role="group" aria-label="Lọc theo nhu cầu">
                             {groups.map((g) => {
                                 const on = group === g.key;
                                 return (

@@ -242,7 +242,7 @@ const StageRow = ({ id, mark, label, item, base }) => (
         </Reveal>
         <Reveal delay={60}>
             <h3 className="text-[23px] md:text-[25px] font-semibold leading-snug" style={{ color: C.text }}>{item.title}</h3>
-            <p className="mt-3 max-w-[760px] text-[16px] leading-[1.85] text-justify" style={{ color: C.text }}>{item.desc}</p>
+            <p className="mt-3 max-w-[760px] text-[16px] leading-[1.85] sm:text-justify" style={{ color: C.text }}>{item.desc}</p>
             <p className="mt-7 mb-1 text-[13px] font-semibold" style={{ color: C.meta }}>Hệ thống, nền tảng hỗ trợ</p>
             <ul className="max-w-[760px] border-t" style={DIVIDER}>
                 {item.systems.map((slug) => <SystemLink key={slug} slug={slug} base={base} />)}
@@ -472,14 +472,14 @@ const TocBar = () => {
 
 /* Khối giới thiệu theo bố cục trang Giới thiệu của Hiến kế */
 const IntroPanel = () => (
-    <Reveal className="relative overflow-hidden rounded-[2rem] border p-7 md:p-12" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+    <Reveal className="relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] border p-5 sm:p-7 md:p-12" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
         <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img absolute left-1/2 -top-[340px] -translate-x-1/2 w-[900px] h-[900px] max-w-none opacity-[0.06] pointer-events-none" style={{ filter: 'brightness(3) saturate(0)' }} />
         <div className="relative">
             {/* Tiêu đề và đoạn dẫn */}
             <div className="text-center max-w-3xl mx-auto mb-10">
                 <h3 className="text-[25px] md:text-[31px] font-bold leading-tight" style={titleGradient}>{INTRO.title}</h3>
                 <div className="w-20 h-1.5 mx-auto rounded-full mt-4 mb-6" style={{ background: GOLD }} />
-                <p className="text-[16.5px] leading-[1.8] italic font-medium" style={{ color: C.text }}>{INTRO.lead}</p>
+                <p className="text-[15.5px] md:text-[16.5px] leading-[1.8] italic font-medium text-left sm:text-center" style={{ color: C.text }}>{INTRO.lead}</p>
             </div>
 
             {/* Tầm nhìn / Mục tiêu ưu tiên / Giá trị cốt lõi */}
@@ -498,7 +498,7 @@ const IntroPanel = () => (
                     },
                     { h: 'Giá trị cốt lõi', body: <p className="text-[14.5px] leading-relaxed" style={{ color: C.text }}>{INTRO.values}</p> },
                 ].map((c) => (
-                    <div key={c.h} id={INTRO_COL_IDS[c.h]} className="rounded-2xl border p-6" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
+                    <div key={c.h} id={INTRO_COL_IDS[c.h]} className="rounded-2xl border p-5 md:p-6" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
                         <h4 className="text-center text-[19px] font-bold" style={{ color: C.text }}>{c.h}</h4>
                         <div className="w-10 h-[2px] mx-auto rounded-full mt-2.5 mb-4" style={{ background: C.gold }} />
                         {c.body}
@@ -527,7 +527,7 @@ const PartHead = ({ id }) => {
     const p = part(id);
     return (
         <div className="pt-16 pb-3 border-b" style={DIVIDER}>
-            <h2 className="text-[26px] md:text-[30px] font-semibold leading-tight" style={titleGradient}>{p.title}</h2>
+            <h2 className="text-[23px] sm:text-[26px] md:text-[30px] font-semibold leading-tight" style={titleGradient}>{p.title}</h2>
         </div>
     );
 };
@@ -584,7 +584,7 @@ export default function ChuyenDoiSoIntroPage({ mode = 'dark' }) {
                     {/* Chu trình chuyển đổi số */}
                     <section id="chu-trinh-chuyen-doi-so" className="scroll-mt-24">
                         <PartHead id="chu-trinh-chuyen-doi-so" />
-                        <p className="pt-8 pb-8 max-w-[900px] text-[16.5px] leading-[1.85] text-justify" style={{ color: C.text }}>
+                        <p className="pt-8 pb-8 max-w-[900px] text-[16.5px] leading-[1.85] sm:text-justify" style={{ color: C.text }}>
                             Chuyển đổi số được triển khai xuyên suốt toàn bộ chu trình xây dựng và thi hành pháp luật, từ khâu xây dựng chính sách đến khâu theo dõi, kiểm tra, rà soát. Dữ liệu được kết nối, chia sẻ và sử dụng thống nhất giữa các khâu, tạo thành chu trình khép kín; kết quả theo dõi, kiểm tra, rà soát là căn cứ để tiếp tục hoàn thiện chính sách, pháp luật.
                         </p>
                         <div id="so-do-chu-trinh"><CycleOverview /></div>
@@ -595,7 +595,7 @@ export default function ChuyenDoiSoIntroPage({ mode = 'dark' }) {
                                 <StageRow
                                     key={st.title}
                                     id={stageId(i)}
-                                    mark={<span className="block text-[56px] md:text-[64px] font-semibold leading-none tracking-tight" style={{ color: C.gold }}>{String(i + 1).padStart(2, '0')}</span>}
+                                    mark={<span className="block text-[44px] md:text-[64px] font-semibold leading-none tracking-tight" style={{ color: C.gold }}>{String(i + 1).padStart(2, '0')}</span>}
                                     label={`Khâu ${i + 1} / ${STAGES.length}`}
                                     item={st}
                                     base={base}

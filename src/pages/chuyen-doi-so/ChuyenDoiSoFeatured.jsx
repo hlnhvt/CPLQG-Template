@@ -64,10 +64,10 @@ export const FeaturedSystems = () => {
         <section id="he-thong-tieu-bieu" className="pt-14 scroll-mt-4" aria-labelledby="cds-fs-title">
             <style>{FEATURED_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-fs-title" className="text-[28px] md:text-[32px] font-semibold leading-tight">
-                    <Link to={`${base}/he-thong`} className="group inline-flex items-center gap-2" style={titleGradient}>
+                <h2 id="cds-fs-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+                    <Link to={`${base}/he-thong`} className="group inline" style={titleGradient}>
                         Hệ thống tiêu biểu
-                        <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
                 <div className="flex items-center gap-2 shrink-0">
@@ -143,7 +143,7 @@ export const FeaturedSystems = () => {
             >
                 <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.18), transparent 70%)' }} />
 
-                <div key={s.slug} className="cds-fs-in cds-keep relative h-[560px] sm:h-[500px] lg:h-[432px] overflow-hidden" style={{ '--fs-dir': `${dir * 28}px` }}>
+                <div key={s.slug} className="cds-fs-in cds-keep relative h-[470px] sm:h-[500px] lg:h-[432px] overflow-hidden" style={{ '--fs-dir': `${dir * 28}px` }}>
                     {/* Nền: ảnh thumbnail phủ toàn khối */}
                     <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${cat?.from || '#1d4ed8'} 0%, ${cat?.to || '#0ea5e9'} 130%)` }} aria-hidden="true">
                         <span className="absolute inset-0" style={{ background: 'radial-gradient(70% 90% at 100% 0%, rgba(255,255,255,0.25), transparent 60%)' }} />

@@ -652,6 +652,9 @@ export const ChuyenDoiSoStyles = ({ decorTop = 400 }) => (
     <>
     <style>{`
         .cds-dark, .cds-light { isolation: isolate; }
+        .cds-chip-scroll, .cds-hscroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .cds-chip-scroll::-webkit-scrollbar, .cds-hscroll::-webkit-scrollbar { display: none; }
+        @media (max-width: 639px) { .cds-chip-scroll > * { flex-shrink: 0; white-space: nowrap; } }
         .cds-dark { --cds-decor-glow-1: rgba(56,132,255,0.24); --cds-decor-glow-2: rgba(255,194,25,0.08); --cds-decor-line: rgba(148,197,255,0.2); --cds-decor-line-gold: rgba(255,214,107,0.24); --cds-decor-dot: rgba(148,197,255,0.13); }
         .cds-light { --cds-decor-glow-1: rgba(59,130,246,0.14); --cds-decor-glow-2: rgba(245,158,11,0.09); --cds-decor-line: rgba(30,64,175,0.16); --cds-decor-line-gold: rgba(217,119,6,0.2); --cds-decor-dot: rgba(30,64,175,0.11); }
         .cds-decor-dots { background-image: radial-gradient(var(--cds-decor-dot) 1px, transparent 1px); background-size: 26px 26px; }

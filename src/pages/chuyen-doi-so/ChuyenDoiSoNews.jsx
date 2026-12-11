@@ -83,18 +83,18 @@ export const FeaturedNews = () => {
         <section id="tin-tuc-noi-bat" className="pt-10 scroll-mt-6" aria-labelledby="cds-news-title">
             <style>{NEWS_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-news-title" className="text-[28px] md:text-[32px] font-semibold leading-tight">
-                    <Link to={listUrl} className="group inline-flex items-center gap-2" style={titleGradient}>
+                <h2 id="cds-news-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+                    <Link to={listUrl} className="group inline" style={titleGradient}>
                         Tin tức chuyển đổi số
-                        <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
-                <Link to={listUrl} className="group shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
+                <Link to={listUrl} className="group shrink-0 hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
                     Xem tất cả <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-0 lg:gap-6">
                 {/* Cột trái: 4 tin nhỏ */}
                 <div className="flex flex-col">
                     {left.map((n, i) => (
@@ -111,7 +111,7 @@ export const FeaturedNews = () => {
                 </div>
 
                 {/* Cột giữa: tin lớn */}
-                <Reveal className="lg:col-span-2" delay={80}>
+                <Reveal className="order-first lg:order-none lg:col-span-2 mb-5 lg:mb-0" delay={80}>
                     <NewsLink item={main} className="flex flex-col">
                         <NewsThumb item={main} large className="rounded-xl border border-white/10 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.6)]" />
                         <span className="cds-news-title mt-4 text-[21px] md:text-[23px] font-semibold leading-tight transition-colors" style={{ color: C.text }}>{main.title}</span>
@@ -127,10 +127,12 @@ export const FeaturedNews = () => {
                 <div className="flex flex-col">
                     {right.map((n, i) => (
                         <Reveal key={n.key} delay={120 + i * 60}>
-                            <NewsLink item={n} className={`flex flex-col gap-2.5 ${i ? 'border-t pt-5 mt-5' : ''}`} style={DIVIDER}>
-                                <NewsThumb item={n} className="rounded-lg" />
-                                <span className="cds-news-title font-semibold text-[14px] leading-snug line-clamp-3 transition-colors" style={{ color: C.text }}>{n.title}</span>
-                                <Meta item={n} size={11} />
+                            <NewsLink item={n} className={`flex flex-row lg:flex-col items-start lg:items-stretch gap-3 lg:gap-2.5 border-t pt-3.5 lg:pt-0 ${i ? 'lg:pt-5 lg:mt-5' : 'lg:border-t-0'}`} style={DIVIDER}>
+                                <NewsThumb item={n} className="w-[38%] lg:w-full shrink-0 rounded-md lg:rounded-lg" />
+                                <span className="flex flex-col min-w-0 gap-1.5 lg:gap-2.5">
+                                    <span className="cds-news-title font-semibold text-[13.5px] lg:text-[14px] leading-snug line-clamp-3 transition-colors" style={{ color: C.text }}>{n.title}</span>
+                                    <Meta item={n} size={11} />
+                                </span>
                             </NewsLink>
                         </Reveal>
                     ))}
@@ -150,10 +152,10 @@ const TopicBlock = ({ topic, delay = 0 }) => {
     return (
         <Reveal id={`chuyen-muc-${topic.key}`} delay={delay} className="flex flex-col min-w-0 scroll-mt-6">
             <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-                <h2 className="text-[21px] md:text-[23px] font-semibold leading-snug">
-                    <Link to={url} className="group inline-flex items-center gap-1.5" style={titleGradient}>
+                <h2 className="text-[20px] sm:text-[21px] md:text-[23px] font-semibold leading-snug">
+                    <Link to={url} className="group inline" style={titleGradient}>
                         {topic.title}
-                        <ChevronRight size={22} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={22} className="inline-block ml-1 -mt-1 align-middle transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
             </div>
@@ -204,10 +206,10 @@ export const TopicWideBlock = ({ topicKey }) => {
             <style>{NEWS_CSS}</style>
             <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
                 <div>
-                    <h2 id={`cds-topic-${topic.key}`} className="text-[28px] md:text-[32px] font-semibold leading-tight">
-                        <Link to={url} className="group inline-flex items-center gap-2" style={titleGradient}>
+                    <h2 id={`cds-topic-${topic.key}`} className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+                        <Link to={url} className="group inline" style={titleGradient}>
                             {topic.title}
-                            <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                            <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                         </Link>
                     </h2>
                     <p className="mt-1 text-[14.5px]" style={{ color: C.meta }}>{topic.desc}</p>
