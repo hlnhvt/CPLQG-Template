@@ -8,6 +8,9 @@ import {
 import { FeaturedNews, TopicNewsBlocks } from './ChuyenDoiSoNews';
 import { DocumentsBlock } from './ChuyenDoiSoDocs';
 import { FeaturedSystems } from './ChuyenDoiSoFeatured';
+import SideNav from './ChuyenDoiSoSideNav';
+import { ServicesBlock } from './ChuyenDoiSoServices';
+import { InitiativeBlock } from './ChuyenDoiSoInitiative';
 
 // Khối danh sách hệ thống trên trang chính đang ẩn (danh sách đầy đủ ở trang /he-thong)
 const SHOW_SYSTEM_LIST = false;
@@ -174,7 +177,7 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
 
     return (
         <CdsTheme.Provider value={{ mode, base }}>
-        <div className={`cds-${mode} relative min-h-screen overflow-hidden`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
+        <div className={`cds-${mode} relative min-h-screen overflow-x-clip`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
             <ChuyenDoiSoStyles />
             <ScrollNavButton />
 
@@ -203,7 +206,7 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                                 </span>
                             </h1>
                             <p className="text-[17px] leading-[1.7] mt-[clamp(12px,2vh,20px)] text-justify cds-in" style={{ color: C.text, animationDelay: '120ms', textWrap: 'pretty' }}>
-                                Bộ Tư pháp đẩy mạnh ứng dụng công nghệ số trong xây dựng và tổ chức thi hành pháp luật; các hệ thống thông tin, cơ sở dữ liệu của Ngành được triển khai đồng bộ, kết nối thông suốt từ Trung ương đến địa phương, phục vụ người dân, doanh nghiệp ngày càng tốt hơn.
+                                Đẩy mạnh ứng dụng công nghệ số trong xây dựng và tổ chức thi hành pháp luật; các hệ thống thông tin, cơ sở dữ liệu của Ngành được triển khai đồng bộ, kết nối thông suốt từ Trung ương đến địa phương, phục vụ người dân, doanh nghiệp ngày càng tốt hơn.
                             </p>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 mt-[clamp(14px,2.4vh,24px)] cds-in" style={{ animationDelay: '180ms' }}>
                                 {CITIZEN_BENEFITS.map((b) => (
@@ -236,18 +239,27 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                 </div>
             </section>
 
+            {/* ================= MENU CHUYÊN TRANG: thanh nổi mép trái, không chiếm chỗ ================= */}
+            <SideNav />
+
             <div className="relative container mx-auto px-4 max-w-[1100px]">
                 {/* ================= TIN TỨC NỔI BẬT ================= */}
                 <FeaturedNews />
 
-                {/* ================= 2 CHUYÊN MỤC: DOANH NGHIỆP CÔNG NGHỆ SỐ / HỌC TẬP SỐ ================= */}
-                <TopicNewsBlocks />
-
                 {/* ================= HỆ THỐNG TIÊU BIỂU (SLIDE) ================= */}
                 <FeaturedSystems />
 
-                {/* ================= VĂN BẢN, TÀI LIỆU ================= */}
+                {/* ================= 2 CHUYÊN MỤC: KINH NGHIỆM CHUYỂN ĐỔI SỐ / HỌC TẬP SỐ ================= */}
+                <TopicNewsBlocks />
+
+                {/* ================= DỊCH VỤ PHÁP LÝ SỐ ================= */}
+                <ServicesBlock />
+
+                {/* ================= VĂN BẢN PHÁP LUẬT VỀ CHUYỂN ĐỔI SỐ ================= */}
                 <DocumentsBlock />
+
+                {/* ================= ĐÓNG GÓP SÁNG KIẾN ================= */}
+                <InitiativeBlock />
 
                 {/* ================= DANH SÁCH ================= */}
                 {SHOW_SYSTEM_LIST && (
@@ -299,7 +311,6 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                 </section>
                 )}
                 <div className="pb-24" />
-
             </div>
         </div>
         </CdsTheme.Provider>

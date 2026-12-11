@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CalendarClock, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, ListFilter } from 'lucide-react';
 import { SOFTWARE, getCategory } from '../../data/chuyenDoiSoData';
-import { C, titleGradient, unitLogo, useCds } from './ChuyenDoiSoShared';
-
-const DRUM_IMG = '/images/chuyen-doi-so/trong-dong-line.webp';
+import { C, SystemEmblem, titleGradient, unitLogo, useCds } from './ChuyenDoiSoShared';
 
 // Hệ thống tiêu biểu: các hệ thống có số liệu vận hành
 const FEATURED = SOFTWARE.filter((s) => s.metrics?.length > 0);
 const SLIDE_MS = 7000;
+const DRUM_IMG = '/images/chuyen-doi-so/trong-dong-line.webp';
 const DIVIDER = { borderColor: 'var(--cds-badge-bg)' };
 const firstUnit = (u) => (Array.isArray(u) ? u[0] : u);
 
@@ -17,13 +16,17 @@ const FEATURED_CSS = `
     .cds-fs-bar { transform-origin: left; animation: cdsFsProgress ${SLIDE_MS}ms linear forwards; }
     @keyframes cdsFsIn { from { opacity: 0; transform: translateX(var(--fs-dir, 24px)); } to { opacity: 1; transform: none; } }
     .cds-fs-in { animation: cdsFsIn .6s cubic-bezier(.22,.8,.24,1) both; }
-    @media (prefers-reduced-motion: reduce) { .cds-fs-bar { animation: none; transform: scaleX(0); } .cds-fs-in { animation: none; } }
+    .cds-fs-dots { background-image: radial-gradient(rgba(255,255,255,.2) 1px, transparent 1px); background-size: 18px 18px;
+        -webkit-mask-image: radial-gradient(ellipse 60% 80% at 30% 50%, transparent 35%, #000 100%); mask-image: radial-gradient(ellipse 60% 80% at 30% 50%, transparent 35%, #000 100%); }
+    @keyframes cdsFsTwinkle { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: .9; transform: scale(1.4); } }
+    .cds-fs-twinkle { animation: cdsFsTwinkle 3.6s ease-in-out infinite; box-shadow: 0 0 8px rgba(255,255,255,.8); }
+    @media (prefers-reduced-motion: reduce) { .cds-fs-bar { animation: none; transform: scaleX(0); } .cds-fs-in, .cds-fs-twinkle { animation: none; } }
 `;
 
 const AccessLink = ({ url }) => {
     if (!url) return null;
     const cls = 'group inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-semibold border transition-colors';
-    const style = { color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' };
+    const style = { color: '#ffffff', borderColor: 'rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.1)' };
     const inner = <>Truy cập hệ thống <ArrowUpRight size={15} className="transition-transform group-hover:rotate-45" /></>;
     return url.startsWith('/')
         ? <Link to={url} className={cls} style={style}>{inner}</Link>
@@ -36,23 +39,25 @@ export const FeaturedSystems = () => {
     const [index, setIndex] = useState(0);
     const [dir, setDir] = useState(1);
     const [hover, setHover] = useState(false);
-    const strip = useRef(null);
+    const [open, setOpen] = useState(false);
+    const menuRef = useRef(null);
     const go = useCallback((i, d) => { setDir(d); setIndex((i + n) % n); }, [n]);
     const next = useCallback(() => go(index + 1, 1), [go, index]);
     const prev = useCallback(() => go(index - 1, -1), [go, index]);
 
-    // Đưa tab đang chọn vào vùng nhìn thấy: chỉ cuộn ngang dải tab, không cuộn trang
+    // Đóng danh sách khi bấm ra ngoài hoặc nhấn Esc
     useEffect(() => {
-        const box = strip.current; const el = box?.children[index];
-        if (!box || !el) return;
-        const left = el.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
-        if (left < box.scrollLeft || left + el.offsetWidth > box.scrollLeft + box.clientWidth) {
-            box.scrollTo({ left: left - (box.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
-        }
-    }, [index]);
+        if (!open) return undefined;
+        const onDown = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false); };
+        const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+        document.addEventListener('mousedown', onDown);
+        document.addEventListener('keydown', onKey);
+        return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+    }, [open]);
 
     const s = FEATURED[index];
     const cat = getCategory(s.category);
+    const from = cat?.from || '#1d4ed8';
     const functions = (s.functions || []).slice(0, 3);
 
     return (
@@ -69,6 +74,54 @@ export const FeaturedSystems = () => {
                     <span className="hidden sm:inline text-[13px] tabular-nums mr-1" style={{ color: C.meta }}>
                         <b style={{ color: C.text }}>{String(index + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}
                     </span>
+
+                    {/* Chuyển nhanh tới một hệ thống */}
+                    <div ref={menuRef} className="relative">
+                        <button
+                            type="button"
+                            onClick={() => setOpen((o) => !o)}
+                            aria-haspopup="listbox"
+                            aria-expanded={open}
+                            className="h-10 inline-flex items-center gap-2 rounded-full border pl-3.5 pr-3 text-[13.5px] font-semibold transition-colors"
+                            style={{ color: C.text, borderColor: open ? C.gold : 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}
+                        >
+                            <ListFilter size={15} style={{ color: C.gold }} />
+                            <span className="hidden sm:inline">Chọn hệ thống</span>
+                            <ChevronDown size={15} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+                        </button>
+                        {open && (
+                            <ul
+                                role="listbox"
+                                aria-label="Chọn hệ thống tiêu biểu"
+                                className="cds-in absolute right-0 top-full mt-2 z-40 w-[300px] max-h-[380px] overflow-y-auto rounded-xl border p-1.5 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+                                style={{ background: 'var(--cds-pop-bg)', borderColor: 'var(--cds-chip-border)' }}
+                            >
+                                {FEATURED.map((f, i) => {
+                                    const on = i === index;
+                                    return (
+                                        <li key={f.slug}>
+                                            <button
+                                                type="button"
+                                                role="option"
+                                                aria-selected={on}
+                                                onClick={() => { go(i, i >= index ? 1 : -1); setOpen(false); }}
+                                                className="w-full flex items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08]"
+                                                style={on ? { background: 'rgba(255,194,25,0.14)' } : undefined}
+                                            >
+                                                <span className="w-7 text-[12px] font-bold tabular-nums shrink-0" style={{ color: on ? C.gold : C.meta }}>{String(i + 1).padStart(2, '0')}</span>
+                                                <span className="flex-1 min-w-0">
+                                                    <span className="block text-[13.5px] font-semibold leading-snug truncate" style={{ color: on ? C.gold : C.text }}>{f.short}</span>
+                                                    <span className="block text-[11.5px] leading-snug truncate" style={{ color: C.meta }}>{getCategory(f.category)?.label}</span>
+                                                </span>
+                                                {on && <Check size={15} strokeWidth={2.6} className="shrink-0" style={{ color: C.gold }} />}
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        )}
+                    </div>
+
                     {[[prev, ChevronLeft, 'Hệ thống trước'], [next, ChevronRight, 'Hệ thống sau']].map(([fn, Icon, label]) => (
                         <button key={label} type="button" onClick={fn} aria-label={label} className="w-10 h-10 rounded-full flex items-center justify-center border transition-all hover:-translate-y-0.5" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
                             <Icon size={18} />
@@ -78,7 +131,7 @@ export const FeaturedSystems = () => {
             </div>
 
             <div
-                className="relative rounded-2xl border overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70"
+                className="relative mx-[calc(50%-50vw)] border-y overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300/70"
                 style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}
@@ -90,107 +143,103 @@ export const FeaturedSystems = () => {
             >
                 <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.18), transparent 70%)' }} />
 
-                <div key={s.slug} className="cds-fs-in relative grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:h-[432px]" style={{ '--fs-dir': `${dir * 28}px` }}>
-                    {/* Khung hình: màu theo nhóm, trống đồng xoay, số thứ tự lớn */}
-                    <Link
-                        to={`${base}/${s.slug}`}
-                        aria-label={s.name}
-                        className="cds-keep group/vis relative block h-[230px] lg:h-full overflow-hidden"
-                        style={{ background: `linear-gradient(140deg, ${cat?.from || '#1d4ed8'} 0%, ${cat?.to || '#0ea5e9'} 135%)` }}
-                    >
-                        <span className="absolute inset-0" style={{ background: 'radial-gradient(90% 70% at 0% 0%, rgba(255,255,255,0.22), transparent 60%)' }} />
-                        <img src={DRUM_IMG} alt="" className="absolute -right-24 -bottom-28 w-[420px] h-[420px] max-w-none opacity-[0.22] cds-spin" style={{ '--dur': '90s', filter: 'brightness(3) saturate(0)' }} />
-                        <span className="absolute inset-0 cds-cover-grid opacity-30" />
-                        <span className="absolute right-6 top-3 text-[96px] lg:text-[120px] font-bold leading-none select-none" style={{ color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.28)' }}>
-                            {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="relative h-full flex flex-col justify-between p-6 lg:p-7">
-                            <span className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                                    <img src="/logo.png" alt="" className="w-6 h-6" />
-                                    <span className="text-[11px] font-semibold uppercase tracking-wider text-white/95">Bộ Tư pháp</span>
-                                </span>
-                                <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white/95 backdrop-blur" style={{ background: 'rgba(5,20,64,0.3)', border: '1px solid rgba(255,255,255,0.28)' }}>{cat?.label}</span>
-                            </span>
-                            <span>
-                                <span className="block text-[28px] lg:text-[34px] font-bold leading-[1.1] text-white tracking-tight transition-transform duration-500 group-hover/vis:translate-x-1">{s.short}</span>
-                                <span className="mt-3 flex items-center gap-2.5 text-[13px] text-white/90">
-                                    <span className="w-8 h-8 rounded-full bg-white p-[2px] shrink-0 shadow-[0_0_0_2px_rgba(255,255,255,0.35)]"><img src={unitLogo(firstUnit(s.unit))} alt="" className="w-full h-full object-contain" /></span>
-                                    <span className="leading-snug line-clamp-2">{firstUnit(s.unit)}</span>
-                                </span>
-                            </span>
-                        </span>
-                        <span className="cds-shine" aria-hidden="true" />
-                    </Link>
+                <div key={s.slug} className="cds-fs-in cds-keep relative h-[560px] sm:h-[500px] lg:h-[432px] overflow-hidden" style={{ '--fs-dir': `${dir * 28}px` }}>
+                    {/* Nền: ảnh thumbnail phủ toàn khối */}
+                    <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${cat?.from || '#1d4ed8'} 0%, ${cat?.to || '#0ea5e9'} 130%)` }} aria-hidden="true">
+                        <span className="absolute inset-0" style={{ background: 'radial-gradient(70% 90% at 100% 0%, rgba(255,255,255,0.25), transparent 60%)' }} />
+                        <span className="cds-shine" />
+                    </div>
+                    {/* Lớp phủ bên trái: sáng theo màu nhóm hệ thống, vẫn đủ tương phản cho chữ trắng */}
+                    <div className="absolute inset-0 pointer-events-none" style={{ background: `linear-gradient(90deg, ${from}f2 0%, ${from}d9 38%, ${from}66 66%, ${from}00 100%)` }} aria-hidden="true" />
+                    <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(60% 80% at 0% 0%, rgba(255,255,255,0.18), transparent 65%)' }} aria-hidden="true" />
+                    {/* Trang trí nền: lưới chấm, dải sáng, đường lượn, quầng sáng */}
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                        <span className="absolute inset-0 cds-fs-dots" />
+                        <span className="absolute -top-1/2 left-[18%] w-[38%] h-[200%] rotate-[24deg]" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.07) 55%, transparent)' }} />
+                        <span className="absolute -top-1/2 left-[46%] w-[10%] h-[200%] rotate-[24deg]" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)' }} />
+                        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 432" preserveAspectRatio="none" fill="none">
+                            <path d="M0 330 C 240 250, 420 400, 700 320 S 1150 210, 1440 290" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+                            <path d="M0 360 C 260 290, 460 430, 740 350 S 1180 250, 1440 330" stroke="rgba(255,255,255,0.1)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                            <path d="M0 390 C 280 330, 500 455, 780 385 S 1200 290, 1440 370" stroke="rgba(255,214,107,0.3)" strokeWidth="1.2" strokeDasharray="2 7" vectorEffect="non-scaling-stroke" />
+                            <path d="M0 70 C 300 20, 520 140, 820 80 S 1240 10, 1440 60" stroke="rgba(255,255,255,0.08)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                        </svg>
+                        <span className="absolute -left-24 -bottom-32 w-[420px] h-[420px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,214,107,0.16), transparent 65%)' }} />
+                        <span className="absolute left-[38%] -top-28 w-[360px] h-[360px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(165,243,252,0.16), transparent 65%)' }} />
+                        {[[8, 22], [31, 12], [44, 74], [57, 28], [66, 84], [92, 18], [86, 80], [23, 88]].map(([x, y], i) => (
+                            <span key={i} className="absolute w-1 h-1 rounded-full bg-white cds-fs-twinkle" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.6}s` }} />
+                        ))}
+                    </div>
+                    <div className="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none" style={{ background: 'linear-gradient(0deg, rgba(5,20,64,0.28), transparent)' }} aria-hidden="true" />
+                    <div className="relative h-full max-w-[1100px] mx-auto px-4">
 
-                    {/* Thông tin */}
-                    <div className="px-6 py-6 md:px-8 md:py-7 flex flex-col min-w-0 min-h-0 overflow-hidden">
-                        <span className="shrink-0 text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: C.gold }}>{cat?.label}</span>
-                        <h3 className="shrink-0 mt-2 text-[21px] md:text-[24px] font-semibold leading-snug line-clamp-2" style={{ color: C.text }}>
+                    {/* Trống đồng làm khung, logo đơn vị chủ quản đặt ở tâm */}
+                    <span className="hidden sm:flex absolute right-[12%] top-1/2 -translate-y-1/2 translate-x-1/2 items-center justify-center pointer-events-none" aria-hidden="true">
+                        <span className="absolute w-[300px] h-[300px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.28), transparent 70%)' }} />
+                        <img
+                            src={DRUM_IMG}
+                            alt=""
+                            className="absolute w-[500px] h-[500px] max-w-none opacity-[0.42] cds-spin"
+                            style={{ '--dur': '160s', filter: 'brightness(3) saturate(0)', WebkitMaskImage: 'radial-gradient(circle, #000 55%, transparent 72%)', maskImage: 'radial-gradient(circle, #000 55%, transparent 72%)' }}
+                        />
+                        <SystemEmblem item={s} size={150} rings={false} className="ring-4 ring-white/25 rounded-full" />
+                    </span>
+
+                    {/* Cơ quan quản lý: góc phải dưới */}
+                    <span className="hidden md:flex absolute right-4 bottom-7 items-center gap-2.5 rounded-full pl-1.5 pr-4 py-1.5 backdrop-blur text-[13px] text-white/95" style={{ background: 'rgba(5,20,64,0.35)', border: '1px solid rgba(255,255,255,0.25)' }}>
+                        <span className="w-8 h-8 rounded-full bg-white p-[2px] shrink-0"><img src={unitLogo(firstUnit(s.unit))} alt="" className="w-full h-full object-contain" /></span>
+                        <span className="max-w-[260px] leading-snug line-clamp-2">{firstUnit(s.unit)}</span>
+                    </span>
+
+                    {/* Nội dung đặt trên nền */}
+                    <div className="relative h-full flex flex-col py-6 md:py-8 max-w-[700px] min-h-0">
+                        <span className="shrink-0 flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <img src="/logo.png" alt="" className="w-6 h-6" />
+                                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/95">Bộ Tư pháp</span>
+                            </span>
+                            <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white/95" style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.28)' }}>{cat?.label}</span>
+                        </span>
+                        <h3 className="shrink-0 mt-6 text-[23px] md:text-[28px] font-bold leading-[1.2] text-white line-clamp-2">
                             <Link to={`${base}/${s.slug}`} className="hover:underline decoration-1 underline-offset-4">{s.name}</Link>
                         </h3>
-                        <p className="shrink-0 mt-2 text-[15px] leading-relaxed line-clamp-2" style={{ color: C.meta }}>{s.summary}</p>
+                        <p className="shrink-0 mt-2.5 text-[15px] leading-relaxed text-white/80 line-clamp-2">{s.summary}</p>
                         {s.launched && (
-                            <p className="shrink-0 mt-3 flex items-start gap-2 text-[13px] leading-snug" style={{ color: C.text }}>
-                                <CalendarClock size={15} className="mt-[1px] shrink-0" style={{ color: C.gold }} />
+                            <p className="shrink-0 mt-3 flex items-start gap-2 text-[13px] leading-snug text-white/90">
+                                <CalendarClock size={15} className="mt-[1px] shrink-0 text-[#ffd66b]" />
                                 <span className="line-clamp-1">{s.launched}</span>
                             </p>
                         )}
-
                         {functions.length > 0 && (
-                            <div className="shrink-0 mt-3.5 pt-3.5 border-t" style={DIVIDER}>
-                                <p className="text-[11.5px] font-semibold uppercase tracking-wider mb-2" style={{ color: C.meta }}>Chức năng chính</p>
-                                <ul className="space-y-1.5">
-                                    {functions.map((f) => (
-                                        <li key={f} className="flex items-start gap-2.5 text-[14px] leading-snug" style={{ color: C.text }}>
-                                            <span className="mt-[3px] w-4 h-4 rounded-full flex items-center justify-center shrink-0" style={{ background: 'rgba(255,194,25,0.16)' }}>
-                                                <Check size={11} strokeWidth={3} style={{ color: C.gold }} />
-                                            </span>
-                                            <span className="line-clamp-1">{f}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                            <ul className="shrink-0 mt-4 space-y-1.5">
+                                {functions.map((f) => (
+                                    <li key={f} className="flex items-start gap-2.5 text-[14px] leading-snug text-white/95">
+                                        <span className="mt-[3px] w-4 h-4 rounded-full flex items-center justify-center shrink-0 bg-[#ffc219]/20">
+                                            <Check size={11} strokeWidth={3} className="text-[#ffd66b]" />
+                                        </span>
+                                        <span className="line-clamp-1">{f}</span>
+                                    </li>
+                                ))}
+                            </ul>
                         )}
-
                         <div className="shrink-0 mt-auto pt-4 flex flex-wrap items-center gap-3">
-                            <Link to={`${base}/${s.slug}`} className="group inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-semibold" style={{ background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440' }}>
+                            <Link to={`${base}/${s.slug}`} className="group inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-semibold text-[#051440]" style={{ background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)' }}>
                                 Xem chi tiết <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
                             </Link>
                             <AccessLink url={s.url} />
                         </div>
                     </div>
+                    </div>
                 </div>
 
-                {/* Dải chọn hệ thống + tiến trình tự chạy */}
-                <div ref={strip} className="relative flex overflow-x-auto border-t [scrollbar-width:none]" style={DIVIDER} role="tablist">
-                    {FEATURED.map((f, i) => {
-                        const on = i === index;
-                        return (
-                            <button
-                                key={f.slug}
-                                type="button"
-                                role="tab"
-                                aria-selected={on}
-                                onClick={() => go(i, i >= index ? 1 : -1)}
-                                className={`relative shrink-0 min-w-[150px] flex-1 px-4 py-3.5 text-left text-[13px] font-semibold leading-snug transition-colors ${i ? 'border-l' : ''}`}
-                                style={{ ...DIVIDER, color: on ? C.gold : C.meta, background: on ? 'var(--cds-badge-bg)' : 'transparent' }}
-                            >
-                                <span className="line-clamp-1">{f.short}</span>
-                                {on && (
-                                    <span className="absolute left-0 right-0 bottom-0 h-[3px]" style={{ background: 'var(--cds-badge-bg)' }}>
-                                        <span
-                                            key={index}
-                                            className="cds-fs-bar block h-full"
-                                            style={{ background: 'linear-gradient(90deg, #ffd66b, #ffc219)', animationPlayState: hover ? 'paused' : 'running' }}
-                                            onAnimationEnd={next}
-                                        />
-                                    </span>
-                                )}
-                            </button>
-                        );
-                    })}
-                </div>
+                {/* Tiến trình tự chuyển slide */}
+                <span className="absolute inset-x-0 bottom-0 h-[3px] z-10" style={{ background: 'var(--cds-badge-bg)' }} aria-hidden="true">
+                    <span
+                        key={index}
+                        className="cds-fs-bar block h-full"
+                        style={{ background: 'linear-gradient(90deg, #ffd66b, #ffc219)', animationPlayState: hover || open ? 'paused' : 'running' }}
+                        onAnimationEnd={next}
+                    />
+                </span>
             </div>
         </section>
     );

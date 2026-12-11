@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowRight, CalendarCheck2, CalendarDays, ChevronRight, FileText, Landmark, Loader2 } from 'lucide-react';
+import { ArrowRight, CalendarCheck2, CalendarDays, ChevronRight, FileText, Landmark, Loader2, Search, X } from 'lucide-react';
 import { DOCUMENTS, getDocument, getSoftware } from '../../data/chuyenDoiSoData';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Pagination, Reveal, themeVars, titleGradient, useCds, useSectionFont,
@@ -58,19 +58,19 @@ const DocLink = ({ doc, className = '', style, children }) => {
     return <Link to={`${base}/van-ban/${doc.key}`} className={`cds-doc-link group ${className}`} style={style} title={`${docName(doc)} ${doc.title}`}>{children}</Link>;
 };
 
-/* ===================== Khối "Văn bản, tài liệu" trên trang chuyên mục ===================== */
+/* ===================== Khối "Văn bản pháp luật về chuyển đổi số" trên trang chuyên mục ===================== */
 
 export const DocumentsBlock = () => {
     const { base } = useCds();
     const listUrl = `${base}/van-ban`;
     const items = SORTED.slice(0, 6);
     return (
-        <section className="pt-14" aria-labelledby="cds-docs-title">
+        <section id="van-ban-phap-luat" className="pt-14 scroll-mt-6" aria-labelledby="cds-docs-title">
             <style>{DOC_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
                 <h2 id="cds-docs-title" className="text-[28px] md:text-[32px] font-semibold leading-tight">
                     <Link to={listUrl} className="group inline-flex items-center gap-2" style={titleGradient}>
-                        Văn bản, tài liệu
+                        Văn bản pháp luật về chuyển đổi số
                         <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
@@ -109,6 +109,14 @@ export const DocumentsBlock = () => {
 
 const SIZES = [5, 10, 20];
 
+// Tìm kiếm không phân biệt dấu tiếng Việt
+const fold = (s = '') => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const SEARCH_INDEX = SORTED.map((d) => ({ d, text: fold(`${d.type} ${d.number} ${d.title} ${d.agency} ${d.signer || ''} ${d.issued}`) }));
+const TYPE_FILTERS = [
+    { key: 'all', label: 'Tất cả', count: SORTED.length },
+    ...[...new Set(SORTED.map((d) => d.type))].map((t) => ({ key: t, label: t, count: SORTED.filter((d) => d.type === t).length })),
+];
+
 const PageShell = ({ mode, base, banner, children }) => (
     <CdsTheme.Provider value={{ mode, base }}>
         <div className={`cds-${mode} relative min-h-screen overflow-hidden`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
@@ -131,7 +139,7 @@ const Crumbs = ({ base, current }) => (
         <ChevronRight size={14} className="opacity-60" />
         <Link to={base} className="hover:underline">Chuyển đổi số</Link>
         <ChevronRight size={14} className="opacity-60" />
-        {current ? <Link to={`${base}/van-ban`} className="hover:underline">Văn bản, tài liệu</Link> : <span style={{ color: C.text }}>Văn bản, tài liệu</span>}
+        {current ? <Link to={`${base}/van-ban`} className="hover:underline">Văn bản pháp luật về chuyển đổi số</Link> : <span style={{ color: C.text }}>Văn bản pháp luật về chuyển đổi số</span>}
     </nav>
 );
 
@@ -140,8 +148,15 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
     useSectionFont();
     const [page, setPage] = useState(1);
     const [size, setSize] = useState(10);
-    useEffect(() => { document.title = 'Văn bản, tài liệu - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
-    const items = useMemo(() => SORTED.slice((page - 1) * size, page * size), [page, size]);
+    const [q, setQ] = useState('');
+    const [type, setType] = useState('all');
+    useEffect(() => { document.title = 'Văn bản pháp luật về chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
+    useEffect(() => { setPage(1); }, [q, type, size]);
+    const list = useMemo(() => {
+        const kw = fold(q.trim());
+        return SEARCH_INDEX.filter(({ d, text }) => (type === 'all' || d.type === type) && (!kw || text.includes(kw))).map(({ d }) => d);
+    }, [q, type]);
+    const items = list.slice((page - 1) * size, page * size);
 
     return (
         <PageShell
@@ -149,13 +164,57 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
             base={base}
             banner={(
                 <PageBanner
-                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Văn bản, tài liệu' }]}
-                    title="Văn bản, tài liệu"
+                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Văn bản pháp luật về chuyển đổi số' }]}
+                    title="Văn bản pháp luật về chuyển đổi số"
                     desc="Văn bản quy phạm pháp luật, văn bản chỉ đạo điều hành liên quan đến chuyển đổi số trong xây dựng và thi hành pháp luật."
                 />
             )}
         >
-            <ul className="flex flex-col">
+            {/* Tìm kiếm + lọc loại văn bản */}
+            <div className="flex flex-col md:flex-row md:items-center gap-3 pb-5 border-b" style={DIVIDER}>
+                <label className="relative flex-1 max-w-[520px]">
+                    <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: C.meta }} />
+                    <input
+                        type="search"
+                        value={q}
+                        onChange={(e) => setQ(e.target.value)}
+                        placeholder="Tìm theo số hiệu, trích yếu, cơ quan ban hành..."
+                        aria-label="Tìm kiếm văn bản"
+                        className="w-full rounded-full border outline-none py-3 pl-11 pr-11 text-[15px] transition-shadow focus:shadow-[0_0_0_3px_rgba(255,194,25,0.25)] [&::-webkit-search-cancel-button]:hidden"
+                        style={{ background: 'var(--cds-badge-bg)', color: C.text, borderColor: 'var(--cds-chip-border)' }}
+                    />
+                    {q && (
+                        <button type="button" onClick={() => setQ('')} aria-label="Xóa từ khóa" className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center hover:opacity-80" style={{ color: C.meta }}>
+                            <X size={16} />
+                        </button>
+                    )}
+                </label>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo loại văn bản">
+                    {TYPE_FILTERS.map((t) => {
+                        const on = type === t.key;
+                        return (
+                            <button
+                                key={t.key}
+                                type="button"
+                                onClick={() => setType(t.key)}
+                                aria-pressed={on}
+                                className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold border transition-all"
+                                style={on
+                                    ? { background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440', borderColor: 'transparent', boxShadow: '0 8px 20px -10px rgba(255,194,25,0.7)' }
+                                    : { background: 'var(--cds-badge-bg)', color: C.text, borderColor: 'var(--cds-chip-border)' }}
+                            >
+                                {t.label}
+                                <span className="text-[11.5px] min-w-[20px] h-[20px] px-1.5 rounded-full flex items-center justify-center" style={on ? { background: 'rgba(5,20,64,0.16)' } : { background: 'var(--cds-badge-bg)', color: 'var(--cds-badge-fg)' }}>{t.count}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {items.length === 0 && (
+                <p className="text-center py-16 text-[15px]" style={{ color: C.meta }}>Không tìm thấy văn bản phù hợp{q ? ` với từ khóa “${q}”` : ''}.</p>
+            )}
+            <ul key={`${q}-${type}-${page}-${size}`} className="flex flex-col">
                 {items.map((d, i) => {
                     const sw = d.related ? getSoftware(d.related) : null;
                     return (
@@ -177,7 +236,9 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
                     );
                 })}
             </ul>
-            <Pagination page={page} pageSize={size} total={SORTED.length} sizes={SIZES} unit="văn bản" onPage={(n) => { setPage(n); window.scrollTo({ top: 0, behavior: 'smooth' }); }} onSize={(n) => { setSize(n); setPage(1); }} />
+            {list.length > 0 && (
+                <Pagination page={page} pageSize={size} total={list.length} sizes={SIZES} unit="văn bản" onPage={(n) => { setPage(n); window.scrollTo({ top: 0, behavior: 'smooth' }); }} onSize={setSize} />
+            )}
         </PageShell>
     );
 }

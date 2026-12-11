@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, LayoutGrid } from 'lucide-react';
 import { SOFTWARE } from '../../data/chuyenDoiSoData';
 import { VN_CITIES, VN_ISLANDS, VN_PATHS } from '../../data/vietnamMap';
 import { useCds } from './ChuyenDoiSoShared';
@@ -322,7 +323,9 @@ const ORBIT_SLUGS = [
     'ai-phap-luat',
     'cong-du-lieu-mo',
 ];
-const ORBIT_ITEMS = ORBIT_SLUGS.map((s) => SOFTWARE.find((x) => x.slug === s)).filter(Boolean);
+// Mục cuối: "Các hệ thống khác" dẫn tới trang danh sách đầy đủ
+const MORE_ITEM = { slug: 'he-thong', short: 'Các hệ thống khác', name: 'Danh sách hệ thống thông tin', more: true };
+const ORBIT_ITEMS = [...ORBIT_SLUGS.map((s) => SOFTWARE.find((x) => x.slug === s)).filter(Boolean), MORE_ITEM];
 // Logo đơn vị chủ quản (nguồn: mục "Cổng trang thành phần" trên moj.gov.vn)
 const LOGO_DIR = '/images/chuyen-doi-so/don-vi';
 const UNITS = {
@@ -346,6 +349,30 @@ const ORBIT_UNIT = {
 const OrbitBadge = React.forwardRef(({ item, onEnter, onLeave }, ref) => {
     const unit = UNITS[ORBIT_UNIT[item.slug]] || UNITS.btp;
     const { base } = useCds();
+    if (item.more) {
+        return (
+            <Link
+                ref={ref}
+                to={`${base}/he-thong`}
+                className="cds-orbit-badge cds-keep absolute left-0 top-0 group will-change-transform outline-none"
+                aria-label={`Các hệ thống khác – xem tất cả ${SOFTWARE.length} hệ thống`}
+                onMouseEnter={onEnter}
+                onMouseLeave={onLeave}
+                onFocus={onEnter}
+                onBlur={onLeave}
+            >
+                <span className="cds-orbit-pill flex items-center gap-2.5 rounded-full border border-[#ffd66b]/60 bg-[#081a52] pl-1 pr-4 py-1 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.9)] whitespace-nowrap">
+                    <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-[#051440] shadow-[0_0_0_1.5px_rgba(255,214,107,0.55)]" style={{ background: 'linear-gradient(135deg, #ffe58a, #ffc219 55%, #f59e0b)' }}>
+                        <LayoutGrid size={17} strokeWidth={2.4} />
+                    </span>
+                    <span className="leading-tight">
+                        <span className="block text-[12.5px] font-semibold text-white">{item.short}</span>
+                        <span className="flex items-center gap-1 text-[10px] text-[#ffd66b]">Xem tất cả {SOFTWARE.length} hệ thống <ArrowRight size={10} /></span>
+                    </span>
+                </span>
+            </Link>
+        );
+    }
     return (
         <Link
             ref={ref}
@@ -523,7 +550,7 @@ export const VietnamHero = ({ visual = 'map' }) => {
                 <OrbitBadge key={it.slug} item={it} onEnter={enter(i)} onLeave={leave} ref={(el) => { refs.current[i] = el; }} />
             ))}
 
-            {activeItem && (
+            {activeItem && !activeItem.more && (
                 <SystemPopover key={activeItem.slug} ref={popRef} item={activeItem} below={below} onEnter={keep} onLeave={leave} />
             )}
         </div>

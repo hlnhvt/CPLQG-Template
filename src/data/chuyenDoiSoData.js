@@ -14,6 +14,37 @@ import {
 /* ============================== NGUỒN ============================== */
 
 export const SOURCES = {
+    // Nguồn cho chuyên mục Dịch vụ pháp lý số (không có ngày nên không vào danh sách tin)
+    svcLltp: {
+        site: 'luatvietnam.vn',
+        title: 'Từ 01/10/2024: Thí điểm cấp Phiếu lý lịch tư pháp qua ứng dụng VNeID trên toàn quốc',
+        url: 'https://luatvietnam.vn/tin-van-ban-moi/tu-01-10-2024-mo-rong-thi-diem-cap-phieu-ly-lich-tu-phap-qua-ung-dung-vneid-186-98972-article.html',
+    },
+    svcThads: {
+        site: 'vietnamplus.vn',
+        title: 'Từ 1/7/2026, nhiều thủ tục thi hành án dân sự sẽ thực hiện trực tuyến',
+        url: 'https://www.vietnamplus.vn/tu-172026-nhieu-thu-tuc-thi-hanh-an-dan-su-se-thuc-hien-truc-tuyen-post1110384.html',
+    },
+    svcCongChung: {
+        site: 'lsvn.vn',
+        title: 'Công chứng điện tử được áp dụng từ 01/7/2025',
+        url: 'https://lsvn.vn/cong-chung-dien-tu-duoc-ap-dung-tu-01-7-2025-a154059.html',
+    },
+    ndHopTac: {
+        site: 'nhandan.vn', date: '11/09/2026',
+        title: "Hợp tác để thích ứng với công nghệ",
+        url: 'https://nhandan.vn/hop-tac-de-thich-ung-voi-cong-nghe-post987553.html',
+    },
+    dcplHeSinhThai: {
+        site: 'danchuphapluat.vn', date: '19/08/2026',
+        title: "Thiết kế hệ sinh thái trí tuệ nhân tạo hỗ trợ toàn bộ vòng đời xây dựng và thi hành pháp luật",
+        url: 'https://danchuphapluat.vn/thiet-ke-he-sinh-thai-tri-tue-nhan-tao-ho-tro-toan-bo-vong-doi-xay-dung-va-thi-hanh-phap-luat-10167.html',
+    },
+    bplAsean: {
+        site: 'baophapluat.vn', date: '18/08/2026',
+        title: "Khai mạc Diễn đàn Pháp luật ASEAN năm 2026: Đưa ASEAN thành hình mẫu ứng dụng trí tuệ nhân tạo có trách nhiệm",
+        url: 'https://doanhnhan.baophapluat.vn/khai-mac-dien-dan-phap-luat-asean-nam-2026-dua-asean-thanh-hinh-mau-ung-dung-tri-tue-nhan-tao-co-trach-nhiem-55df3472.html',
+    },
     dcpl0625: {
         site: 'danchuphapluat.vn', date: '03/06/2025',
         title: "Cổng Pháp luật quốc gia phải trở thành nền tảng kết nối giữa Nhà nước pháp quyền và người dân trong kỷ nguyên số",
@@ -754,6 +785,9 @@ export const SITE_NAMES = {
 const NEWS_EXCLUDE = new Set(['dataMoj', 'luatHt', 'thads0113', 'vbpl', 'nd52', 'lvn2626', 'lvn35', 'aipl', 'dcpl2023gdbd']);
 // Tóm lược nội dung (biên tập lại, không sao chép nguyên văn) và ảnh đại diện của bài gốc
 export const NEWS_CONTENT = {
+    ndHopTac: { image: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-NRxqCmVYH4S9hcWLXTfWF8xkSt2smczGF8Hz2pIsonY/221.jpg.webp", sapo: "Tại Diễn đàn Pháp luật ASEAN năm 2026, đại biểu các nước và tổ chức quốc tế chia sẻ kinh nghiệm ứng dụng trí tuệ nhân tạo (AI) trong xây dựng và thi hành pháp luật, đồng thời nhấn mạnh yêu cầu tăng cường hợp tác trong ASEAN.", points: ["Philippines: một số cơ quan Chính phủ phát triển mô hình ngôn ngữ lớn phù hợp nhu cầu trong nước, như “eLegis Reference System” của Bộ Nội vụ và “iTanong” của Bộ Khoa học và Công nghệ.", "Theo chuyên gia Viện Nghiên cứu Kinh tế ASEAN và Đông Á, AI được dùng để phân tích tài liệu tại Brazil, Hy Lạp; phân luồng vụ việc tại Pháp; ghi âm, dịch thuật ở Tây Ban Nha, Slovenia, Hy Lạp.", "Singapore áp dụng khuôn khổ quản trị việc sử dụng AI gồm 5 lớp, từ luật do cơ quan lập pháp ban hành đến các khuôn khổ tự nguyện, tương ứng với mức độ rủi ro của công cụ."] },
+    dcplHeSinhThai: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/082026/18/21/in_article/in_social/1787048452875-2177887111381105279-2177887111381105279-3f9df8d2f5e54e26e25f9dc8dfe06ce6-120260818212403.jpg?v=2.720260907143942", sapo: "Chiều 18/8, phiên toàn thể 2 của Diễn đàn Pháp luật ASEAN năm 2026 thảo luận các mô hình, kinh nghiệm và định hướng ứng dụng trí tuệ nhân tạo trong xây dựng, tổ chức thi hành pháp luật và hoạt động tư pháp.", points: ["Kinh nghiệm quốc tế cho thấy AI không thay thế vai trò của chủ thể có thẩm quyền mà là công cụ hỗ trợ phân tích dữ liệu, xây dựng chính sách, hoàn thiện hệ thống pháp luật.", "Đề xuất Việt Nam chuyển từ ứng dụng AI ở một số công đoạn sang thiết kế hệ sinh thái AI hỗ trợ toàn bộ vòng đời xây dựng và thi hành pháp luật; tăng cường trao đổi kinh nghiệm với OECD, Liên hợp quốc, Ngân hàng Thế giới và các nước ASEAN.", "Các nước ASEAN chọn điểm khởi đầu khác nhau nhưng đều không xem AI là giải pháp tách rời dữ liệu, quy trình và trách nhiệm của cơ quan sử dụng; hợp tác khu vực nên tập trung chia sẻ phương pháp, dữ liệu, kết quả thử nghiệm và bài học quản trị."] },
+    bplAsean: { image: "https://cdn.baophapluat.vn/1200x630/uploaded/images/2026/08/18/b2d47aea-901c-4859-8307-ea71434f715d.jpg", sapo: "Sáng 18/8, Diễn đàn Pháp luật ASEAN năm 2026 với chủ đề “Ứng dụng trí tuệ nhân tạo trong công tác xây dựng và thi hành pháp luật trong kỷ nguyên số” do Bộ Tư pháp Việt Nam đăng cai đã khai mạc tại Hà Nội.", points: ["Tham dự có lãnh đạo Bộ Tư pháp các nước ASEAN, Ban Thư ký ASEAN, Bộ Tư pháp Nhật Bản và các đối tác phát triển.", "Phó Thủ tướng Lê Tiến Châu nêu 3 câu hỏi lớn: pháp luật điều chỉnh AI thế nào để vừa bảo vệ quyền con người vừa không cản trở đổi mới sáng tạo; AI hỗ trợ nâng cao chất lượng xây dựng và thi hành pháp luật ra sao; AI mang lại lợi ích gì cho người dân, doanh nghiệp.", "Các thách thức về bảo mật dữ liệu, đạo đức thuật toán, an ninh mạng vượt quá năng lực của một quốc gia đơn lẻ, đòi hỏi các nước cùng hợp tác."] },
     dcpl0625: { image: "https://danchuphapluat.vn/stores/news_dataimages/2025/062025/03/01/in_social/026-bo-tuong-kl220250603013040.png?v=2.720260907143942", sapo: "Chiều 02/6, Bộ trưởng Nguyễn Hải Ninh chủ trì buổi làm việc với các đơn vị về hoàn thiện Cổng Pháp luật quốc gia; Thứ trưởng Nguyễn Thanh Tịnh đồng chủ trì.", points: ["Với các doanh nghiệp công nghệ mong muốn hợp tác, Bộ Tư pháp sẽ đưa ra các “bài toán mở” về dịch vụ, yêu cầu kỹ thuật và kinh phí, trên tinh thần minh bạch, hiệu quả.", "Cơ chế định mức, đơn giá có thể được xây dựng linh hoạt, cập nhật hằng năm theo hiệu quả vận hành thực tế.", "Mô hình hợp tác công – tư tiếp tục được phát huy trên nguyên tắc rõ ràng, hài hòa lợi ích giữa khu vực công và tư, minh bạch trách nhiệm và chi phí."] },
     lsvnDeAn: { image: "http://img.lsvn.vn/resize/862qvqci5hp4spWhLQdwDg2/upload/2026/10/21/doi-moi-manh-me-cong-tac-pho-bien-giao-duc-phap-luat-tren-moi-truong-so-2264-10024915.jpg", sapo: "Ngày 20/10/2026, Bộ trưởng Bộ Tư pháp ký Quyết định số 2285/QĐ-BTP ban hành Kế hoạch triển khai Đề án “Phát triển Cổng Pháp luật quốc gia giai đoạn 2026 – 2030”.", points: ["Kế hoạch xác định 6 nhóm nhiệm vụ, giải pháp, triển khai theo hai giai đoạn.", "Từ năm 2027 đến năm 2030, Bộ Tư pháp thúc đẩy hợp tác phát triển các sản phẩm, dịch vụ ứng dụng công nghệ số, khai thác dữ liệu và trí tuệ nhân tạo phục vụ nhu cầu của xã hội trong lĩnh vực xây dựng, thi hành pháp luật.", "Bộ Tư pháp tăng cường hợp tác, thu hút cá nhân, cơ quan, tổ chức, doanh nghiệp tham gia cung cấp, phát triển sản phẩm, dịch vụ ứng dụng công nghệ số trong lĩnh vực pháp luật."] },
     ndBdhvs: { image: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-DGVXsdcMNSAR4cJbWyx-FCoqoBIYryjD5c5BawCpvoIjmazFDnuVqBulG_K2WR9Slz6zV7omNGBApAQlI2YRqA/cna-bo-truc-tuyen-1082.jpg.webp", sapo: "Bộ Tư pháp ban hành Kế hoạch thực hiện Phong trào “Bình dân học vụ số” nhằm nâng cao nhận thức và hành động về vai trò của chuyển đổi số trong bộ, ngành tư pháp.", points: ["Mục tiêu đến năm 2026, 100% công chức, viên chức và người lao động thuộc Bộ có hiểu biết về chuyển đổi số, kiến thức, kỹ năng số; 80% tham gia các khóa đào tạo do Bộ phát động trên Nền tảng học trực tuyến “Bình dân học vụ số”.", "Kế hoạch yêu cầu lồng ghép nội dung phổ biến, giáo dục pháp luật vào phong trào “học tập số”.", "Xây dựng bộ tài liệu truyền thông (infographic, video clip, tài liệu hỏi đáp) phục vụ phổ biến kiến thức pháp luật và kỹ năng số."] },
@@ -802,6 +836,7 @@ SOFTWARE.forEach((s) => new Set(s.sources || []).forEach((k) => { (NEWS_REFS[k] 
 
 // Giờ đăng (giờ Việt Nam) lấy từ siêu dữ liệu bài gốc; bài trên Cổng TTĐT Bộ Tư pháp không công bố giờ đăng
 const NEWS_TIMES = {
+    ndHopTac: '15:35', dcplHeSinhThai: '07:28', bplAsean: '10:40',
     dcpl0625: '16:47', lsvnDeAn: '10:40', ndBdhvs: '22:39', dbndBdhvs: '10:18', ndPhaLong: '13:13',
     dbnd1130: '23:11',
     lsvn1130: '11:24',
@@ -832,9 +867,9 @@ const toTime = (d, t = '00:00') => { const [dd, mm, yy] = d.split('/').map(Numbe
 // Chuyên mục tin
 export const NEWS_TOPICS = [
     {
-        key: 'doanh-nghiep-cong-nghe-so', title: 'Đồng hành cùng doanh nghiệp công nghệ số',
-        desc: 'Chính sách, hợp tác công – tư thúc đẩy doanh nghiệp công nghệ số tham gia cung cấp sản phẩm, dịch vụ, tiện ích số trong lĩnh vực pháp luật.',
-        keys: ['lsvnDeAn', 'dcpl0625', 'bpl0531'],
+        key: 'kinh-nghiem-chuyen-doi-so', title: 'Kinh nghiệm chuyển đổi số',
+        desc: 'Kinh nghiệm chuyển đổi số, ứng dụng trí tuệ nhân tạo trong xây dựng và thi hành pháp luật của các quốc gia, tổ chức quốc tế.',
+        keys: ['ndHopTac', 'dcplHeSinhThai', 'bplAsean'],
     },
     {
         key: 'hoc-tap-so', title: 'Pháp luật trong phong trào Học tập số',
@@ -853,16 +888,23 @@ export const NEWS = (() => {
         .map(([key, s]) => ({ key, title: s.title, url: s.url, date: s.date, time: NEWS_TIMES[key] || '', site: SITE_NAMES[s.site] || s.site, image: NEWS_IMAGES[key] || NEWS_CONTENT[key]?.image || null, sapo: NEWS_CONTENT[key]?.sapo || '', points: NEWS_CONTENT[key]?.points || [], related: NEWS_REFS[key]?.length === 1 ? NEWS_REFS[key][0] : null }));
 })();
 
-/* ===================== Văn bản, tài liệu ===================== */
+/* ===================== Văn bản pháp luật về chuyển đổi số ===================== */
 
 // Thuộc tính theo Công báo điện tử Chính phủ (congbao.chinhphu.vn); toàn văn: bản PDF Công báo hoặc bản chữ
 const CONG_BAO = 'Công báo điện tử Chính phủ';
 export const DOCUMENTS = [
     {
-        key: 'luat-ho-tich-2026', type: 'Luật', number: '03/2026/QH16', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
-        issued: '23/04/2026', effective: '01/03/2027', gazette: 'Công báo số 285 ngày 27/05/2026',
-        title: 'Luật Hộ tịch', related: 'co-so-du-lieu-ho-tich-dien-tu',
-        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/27/469530-1779268193_v1_1779843006_signed.pdf' }],
+        key: 'luat-chuyen-doi-so-2025', type: 'Luật', number: '148/2025/QH15', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
+        issued: '11/12/2025', effective: '01/07/2026', gazette: 'Công báo số 43 ngày 22/01/2026',
+        title: 'Luật Chuyển đổi số',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/26/148signed-1769418728734489723587.pdf' }],
+        source: CONG_BAO,
+    },
+    {
+        key: 'luat-du-lieu-2024', type: 'Luật', number: '60/2024/QH15', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
+        issued: '30/11/2024', effective: '01/07/2025', gazette: 'Công báo số 1523 + 1524 ngày 29/12/2024',
+        title: 'Luật Dữ liệu',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/11/43563/53654-1-20241523-152460-2024-qh15.pdf' }],
         source: CONG_BAO,
     },
     {
@@ -880,21 +922,10 @@ export const DOCUMENTS = [
         source: CONG_BAO,
     },
     {
-        key: 'luat-thi-hanh-an-dan-su-2025', type: 'Luật', number: '106/2025/QH15', agency: 'Quốc hội',
-        issued: '05/12/2025', effective: '01/07/2026',
-        title: 'Luật Thi hành án dân sự', related: 'du-lieu-thi-hanh-an-dan-su',
-        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/23/106signed-1769138719665511309712.pdf' }],
-        source: CONG_BAO,
-    },
-    {
-        key: 'nd-99-2022-nd-cp', type: 'Nghị định', number: '99/2022/NĐ-CP', agency: 'Chính phủ',
-        issued: '30/11/2022', effective: '15/01/2023', gazette: 'Công báo số 897 + 898, 899 + 900, 901 + 902',
-        title: 'Về đăng ký biện pháp bảo đảm', related: 'dang-ky-giao-dich-bao-dam-truc-tuyen',
-        files: [
-            { label: 'Phần 1 (Công báo số 897 + 898)', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38274/42494-1-2022897-89899-2022-nd-cp.pdf' },
-            { label: 'Phần 2 (Công báo số 899 + 900)', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38274/42499-1-2022899-90099-2022-nd-cp.pdf' },
-            { label: 'Phần 3 (Công báo số 901 + 902)', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38274/42502-1-2022901-90299-2022-nd-cp.pdf' },
-        ],
+        key: 'qd-766-qd-ttg', type: 'Quyết định', number: '766/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Nguyễn Chí Dũng',
+        issued: '15/04/2025', effective: '15/04/2025', gazette: 'Công báo số 673 + 674 ngày 28/04/2025',
+        title: 'Phê duyệt Đề án “Chuyển đổi số trong công tác phổ biến, giáo dục pháp luật giai đoạn 2025 – 2030”',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/4/44751/56092-1-2025673-674766-qd-ttg.pdf' }],
         source: CONG_BAO,
     },
     {
@@ -906,3 +937,88 @@ export const DOCUMENTS = [
     },
 ];
 export const getDocument = (key) => DOCUMENTS.find((d) => d.key === key);
+
+/* ===================== Dịch vụ pháp lý số ===================== */
+
+// Trạng thái ghi trung thực theo nguồn: chỉ gắn "Đang vận hành" khi có nguồn xác nhận
+export const SERVICE_STATUS = {
+    live: { label: 'Đang vận hành', desc: 'Dịch vụ đã được triển khai, người dân, doanh nghiệp có thể sử dụng.' },
+    pilot: { label: 'Thí điểm', desc: 'Dịch vụ được triển khai thí điểm theo quyết định của cơ quan có thẩm quyền.' },
+    legal: { label: 'Đã có khung pháp lý', desc: 'Pháp luật đã quy định; việc triển khai phụ thuộc lộ trình của cơ quan, đơn vị thực hiện.' },
+};
+
+export const SERVICE_GROUPS = [
+    { key: 'tim-hieu', label: 'Tìm hiểu pháp luật' },
+    { key: 'xay-dung', label: 'Tham gia xây dựng pháp luật' },
+    { key: 'thu-tuc', label: 'Thực hiện thủ tục hành chính' },
+];
+
+export const DIGITAL_SERVICES = [
+    {
+        key: 'ai-phap-luat', group: 'tim-hieu', status: 'live', icon: 'Bot', featured: true,
+        name: 'Hỏi đáp pháp luật với AI Pháp luật',
+        benefit: 'Đặt câu hỏi bằng ngôn ngữ tự nhiên, nhận câu trả lời kèm căn cứ pháp lý, sử dụng miễn phí, mọi lúc, mọi nơi.',
+        provider: 'Cổng Pháp luật quốc gia', url: '/ai-phap-luat', cta: 'Đặt câu hỏi',
+        note: 'Gần 230 nghìn câu hỏi đã được gửi đến AI Pháp luật; tỷ lệ hài lòng gần 84%.', source: 'bpl1223',
+    },
+    {
+        key: 'tra-cuu-vbqppl', group: 'tim-hieu', status: 'live', icon: 'FileSearch', featured: true,
+        name: 'Tra cứu văn bản quy phạm pháp luật',
+        benefit: 'Tra cứu toàn văn, tình trạng hiệu lực của văn bản quy phạm pháp luật từ Cơ sở dữ liệu quốc gia về pháp luật.',
+        provider: 'Bộ Tư pháp', url: 'https://vbpl.vn', cta: 'Tra cứu văn bản',
+        legal: 'Nghị định số 52/2015/NĐ-CP ngày 28/5/2015 của Chính phủ về Cơ sở dữ liệu quốc gia về pháp luật.',
+    },
+    {
+        key: 'du-lieu-mo', group: 'tim-hieu', status: 'live', icon: 'Database',
+        name: 'Khai thác dữ liệu mở ngành Tư pháp',
+        benefit: 'Tiếp cận, khai thác các nhóm dữ liệu mở do Bộ Tư pháp công bố phục vụ nghiên cứu, phát triển sản phẩm, dịch vụ.',
+        provider: 'Bộ Tư pháp', url: 'https://data.moj.gov.vn', cta: 'Truy cập Cổng dữ liệu',
+    },
+    {
+        key: 'gop-y-du-thao', group: 'xay-dung', status: 'live', icon: 'FilePen', featured: true,
+        name: 'Góp ý dự thảo văn bản quy phạm pháp luật',
+        benefit: 'Tham gia ý kiến trực tuyến đối với dự thảo luật, nghị định, thông tư ngay trong thời gian lấy ý kiến.',
+        provider: 'Cổng Pháp luật quốc gia', url: '/du-thao', cta: 'Góp ý dự thảo',
+    },
+    {
+        key: 'phan-anh-kien-nghi', group: 'xay-dung', status: 'live', icon: 'MessageSquareWarning',
+        name: 'Phản ánh, kiến nghị về văn bản quy phạm pháp luật',
+        benefit: 'Gửi phản ánh, kiến nghị về quy định pháp luật chưa phù hợp, chồng chéo, vướng mắc trong thực tiễn thi hành.',
+        provider: 'Cổng Pháp luật quốc gia', url: '/phan-anh-kien-nghi', cta: 'Gửi phản ánh',
+    },
+    {
+        key: 'thu-tuc-hanh-chinh', group: 'thu-tuc', status: 'live', icon: 'ClipboardList', featured: true,
+        name: 'Nộp hồ sơ thủ tục hành chính lĩnh vực tư pháp',
+        benefit: 'Nộp hồ sơ, theo dõi tiến độ và nhận kết quả giải quyết thủ tục hành chính trực tuyến, không phải đến trụ sở cơ quan.',
+        provider: 'Cổng Dịch vụ công quốc gia', url: 'https://dichvucong.gov.vn', cta: 'Nộp hồ sơ trực tuyến',
+        note: 'Đến ngày 15/10/2026, Hệ thống thông tin giải quyết thủ tục hành chính có 10.911.087 hồ sơ, trong đó 97% nộp trực tuyến.', source: 'dcpl1017',
+    },
+    {
+        key: 'ly-lich-tu-phap-vneid', group: 'thu-tuc', status: 'pilot', icon: 'Fingerprint', featured: true,
+        name: 'Cấp Phiếu lý lịch tư pháp trên ứng dụng VNeID',
+        benefit: 'Gửi tờ khai, thanh toán phí và nhận Phiếu lý lịch tư pháp điện tử ngay trên ứng dụng VNeID.',
+        provider: 'Bộ Tư pháp, Bộ Công an', where: 'Thực hiện trên ứng dụng VNeID',
+        legal: 'Thủ tướng Chính phủ đồng ý mở rộng thí điểm trên toàn quốc từ ngày 01/10/2024 đến hết ngày 30/6/2025 (Công văn số 656/TTg-KSTT).', source: 'svcLltp',
+    },
+    {
+        key: 'dang-ky-bpbd', group: 'thu-tuc', status: 'live', icon: 'ShieldCheck', featured: true,
+        name: 'Đăng ký, cung cấp thông tin về biện pháp bảo đảm trực tuyến',
+        benefit: 'Đăng ký biện pháp bảo đảm bằng động sản và tra cứu thông tin về tài sản bảo đảm trực tuyến, trả kết quả nhanh chóng.',
+        provider: 'Cục Đăng ký giao dịch bảo đảm và Bồi thường nhà nước', url: 'https://dktructuyen.moj.gov.vn', cta: 'Đăng ký trực tuyến',
+        note: 'Hệ thống được vinh danh “Cơ quan Nhà nước chuyển đổi số xuất sắc năm 2024”.', source: 'dcplVda',
+    },
+    {
+        key: 'yeu-cau-thads', group: 'thu-tuc', status: 'legal', icon: 'Gavel',
+        name: 'Yêu cầu thi hành án dân sự trực tuyến',
+        benefit: 'Gửi yêu cầu thi hành án qua nền tảng điện tử; ngày yêu cầu được tính là ngày gửi thành công.',
+        provider: 'Cơ quan thi hành án dân sự', url: 'https://dichvucong.gov.vn', cta: 'Tới Cổng Dịch vụ công',
+        legal: 'Từ ngày 01/7/2026, nhiều thủ tục thi hành án dân sự được thực hiện trực tuyến theo quy định mới.', source: 'svcThads',
+    },
+    {
+        key: 'cong-chung-dien-tu', group: 'thu-tuc', status: 'legal', icon: 'FileSignature',
+        name: 'Công chứng điện tử',
+        benefit: 'Công chứng giao dịch trên môi trường điện tử, giảm thời gian đi lại, bảo đảm an toàn pháp lý.',
+        provider: 'Tổ chức hành nghề công chứng',
+        legal: 'Luật Công chứng số 46/2024/QH15 quy định về công chứng điện tử, có hiệu lực từ ngày 01/7/2025.', source: 'svcCongChung',
+    },
+];

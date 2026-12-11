@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Check, ChevronLeft, ChevronRight, Database, FileCheck2, Gauge, Link2, Sparkles } from 'lucide-react';
+import { ArrowRight, Award, Check, ChevronLeft, ChevronRight, Database, FileCheck2, Gauge, Link2, Sparkles } from 'lucide-react';
 import { getCategory } from '../../data/chuyenDoiSoData';
 
 /* ===================== Font & bảng màu (theo tinh thần AI4VN) ===================== */
@@ -388,6 +388,32 @@ export const StatusBadge = ({ status, variant = 'soft', className = '' }) => {
 
 /* ===================== Ảnh bìa tự sinh cho phần mềm ===================== */
 
+const firstUnitOf = (u) => (Array.isArray(u) ? u[0] : u) || 'Bộ Tư pháp';
+
+// Biểu trưng hệ thống: logo của đơn vị chủ quản (lấy theo item.unit)
+export const SystemEmblem = ({ item, size = 64, rings = true, className = '' }) => {
+    const unit = firstUnitOf(item.unit);
+    return (
+        <span className={`relative inline-flex items-center justify-center shrink-0 ${className}`} style={{ width: size, height: size }} title={unit}>
+            {rings && [1.3, 1.65, 2.05].map((k, i) => (
+                <span
+                    key={k}
+                    aria-hidden="true"
+                    className="absolute rounded-full pointer-events-none"
+                    style={{ width: size * k, height: size * k, border: `1px solid rgba(255,255,255,${0.34 - i * 0.1})` }}
+                />
+            ))}
+            <span
+                className="cds-cover-icon relative w-full h-full rounded-full bg-white flex items-center justify-center"
+                style={{ padding: size * 0.05, boxShadow: `0 ${size * 0.16}px ${size * 0.36}px -${size * 0.12}px rgba(3,12,40,0.65)` }}
+            >
+                <img src={unitLogo(unit)} alt={`Logo ${unit}`} className="w-full h-full object-contain" />
+            </span>
+        </span>
+    );
+};
+
+// Ảnh đại diện hệ thống: logo đơn vị chủ quản + tên ngắn trên nền màu theo nhóm hệ thống
 export const Cover = ({ item, large = false, className = '' }) => {
     const cat = getCategory(item.category);
     return (
@@ -395,26 +421,22 @@ export const Cover = ({ item, large = false, className = '' }) => {
             className={`cds-keep relative overflow-hidden ${className}`}
             style={{ background: `linear-gradient(135deg, ${cat.from} 0%, ${cat.to} 120%)` }}
         >
-            <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,0.22), transparent 55%)' }} />
-            <img
-                src={DRUM_IMG}
-                alt=""
-                className={`absolute opacity-[0.2] cds-cover-ring ${large ? '-right-16 top-1/2 -translate-y-1/2 w-[460px] h-[460px]' : '-right-12 top-1/2 -translate-y-1/2 w-[260px] h-[260px]'}`}
-                style={{ filter: 'brightness(3) saturate(0)' }}
-            />
+            <div className="absolute inset-0" style={{ background: 'radial-gradient(80% 80% at 50% 42%, rgba(255,255,255,0.24), transparent 70%)' }} />
             <div className="absolute inset-0 cds-cover-grid opacity-40" />
 
-            <div className={`relative h-full flex flex-col justify-between ${large ? 'p-7' : 'p-4'}`}>
-                <div className="flex items-start justify-between gap-2">
-                    <span className="flex items-center gap-2 shrink-0 whitespace-nowrap">
-                        <img src="/logo.png" alt="" className={large ? 'w-7 h-7' : 'w-5 h-5'} />
-                        <span className={`font-semibold uppercase tracking-wider text-white/95 ${large ? 'text-[12px]' : 'text-[10px]'}`}>Bộ Tư pháp</span>
-                    </span>
-                </div>
-                <div>
-                    <StatusBadge status={item.status} variant="glass" />
-                </div>
+            <div className={`relative h-full flex flex-col items-center justify-center text-center ${large ? 'gap-6 px-8' : 'gap-3.5 px-4'}`}>
+                <SystemEmblem item={item} size={large ? 112 : 62} />
+                <span
+                    className={`relative font-bold leading-tight text-white line-clamp-2 ${large ? 'text-[22px] max-w-[80%]' : 'text-[14px] max-w-[88%]'}`}
+                    style={{ textShadow: '0 2px 10px rgba(3,12,40,0.35)' }}
+                >
+                    {item.short || item.name}
+                </span>
             </div>
+
+            <span className={`absolute ${large ? 'left-5 top-5' : 'left-3 top-3'}`}>
+                <StatusBadge status={item.status} variant="glass" />
+            </span>
             <span className="cds-shine" aria-hidden="true" />
         </div>
     );
@@ -494,7 +516,6 @@ export const SoftwareCard = ({ item }) => {
     const [copied, setCopied] = useState(false);
     const { base } = useCds();
     const to = `${base}/${item.slug}`;
-    const metric = item.metrics[0];
 
     const copy = (e) => {
         e.preventDefault();
@@ -519,14 +540,9 @@ export const SoftwareCard = ({ item }) => {
                 <h3 className="text-[19px] font-bold leading-snug mb-3 line-clamp-2" style={titleGradient}>{item.name}</h3>
                 <p className="text-[14.5px] font-medium mb-4" style={{ color: C.meta }}>Nhóm hệ thống: {cat.label}</p>
                 <div className="mt-auto flex items-center gap-3 pt-1">
-                    {metric ? (
-                        <p className="flex-1 min-w-0 flex items-baseline gap-2">
-                            <span className="text-[20px] font-bold shrink-0" style={{ color: C.gold }}>{metric.value}</span>
-                            <span className="text-[13px] text-white/95 font-medium leading-snug line-clamp-2">{metric.label}</span>
-                        </p>
-                    ) : (
-                        <p className="flex-1 text-[13px] text-white/90 italic">Đang cập nhật số liệu</p>
-                    )}
+                    <span className="flex-1 inline-flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: C.gold }}>
+                        Xem chi tiết <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                    </span>
                     <button
                         type="button"
                         onClick={copy}

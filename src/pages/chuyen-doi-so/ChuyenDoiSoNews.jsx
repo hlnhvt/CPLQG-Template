@@ -80,7 +80,7 @@ export const FeaturedNews = () => {
     const right = rest.slice(4, 6);
 
     return (
-        <section className="pt-10" aria-labelledby="cds-news-title">
+        <section id="tin-tuc-noi-bat" className="pt-10 scroll-mt-6" aria-labelledby="cds-news-title">
             <style>{NEWS_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
                 <h2 id="cds-news-title" className="text-[28px] md:text-[32px] font-semibold leading-tight">
@@ -148,7 +148,7 @@ const TopicBlock = ({ topic, delay = 0 }) => {
     const items = NEWS.filter((n) => topic.keys.includes(n.key)).slice(0, 3);
     const [first, ...rest] = items;
     return (
-        <Reveal delay={delay} className="flex flex-col min-w-0">
+        <Reveal id={`chuyen-muc-${topic.key}`} delay={delay} className="flex flex-col min-w-0 scroll-mt-6">
             <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
                 <h2 className="text-[21px] md:text-[23px] font-semibold leading-snug">
                     <Link to={url} className="group inline-flex items-center gap-1.5" style={titleGradient}>
