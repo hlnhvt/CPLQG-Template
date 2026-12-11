@@ -91,10 +91,15 @@ const Gallery = ({ items }) => {
     const close = useCallback(() => setOpen(false), []);
     const paused = hover || open;
 
-    // Giữ ảnh nhỏ đang chọn luôn nằm trong vùng nhìn thấy
+    // Giữ ảnh nhỏ đang chọn trong vùng nhìn thấy: chỉ cuộn ngang dải ảnh nhỏ, không cuộn trang
     useEffect(() => {
-        const el = thumbs.current?.children[index];
-        if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        const strip = thumbs.current;
+        const el = strip?.children[index];
+        if (!strip || !el) return;
+        const left = el.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft;
+        if (left < strip.scrollLeft || left + el.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+            strip.scrollTo({ left: left - (strip.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+        }
     }, [index]);
 
     const onDown = (e) => { drag.current = { x: e.clientX, moved: false }; };
@@ -203,7 +208,7 @@ const AwardBlock = ({ award, refIndex }) => (
             <figure className="m-0 p-3 md:p-4">
                 <div className="group relative overflow-hidden rounded-xl border border-white/10">
                     <img src={award.image} alt={award.caption} className="w-full aspect-[3/2] object-cover transition-transform duration-700 group-hover:scale-[1.04]" loading="lazy" />
-                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#051440]/80 to-transparent pointer-events-none" />
+                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b2264]/80 to-transparent pointer-events-none" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-semibold text-[#051440]" style={{ background: 'linear-gradient(135deg, #ffe58a, #ffc219 55%, #f59e0b)', boxShadow: '0 6px 18px -6px rgba(255,194,25,0.7)' }}>
                         <Award size={13} strokeWidth={2.5} /> {award.short}
                     </span>

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Check, Database, FileCheck2, Gauge, Link2, Sparkles } from 'lucide-react';
+import { Award, Check, ChevronLeft, ChevronRight, Database, FileCheck2, Gauge, Link2, Sparkles } from 'lucide-react';
 import { getCategory } from '../../data/chuyenDoiSoData';
 
 /* ===================== Font & bảng màu (theo tinh thần AI4VN) ===================== */
@@ -17,21 +17,21 @@ export const C = {
 };
 const THEME_VARS = {
     dark: {
-        '--cds-bg': '#051440', '--cds-text': '#e4ecf6', '--cds-meta': '#d2def3', '--cds-meta-soft': 'rgba(210,222,243,0.9)', '--cds-gold': '#ffc219',
+        '--cds-bg': '#0b2264', '--cds-text': '#e4ecf6', '--cds-meta': '#d2def3', '--cds-meta-soft': 'rgba(210,222,243,0.9)', '--cds-gold': '#ffc219',
         '--cds-title': 'linear-gradient(180deg, #f5fcff 10%, #dcf4ff 50%, #b8dcfd 100%)',
         '--cds-title-2': 'linear-gradient(180deg, #dcf4ff, #b8dcfd)',
         '--cds-gold-title': 'linear-gradient(180deg, #fff6d6 0%, #ffd66b 55%, #f5a623 100%)',
-        '--cds-card-bg': 'linear-gradient(180deg, #0c2a78 0%, #081d58 100%)',
-        '--cds-panel': 'rgba(3,12,40,0.55)',
+        '--cds-card-bg': 'linear-gradient(180deg, #14348f 0%, #0f2a78 100%)',
+        '--cds-panel': 'rgba(6,22,70,0.6)',
         '--cds-panel-2': 'rgba(0,0,0,0.3)',
         '--cds-soft': 'rgba(255,255,255,0.025)',
-        '--cds-tab-bg': 'rgba(0,0,0,0.55)',
+        '--cds-tab-bg': 'rgba(5,18,58,0.7)',
         '--cds-hero-glow': 'radial-gradient(60% 60% at 20% 40%, rgba(37,99,235,0.35), transparent 70%), radial-gradient(50% 60% at 75% 45%, rgba(14,165,233,0.18), transparent 70%)',
-        '--cds-pop-bg': 'linear-gradient(160deg, rgba(14,42,122,0.97), rgba(5,20,64,0.97))',
-        '--cds-metric-bg': 'linear-gradient(160deg, rgba(12,42,120,0.75), rgba(5,20,64,0.6))',
-        '--cds-award-bg': 'linear-gradient(135deg, rgba(255,194,25,0.12) 0%, rgba(12,42,120,0.6) 38%, rgba(5,20,64,0.75) 100%)',
+        '--cds-pop-bg': 'linear-gradient(160deg, rgba(22,56,150,0.97), rgba(11,34,100,0.97))',
+        '--cds-metric-bg': 'linear-gradient(160deg, rgba(22,56,150,0.75), rgba(11,34,100,0.6))',
+        '--cds-award-bg': 'linear-gradient(135deg, rgba(255,194,25,0.12) 0%, rgba(22,56,150,0.6) 38%, rgba(11,34,100,0.75) 100%)',
         '--cds-badge-bg': 'rgba(255,255,255,0.1)', '--cds-badge-fg': 'rgba(255,255,255,0.7)',
-        '--cds-chip-bg': 'rgba(5,20,64,0.45)', '--cds-chip-border': 'rgba(255,214,107,0.25)',
+        '--cds-chip-bg': 'rgba(7,24,74,0.45)', '--cds-chip-border': 'rgba(255,214,107,0.25)',
     },
     light: {
         '--cds-bg': '#f3f6fb', '--cds-text': '#34445f', '--cds-meta': '#55647e', '--cds-meta-soft': 'rgba(85,100,126,0.9)', '--cds-gold': '#b45309',
@@ -416,6 +416,72 @@ export const Cover = ({ item, large = false, className = '' }) => {
                 </div>
             </div>
             <span className="cds-shine" aria-hidden="true" />
+        </div>
+    );
+};
+
+/* ===================== Phân trang ===================== */
+
+// Dãy số trang rút gọn: 1 … 4 5 6 … 12
+const pageItems = (page, total) => {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const out = [1];
+    const from = Math.max(2, page - 1); const to = Math.min(total - 1, page + 1);
+    if (from > 2) out.push('…l');
+    for (let i = from; i <= to; i++) out.push(i);
+    if (to < total - 1) out.push('…r');
+    out.push(total);
+    return out;
+};
+
+export const Pagination = ({ page, pageSize, total, sizes, onPage, onSize, unit = 'mục' }) => {
+    const pages = Math.max(1, Math.ceil(total / pageSize));
+    const from = total ? (page - 1) * pageSize + 1 : 0;
+    const to = Math.min(total, page * pageSize);
+    const btn = 'min-w-[38px] h-[38px] px-2 rounded-xl text-[14px] font-semibold flex items-center justify-center border transition-all duration-200';
+    const idle = { background: 'var(--cds-badge-bg)', color: C.text, borderColor: 'var(--cds-chip-border)' };
+    return (
+        <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]" style={{ color: C.meta }}>
+                <label className="flex items-center gap-2">
+                    <span>Hiển thị</span>
+                    <span className="relative">
+                        <select
+                            value={pageSize}
+                            onChange={(e) => onSize(Number(e.target.value))}
+                            aria-label={`Số ${unit} mỗi trang`}
+                            className="appearance-none rounded-xl border pl-3 pr-8 py-2 text-[14px] font-semibold outline-none cursor-pointer focus:shadow-[0_0_0_3px_rgba(255,194,25,0.25)]"
+                            style={{ background: 'var(--cds-badge-bg)', color: C.text, borderColor: 'var(--cds-chip-border)' }}
+                        >
+                            {sizes.map((n) => <option key={n} value={n} style={{ color: '#0b1f4d' }}>{n}</option>)}
+                        </select>
+                        <ChevronRight size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
+                    </span>
+                    <span>{unit}/trang</span>
+                </label>
+                <span className="opacity-80">·</span>
+                <span><b style={{ color: C.text }}>{from}–{to}</b> trong <b style={{ color: C.text }}>{total}</b> {unit}</span>
+            </div>
+            {pages > 1 && (
+                <nav className="flex items-center gap-1.5" aria-label="Phân trang">
+                    <button type="button" disabled={page === 1} onClick={() => onPage(page - 1)} className={`${btn} disabled:opacity-35 disabled:cursor-not-allowed hover:-translate-y-0.5`} style={idle} aria-label="Trang trước"><ChevronLeft size={17} /></button>
+                    {pageItems(page, pages).map((it) => (typeof it === 'string'
+                        ? <span key={it} className="px-1" style={{ color: C.meta }}>…</span>
+                        : (
+                            <button
+                                key={it}
+                                type="button"
+                                onClick={() => onPage(it)}
+                                aria-current={it === page ? 'page' : undefined}
+                                className={`${btn} ${it === page ? '' : 'hover:-translate-y-0.5'}`}
+                                style={it === page ? { background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440', borderColor: 'transparent', boxShadow: '0 8px 20px -8px rgba(255,194,25,0.7)' } : idle}
+                            >
+                                {it}
+                            </button>
+                        )))}
+                    <button type="button" disabled={page === pages} onClick={() => onPage(page + 1)} className={`${btn} disabled:opacity-35 disabled:cursor-not-allowed hover:-translate-y-0.5`} style={idle} aria-label="Trang sau"><ChevronRight size={17} /></button>
+                </nav>
+            )}
         </div>
     );
 };

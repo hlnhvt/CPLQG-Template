@@ -208,10 +208,8 @@ export const SOURCES = {
 /* ============================== NHÓM HỆ THỐNG ============================== */
 
 export const CATEGORIES = [
-    { key: 'phuc-vu', label: 'Phục vụ người dân, doanh nghiệp', from: '#1d4ed8', to: '#0ea5e9' },
-    { key: 'du-lieu', label: 'Dữ liệu số', from: '#0f766e', to: '#2dd4bf' },
-    { key: 'dieu-hanh', label: 'Quản trị, điều hành', from: '#4338ca', to: '#a78bfa' },
-    { key: 'ai', label: 'Trí tuệ nhân tạo', from: '#c2410c', to: '#fbbf24' },
+    { key: 'xay-dung', label: 'Xây dựng pháp luật', from: '#1d4ed8', to: '#0ea5e9' },
+    { key: 'thi-hanh', label: 'Thi hành pháp luật', from: '#0f766e', to: '#2dd4bf' },
 ];
 export const getCategory = (key) => CATEGORIES.find((c) => c.key === key);
 
@@ -235,7 +233,7 @@ export const SOFTWARE = [
         name: 'Hệ thống thông tin giải quyết thủ tục hành chính tập trung',
         short: 'Giải quyết TTHC',
         cover: 'TTHC',
-        category: 'phuc-vu',
+        category: 'thi-hanh',
         icon: FileCheck2,
         status: 'Đang vận hành',
         unit: 'Bộ Tư pháp',
@@ -269,7 +267,7 @@ export const SOFTWARE = [
         name: 'Hệ thống đăng ký, cung cấp thông tin trực tuyến về biện pháp bảo đảm',
         short: 'Biện pháp bảo đảm',
         cover: 'GDBĐ',
-        category: 'phuc-vu',
+        category: 'thi-hanh',
         icon: ShieldCheck,
         status: 'Đang vận hành',
         url: 'https://dktructuyen.moj.gov.vn',
@@ -328,7 +326,7 @@ export const SOFTWARE = [
         name: 'Cổng Pháp luật quốc gia',
         short: 'Cổng Pháp luật quốc gia',
         cover: 'PLQG',
-        category: 'phuc-vu',
+        category: 'xay-dung',
         icon: Landmark,
         status: 'Đang vận hành',
         url: 'https://phapluat.gov.vn',
@@ -372,7 +370,7 @@ export const SOFTWARE = [
         name: 'Cơ sở dữ liệu hộ tịch điện tử',
         short: 'Hộ tịch điện tử',
         cover: 'Hộ tịch',
-        category: 'du-lieu',
+        category: 'thi-hanh',
         icon: Users,
         status: 'Đang vận hành',
         unit: ['Bộ Tư pháp', 'Cục Hành chính tư pháp – đầu mối nghiệp vụ', 'Cục Công nghệ thông tin – đầu mối kỹ thuật'],
@@ -412,7 +410,7 @@ export const SOFTWARE = [
         name: 'Cơ sở dữ liệu và Nền tảng số thi hành án dân sự',
         short: 'Thi hành án dân sự',
         cover: 'THADS',
-        category: 'du-lieu',
+        category: 'thi-hanh',
         icon: Gavel,
         status: 'Đang vận hành',
         unit: 'Bộ Tư pháp',
@@ -450,7 +448,7 @@ export const SOFTWARE = [
         name: 'Cơ sở dữ liệu quốc gia về pháp luật',
         short: 'CSDL pháp luật',
         cover: 'CSDL PL',
-        category: 'du-lieu',
+        category: 'xay-dung',
         icon: Library,
         status: 'Đang vận hành',
         url: 'https://vbpl.vn',
@@ -484,7 +482,7 @@ export const SOFTWARE = [
         name: 'Cổng dữ liệu Bộ Tư pháp',
         short: 'Cổng dữ liệu mở',
         cover: 'Open Data',
-        category: 'du-lieu',
+        category: 'thi-hanh',
         icon: Database,
         status: 'Đang vận hành',
         url: 'https://data.moj.gov.vn',
@@ -516,7 +514,7 @@ export const SOFTWARE = [
         name: 'Hệ thống quản lý văn bản và điều hành của Bộ Tư pháp',
         short: 'Quản lý văn bản',
         cover: 'QLVB',
-        category: 'dieu-hanh',
+        category: 'xay-dung',
         icon: FolderOpen,
         status: 'Đang vận hành',
         unit: 'Bộ Tư pháp',
@@ -547,7 +545,7 @@ export const SOFTWARE = [
         name: 'Nền tảng tổng hợp, phân tích dữ liệu tập trung (IOC) Bộ Tư pháp',
         short: 'IOC Bộ Tư pháp',
         cover: 'IOC',
-        category: 'dieu-hanh',
+        category: 'thi-hanh',
         icon: Gauge,
         status: 'Vận hành thử',
         unit: 'Cục Công nghệ thông tin, Bộ Tư pháp (đơn vị xây dựng)',
@@ -580,7 +578,7 @@ export const SOFTWARE = [
         name: 'Phần mềm thống kê ngành Tư pháp',
         short: 'Thống kê ngành Tư pháp',
         cover: 'Thống kê',
-        category: 'dieu-hanh',
+        category: 'thi-hanh',
         icon: BarChart3,
         status: 'Đang vận hành',
         unit: ['Bộ Tư pháp', 'Cục Công nghệ thông tin – vận hành kỹ thuật', 'Cục Kế hoạch – Tài chính – tổng hợp báo cáo'],
@@ -603,7 +601,7 @@ export const SOFTWARE = [
         name: 'Nền tảng tích hợp, chia sẻ dữ liệu tư pháp (NIIS)',
         short: 'Chia sẻ dữ liệu NIIS',
         cover: 'NIIS',
-        category: 'dieu-hanh',
+        category: 'thi-hanh',
         icon: Network,
         status: 'Đang hoàn thiện',
         unit: 'Bộ Tư pháp',
@@ -626,7 +624,7 @@ export const SOFTWARE = [
         name: 'AI Pháp luật trên Cổng Pháp luật quốc gia',
         short: 'AI Pháp luật',
         cover: 'AI pháp luật',
-        category: 'ai',
+        category: 'thi-hanh',
         icon: Sparkles,
         status: 'Đang vận hành',
         url: '/ai-phap-luat',
@@ -660,7 +658,7 @@ export const SOFTWARE = [
         name: 'Trợ lý ảo rà soát văn bản quy phạm pháp luật',
         short: 'Trợ lý ảo rà soát',
         cover: 'AI rà soát',
-        category: 'ai',
+        category: 'xay-dung',
         icon: ScanSearch,
         status: 'Thử nghiệm',
         summary: 'Ứng dụng trí tuệ nhân tạo hỗ trợ phát hiện mâu thuẫn, chồng chéo, kiểm tra hiệu lực văn bản phục vụ công tác xây dựng, kiểm tra, rà soát văn bản.',
@@ -689,7 +687,7 @@ export const SOFTWARE = [
         name: 'Phần mềm chuyển đổi giọng nói thành văn bản',
         short: 'Giọng nói thành văn bản',
         cover: 'Giọng nói',
-        category: 'ai',
+        category: 'thi-hanh',
         icon: Mic,
         status: 'Thử nghiệm',
         summary: 'Ứng dụng chuyển đổi giọng nói thành văn bản, hỗ trợ rút ngắn thời gian xử lý công việc sau các cuộc họp.',
@@ -710,3 +708,154 @@ export const SOFTWARE = [
 ];
 
 export const getSoftware = (slug) => SOFTWARE.find((s) => s.slug === slug);
+
+/* ===================== Tin tức chuyển đổi số (dựng từ các bài báo nguồn) ===================== */
+
+// Tên cơ quan báo chí hiển thị theo tên miền
+export const SITE_NAMES = {
+    'moj.gov.vn': 'Cổng TTĐT Bộ Tư pháp',
+    'baophapluat.vn': 'Báo Pháp luật Việt Nam',
+    'danchuphapluat.vn': 'Tạp chí Dân chủ và Pháp luật',
+    'daibieunhandan.vn': 'Báo Đại biểu Nhân dân',
+    'lsvn.vn': 'Tạp chí Luật sư Việt Nam',
+    'vietnamplus.vn': 'VietnamPlus',
+    'viettimes.vn': 'VietTimes',
+    'sggp.org.vn': 'Báo Sài Gòn Giải Phóng',
+};
+
+// Nguồn là văn bản pháp luật hoặc trang giới thiệu hệ thống, không phải tin bài
+// dcpl2023gdbd: bài nghiên cứu không có ảnh trong bài
+const NEWS_EXCLUDE = new Set(['dataMoj', 'luatHt', 'thads0113', 'vbpl', 'nd52', 'lvn2626', 'lvn35', 'aipl', 'dcpl2023gdbd']);
+// Tóm lược nội dung (biên tập lại, không sao chép nguyên văn) và ảnh đại diện của bài gốc
+export const NEWS_CONTENT = {
+    dbnd1130: { image: "https://dbnd.1cdn.vn/thumbs/1200x630/2026/11/30/1795881078674_6693587633655878866_g6454210391152977063_4279c19591aaa82528999a1bd1a58ad5-50ac1c0421d2248d524f1d97737590d3.jpg", sapo: "Bộ Tư pháp hoàn thành toàn bộ nhiệm vụ trong Chiến dịch 100 ngày xử lý điểm nghẽn chuyển đổi số, nhiều nhiệm vụ về đích trước hạn; dữ liệu sau khi làm sạch được đưa vào phục vụ thực tiễn, giảm thời gian và chi phí cho người dân, doanh nghiệp.", points: ["Theo Báo cáo số 160/BC-CNTT ngày 27/11/2026, đến ngày 26/11/2026 Bộ hoàn thành 21/21 nhiệm vụ Trung ương giao (67% trước hạn) và 28/28 nhiệm vụ nội bộ (79% trước hạn).","Công tác chỉ đạo bám sát nguyên tắc “6 rõ”: rõ người, rõ việc, rõ trách nhiệm, rõ thẩm quyền, rõ thời gian, rõ kết quả; tiến độ được giám sát qua 10 phiên họp liên tiếp.","Hoàn thành 2/2 nhiệm vụ hoàn thiện thể chế; nhiệm vụ rà soát quy định mâu thuẫn, chồng chéo, cản trở chuyển đổi số về đích sớm 2 tháng."] },
+    lsvn1130: { image: "http://img.lsvn.vn/resize/C1MObpz_eHzNshcIvrrmdw2/upload/2026/11/30/images-11024405.jpg", sapo: "Theo báo cáo tổng kết của Cục Công nghệ thông tin, đến hết ngày 26/11/2026 Bộ Tư pháp đã hoàn thành toàn bộ mục tiêu của Kế hoạch hành động 100 ngày xử lý điểm nghẽn về chuyển đổi số.", points: ["21/21 nhiệm vụ được theo dõi trên hệ thống của Văn phòng Trung ương Đảng đã hoàn thành: 14 nhiệm vụ trước hạn, 7 nhiệm vụ đúng hạn.","Phong trào thi đua cao điểm được phát động theo Quyết định số 1858/QĐ-BTP ngày 09/8/2026; tiến độ được rà soát tại 10 phiên họp Ban Chỉ đạo 57 của Bộ (Phiên XI – XX).","Hoàn thành 7/7 nhiệm vụ về dữ liệu số và 5/5 nhiệm vụ về hạ tầng số; ban hành Khung kiến trúc dữ liệu, Khung quản trị dữ liệu và Từ điển dữ liệu dùng chung phiên bản 1.0."] },
+    moj1128: { image: "https://portalmedia.moj.gov.vn/api/v1/images/2-01a222ba0dba7d1798d4e91812aab217.jpg?width=1200&format=jpg&quality=90", sapo: "Bộ Tư pháp hoàn thành 100% nhiệm vụ trong Chiến dịch 100 ngày xử lý điểm nghẽn chuyển đổi số; 67% nhiệm vụ Trung ương giao và 79% nhiệm vụ nội bộ về đích trước thời hạn.", points: ["Bên cạnh tháo gỡ vướng mắc pháp lý và làm sạch hàng trăm triệu bản ghi dữ liệu, trọng tâm của chiến dịch là đưa dữ liệu vào phục vụ đời sống.","Kết quả hướng tới cắt giảm thời gian, chi phí cho người dân và doanh nghiệp."] },
+    nd1027: { image: "https://cdn.baolaocai.vn/images/Rjl0zm2X2MuN84e75xVyGwpbGl-gcXIPhw1RVmQnwfbTYynkU38Q_gkVHb5BIQ_CFEonIO8O687Yn8CySLDu9wGMV28bawUkZJorHHWFYOk3OuFPDz0D0zZuMqlQxzooqQ-5w7a7cThh88H-oIcq6YyReUw759rwi-X8wqz0WHs/1wupuksonuuqbzug58zvaxmkkytejojo21dhpbvff1bewtvlbmq88nic9onkngyypjc-9649.jpg.webp", sapo: "Hơn 145 triệu dữ liệu hộ tịch điện tử đã được ghi nhận, trong đó 78,8 triệu dữ liệu đã được đối soát, đồng bộ thành công với Cơ sở dữ liệu quốc gia về dân cư.", points: ["Hồ sơ giấy lưu trữ qua nhiều năm, cách ghi chép khác nhau và thông tin chưa thống nhất là những thách thức khi xây dựng cơ sở dữ liệu.","Khoảng mười năm trước, Bộ Tư pháp phối hợp với Viettel thí điểm phần mềm đăng ký, quản lý hộ tịch từ Trung ương đến cấp xã; năm 2024 nền tảng được nâng cấp thành Cơ sở dữ liệu quốc gia về hộ tịch.","Dữ liệu hộ tịch ghi nhận thông tin cơ bản của mỗi cá nhân, từ khai sinh, kết hôn đến khai tử."] },
+    dcpl1017: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/102026/16/22/in_social/120261016222630.jpg?v=2.720260907143942", sapo: "Chiều 16/10, Bộ trưởng Hoàng Thanh Tùng chủ trì cuộc họp giao ban Ban Chỉ đạo Nghị quyết 57-NQ/TW của Bộ Tư pháp phiên thứ XVIII.", points: ["Hệ thống thông tin giải quyết thủ tục hành chính vận hành ổn định tại 34/34 tỉnh, thành phố; đến 15/10/2026 có 10.911.087 hồ sơ, 97% nộp trực tuyến; đã kết nối 06 cơ sở dữ liệu quốc gia, chuyên ngành.","Dự án Cổng Pháp luật quốc gia hoàn thành 100% khối lượng phát triển và kiểm thử độc lập 1.023/1.023 trường hợp kiểm thử.","Hoàn thành xây dựng và tập huấn toàn quốc Phần mềm quản lý Chương trình xây dựng văn bản quy phạm pháp luật và Phần mềm hỗ trợ dự thảo văn bản quy phạm pháp luật."] },
+    dcpl1009tthc: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/102026/08/16/in_social/anh-tthc-dien-tu20261008163932.png?v=2.720260907143942", sapo: "Thông tư số 14/2026/TT-BTP ngày 30/9/2026 hướng dẫn thực hiện thủ tục hành chính trên môi trường điện tử, tập trung vào số hóa hồ sơ, tái cấu trúc quy trình và cung cấp dịch vụ công trực tuyến chủ động.", points: ["Quy định phạm vi số hóa giấy tờ trong hồ sơ, tài liệu thẩm tra, xác minh và kết quả giải quyết thủ tục hành chính.","Không số hóa lại dữ liệu đã được các cơ sở dữ liệu quốc gia, chuyên ngành hoặc Cổng Dịch vụ công quốc gia chia sẻ và có giá trị pháp lý.","Việc số hóa phải bảo đảm đầy đủ, chính xác, toàn vẹn dữ liệu và tuân thủ nguyên tắc bảo vệ dữ liệu cá nhân."] },
+    dcpl1009ai: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/102026/09/15/in_social/tt-tinh-ngoi-mac-vest20261009155612.jpg?v=2.720260907143942", sapo: "Nhân Ngày Chuyển đổi số quốc gia (10/10), Thứ trưởng Nguyễn Thanh Tịnh trao đổi về yêu cầu đổi mới công tác xây dựng, kiểm tra, rà soát và tổ chức thi hành pháp luật trong bối cảnh chuyển đổi số.", points: ["Nghị quyết số 66-NQ/TW yêu cầu đổi mới mạnh mẽ công tác xây dựng và thi hành pháp luật, đưa thể chế trở thành lợi thế cạnh tranh.","Bộ Tư pháp xác định chuyển đổi số và ứng dụng AI từng bước trở thành năng lực đổi mới phương thức hoạt động của Ngành.","Kiểm tra, rà soát văn bản quy phạm pháp luật được coi là “bộ lọc” quan trọng để tháo gỡ khó khăn cho sản xuất, kinh doanh."] },
+    dcpl0918: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/092026/18/16/in_social/thi-hanh-an-18-920260918160611.jpg?v=2.720260907143942", sapo: "Quyết định số 2088/QĐ-BTP ngày 18/9/2026 phê duyệt Phương án tái cấu trúc quy trình thủ tục hành chính lĩnh vực thi hành án dân sự, trọng tâm là thủ tục “Yêu cầu thi hành án dân sự”, cắt giảm 96,6% chi phí tuân thủ.", points: ["Thay việc nộp bản án, quyết định bằng giấy bằng dữ liệu điện tử liên thông trực tiếp từ Tòa án.","Rút ngắn thời gian kiểm tra, đối chiếu hồ sơ nhờ khai thác cơ sở dữ liệu dùng chung.","Trước đây, người dân, doanh nghiệp phải tự chuẩn bị bản chính hoặc bản sao chứng thực bản án cùng nhiều giấy tờ kèm theo."] },
+    mojHt0827: { sapo: "Ngày 26/8/2026, Cục Hành chính tư pháp, Cục Công nghệ thông tin (Bộ Tư pháp) và Trung tâm Dữ liệu quốc gia (Bộ Công an) ký Quy chế phối hợp sử dụng, quản lý tài nguyên, hạ tầng kỹ thuật tại Trung tâm Dữ liệu quốc gia.", points: ["Quy chế tạo cơ sở phối hợp triển khai, vận hành Cơ sở dữ liệu hộ tịch trên hạ tầng của Trung tâm Dữ liệu quốc gia."] },
+    mojIoc0731: { sapo: "Ngày 31/7, Bộ trưởng Hoàng Thanh Tùng chủ trì cuộc họp giao ban Ban Chỉ đạo 57 của Bộ Tư pháp với chuyên đề triển khai Hệ thống IOC của Bộ.", points: ["Dự họp có Thứ trưởng Nguyễn Thanh Tịnh, Phó Trưởng ban thường trực Ban Chỉ đạo, và Thứ trưởng Mai Lương Khôi.","Nội dung trọng tâm là tiếp tục cập nhật, hoàn thiện Nền tảng tổng hợp, phân tích dữ liệu tập trung của Bộ."] },
+    moj0714: { sapo: "Ngày 13/7/2026, Phó Thủ tướng Lê Tiến Châu, thay mặt Thủ tướng, ký ban hành Quyết định số 35/2026/QĐ-TTg về Quy chế quản lý, vận hành, khai thác Cổng Pháp luật quốc gia và Quyết định số 1264/QĐ-TTg phê duyệt Đề án phát triển Cổng giai đoạn 2026 – 2030.", points: ["Hai quyết định được đánh giá là bước phát triển quan trọng trong tiến trình chuyển đổi số lĩnh vực pháp luật."] },
+    bpl0709: { image: "https://cdn.baophapluat.vn/1200x630/uploaded/images/2026/07/09/41d8b429-8a5d-40fd-a178-3de3e37fe55f.jpg", sapo: "Nhân dịp 25 năm thành lập Cục Đăng ký quốc gia giao dịch bảo đảm (10/7/2001 – 10/7/2026), Báo Pháp luật Việt Nam phỏng vấn lãnh đạo Bộ Tư pháp về chặng đường và định hướng của công tác đăng ký biện pháp bảo đảm.", points: ["Cục được thành lập theo Quyết định số 104/2001/QĐ-TTg, nay là Cục Đăng ký giao dịch bảo đảm và Bồi thường nhà nước.","Thiết chế đăng ký biện pháp bảo đảm gắn với việc công nhận, bảo vệ và thực thi quyền về tài sản trong đời sống dân sự."] },
+    dcpl0619: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/062026/19/02/in_social/ht-cong-plqg-toan-canh-18-6-2620260619020042.jpg?v=2.720260907143942", sapo: "Ngày 18/6/2026, Thứ trưởng Nguyễn Thanh Ngọc chủ trì Hội thảo khoa học “Hoàn thiện và nâng cao chất lượng, hiệu quả hoạt động của Cổng Pháp luật quốc gia”.", points: ["Cổng được xây dựng trong thời gian ngắn để thực hiện Nghị quyết số 66-NQ/TW của Bộ Chính trị.","Sau hơn một năm, Cổng đạt nhiều kết quả tích cực, được các cơ quan và xã hội ghi nhận.","Lãnh đạo Bộ nhìn nhận Cổng vẫn còn bất cập, cần tiếp tục hoàn thiện để phát triển xứng tầm quốc gia."] },
+    mojAi0521: { sapo: "Ngày 21/5, Bộ trưởng Hoàng Thanh Tùng chủ trì cuộc làm việc nghe giới thiệu, vận hành thử nghiệm và đánh giá 3 giải pháp ứng dụng trí tuệ nhân tạo hỗ trợ rà soát, tra cứu, phân tích văn bản quy phạm pháp luật.", points: ["Các giải pháp phục vụ nhiệm vụ tổng rà soát hệ thống văn bản quy phạm pháp luật."] },
+    mojVbpl0423: { image: "https://portalmedia.moj.gov.vn/api/v1/images/230426-le-1-019db962575c71f5915ed0873e07c43c.jpg?width=1200&format=jpg&quality=90", sapo: "Ngày 23/4, Bộ Tư pháp khai trương Cơ sở dữ liệu quốc gia về pháp luật (phiên bản mới), Hệ thống thông tin hỗ trợ tổng rà soát văn bản quy phạm pháp luật và tổ chức hội nghị tập huấn triển khai tổng rà soát.", points: ["Hai hệ thống phục vụ trực tiếp nhiệm vụ tổng rà soát hệ thống văn bản quy phạm pháp luật."] },
+    dcplVbpl0423: { sapo: "Sáng 23/4, Bộ Tư pháp tổ chức Lễ khai trương Cơ sở dữ liệu quốc gia về pháp luật (phiên bản mới) và Hệ thống thông tin hỗ trợ tổng rà soát văn bản quy phạm pháp luật.", points: ["Dự lễ có Bộ trưởng Hoàng Thanh Tùng và các Thứ trưởng Bộ Tư pháp.","Tổng rà soát hệ thống văn bản quy phạm pháp luật được xác định là nhiệm vụ quan trọng; Ủy ban Thường vụ Quốc hội đã ban hành Nghị quyết số 2092/NQ-UBTVQH15 về nhiệm vụ này."] },
+    vnp0403: { image: "https://media.vietnamplus.vn/images/wU9keeg-MVtM86KQbMalHvfOBP8_AMImVa91KAarK1O0nj7PNkdWy8DvLm1fOfZ6d83P-ICldqeRpFqnXKcHAlrBNhOh_mXSFTGbuWnqSpZe2MaXj0eA2-5SVWpJ5Y31eDHi2OyjFiM1uYtCrHLG-A/ttxvn-bo-tu-phap-khai-truong-nen-tang-so-ve-thi-hanh-an-dan-su-0304-1.jpg.webp", sapo: "Chiều 3/4, tại Hà Nội, Bộ Tư pháp khai trương Nền tảng số Thi hành án dân sự, hướng tới nền hành chính tư pháp hiện đại, minh bạch, hiệu quả.", points: ["Dự lễ có Phó Thủ tướng Hồ Quốc Dũng, Bộ trưởng Bộ Tư pháp Nguyễn Hải Ninh và Bộ trưởng Bộ Khoa học và Công nghệ Nguyễn Mạnh Hùng.","Phó Thủ tướng đề nghị tiếp tục hoàn thiện nền tảng theo nguyên tắc ổn định, an toàn, hiệu quả, thực chất.","Nền tảng được xây dựng khi khối lượng việc và tiền phải thi hành ngày càng tăng, nhiều vụ việc giá trị lớn, phức tạp."] },
+    bpl0327: { image: "https://cdn.baophapluat.vn/1200x630/uploaded/images/2026/03/27/0eaaa9c0-1ac9-4f54-8b06-7641439505f0.jpg", sapo: "Sáng 27/3, Thứ trưởng Mai Lương Khôi chủ trì cuộc họp giao ban Ban Chỉ đạo 57 của Bộ Tư pháp.", points: ["Cục Công nghệ thông tin sẽ xây dựng kế hoạch chuyển đổi số giai đoạn 2026 – 2030, hoàn thiện quy định về an ninh mạng, phát triển cơ sở dữ liệu và nền tảng số của Ngành.","Một số nhiệm vụ còn chậm như quy trình xử lý văn bản điện tử, nền tảng pháp luật, hệ thống dịch vụ công và báo cáo định kỳ.","Các đơn vị được đề nghị đẩy nhanh tiến độ và gửi báo cáo hằng tuần."] },
+    dcpl0318: { sapo: "Ngày 17/3, Thứ trưởng Nguyễn Thanh Tịnh làm việc với Cục Công nghệ thông tin về tình hình triển khai Hệ thống IOC và Hệ thống quản lý văn bản và điều hành của Bộ Tư pháp.", points: ["Phân hệ trình cơ bản đã hoàn thiện và có thể triển khai trên các dự thảo; chức năng cảnh báo tiếp tục được xây dựng.","Cục đã nâng cấp hạ tầng, mua bản quyền để đáp ứng yêu cầu xử lý, chia sẻ trực tuyến.","Cục đề xuất sớm ban hành quy chế quản lý, vận hành hệ thống thống nhất trong toàn Bộ."] },
+    dcpl1230: { image: "https://danchuphapluat.vn/stores/news_dataimages/2025/122025/30/16/in_social/dsc0912820251230162349.jpg?v=2.720260907143942", sapo: "Hội nghị tổng kết 10 năm thực hiện Nghị định số 52/2015/NĐ-CP về cơ sở dữ liệu quốc gia về pháp luật ghi nhận nhiều kết quả toàn diện trong công khai, minh bạch hệ thống pháp luật.", points: ["Cơ sở dữ liệu quốc gia về pháp luật từng bước được hoàn thiện, vận hành ổn định.","Thứ trưởng Phan Chí Hiếu phát biểu khai mạc hội nghị.","Cơ sở dữ liệu góp phần bảo đảm quyền tiếp cận thông tin pháp luật của người dân, doanh nghiệp."] },
+    bpl1223: { sapo: "Tại cuộc họp về vận hành Cổng Pháp luật quốc gia sáng 23/12, đơn vị vận hành cho biết gần 230 nghìn câu hỏi đã được gửi đến AI Pháp luật.", points: ["Thông tin do ông Trần Văn Trí, Giám đốc LuatVietnam.vn, báo cáo tại cuộc họp do Bộ Tư pháp tổ chức.","Thuế là một trong các lĩnh vực được người dùng quan tâm nhiều, như mức thuế, cách kê khai và cách tính thuế.","Theo phản hồi trực tiếp của người dùng, tỷ lệ hài lòng với AI Pháp luật đạt gần 84%."] },
+    dcpl1025: { image: "https://danchuphapluat.vn/stores/news_dataimages/2025/102025/24/11/in_social/efbf8aaacbca42941bdb420251024114516.jpg?v=2.720260907143942", sapo: "Bài viết đánh giá thực trạng và định hướng phát triển hoạt động ứng dụng công nghệ thông tin, chuyển đổi số tại Bộ, ngành Tư pháp trong kỷ nguyên mới.", points: ["Bộ Tư pháp đã trang bị máy chủ ảo hóa, lưu trữ SAN, máy chủ ứng dụng và máy chủ cơ sở dữ liệu cho Trung tâm dữ liệu điện tử.","Giai đoạn 2015 – 2020 tập trung xây dựng nền tảng phục vụ Chính phủ điện tử, bước đầu tiếp cận chuyển đổi số."] },
+    bpl0531: { sapo: "Sáng 31/5, Thủ tướng Phạm Minh Chính dự lễ khai trương Cổng Pháp luật quốc gia tại địa chỉ phapluat.gov.vn.", points: ["Bộ trưởng Nguyễn Hải Ninh cho biết Cổng là sản phẩm của sự hợp tác công – tư.","Việc đưa Cổng vào vận hành là dấu mốc thực hiện Nghị quyết số 66-NQ/TW ngày 30/4/2025 của Bộ Chính trị.","Bộ Tư pháp cam kết tiếp tục hoàn thiện tính năng, làm giàu dữ liệu, lấy người dân, doanh nghiệp làm trung tâm."] },
+    sggp0310: { image: "https://image.sggp.org.vn/1200x630/Uploaded/2026/bcgmbliv/2025_03_10/img-275829384569-1-8685-5772.jpeg.webp", sapo: "Ngày 10/3, Bộ trưởng Nguyễn Hải Ninh làm việc với Cục Công nghệ thông tin về kết quả thử nghiệm trợ lý ảo rà soát văn bản quy phạm pháp luật.", points: ["Hai vấn đề dự kiến trình Quốc hội: sử dụng trợ lý ảo trong xây dựng, kiểm tra văn bản quy phạm pháp luật và xây dựng nguồn cơ sở dữ liệu lớn.","Thử nghiệm tập trung vào 3 nhóm chức năng chính, trong đó có hỗ trợ rà soát văn bản.","Việc thử nghiệm còn hạn chế về dữ liệu, chức năng, kỹ thuật và trải nghiệm người dùng."] },
+    vt0131: { image: "https://cdn.viettimes.vn/images/j1fjEJDG5qj4jWuFLIsE91OTqlWlYGlWemW7A5CVP_CRVmo2se3KeKvua_TH-Lq05rAHhpFQwr06PS6XfrGdvm7VLdTaomu6r4GDGfm_UdY/cuc-dang-ky-dam-bao-3023-8781.jpg.webp", sapo: "Hệ thống đăng ký trực tuyến về biện pháp bảo đảm bằng động sản đáp ứng hơn 10.000 lượt tra cứu và hơn 3.300 yêu cầu đăng ký, cung cấp thông tin mỗi ngày, tiết kiệm gần 330 tỷ đồng chi phí xã hội.", points: ["Người dùng có thể tra cứu ngay tại văn phòng thay vì đến trực tiếp trung tâm đăng ký.","Thông tin về tình trạng thế chấp của tài sản được công khai; bên cho vay chỉ mất vài phút để tra cứu."] },
+    dcplVda: { sapo: "Ngày 05/10/2024, Cục Đăng ký quốc gia giao dịch bảo đảm được vinh danh “Cơ quan Nhà nước chuyển đổi số xuất sắc” tại Giải thưởng Chuyển đổi số Việt Nam – Vietnam Digital Awards 2024 với Hệ thống đăng ký trực tuyến về biện pháp bảo đảm bằng động sản.", points: ["Cục là một trong 11 cơ quan nhà nước được vinh danh ở hạng mục này.","Cục trưởng Nguyễn Hồng Hải thay mặt đơn vị nhận giải.","Hệ thống chính thức vận hành từ ngày 19/3/2012."] },
+    bplVda: { sapo: "Bộ Tư pháp lần đầu có đơn vị được vinh danh “Cơ quan Nhà nước chuyển đổi số xuất sắc” tại Vietnam Digital Awards 2024, với Hệ thống đăng ký trực tuyến về biện pháp bảo đảm bằng động sản của Cục Đăng ký quốc gia giao dịch bảo đảm.", points: ["Hệ thống phục vụ bên bảo đảm, bên nhận bảo đảm trong giao dịch bảo đảm bằng động sản và người có nhu cầu tra cứu thông tin.","Hệ thống chính thức vận hành từ ngày 19/3/2012."] },
+    dbnd0803: { image: "https://dbnd.1cdn.vn/thumbs/1200x630/2024/08/03/a6c4276242f58d95df06bb1a0c95183ec7a6536985dc1c72978ef299752759b30ce518cb-_congchuc-1676625370979852465504-1722640110518.jpg", sapo: "Tại hội thảo tập huấn cập nhật, khai thác Cơ sở dữ liệu quốc gia về pháp luật, lãnh đạo Cục Kiểm tra văn bản quy phạm pháp luật cho biết cơ sở dữ liệu được xây dựng từ năm 2014 nhằm khắc phục tình trạng xây dựng tràn lan cơ sở dữ liệu pháp luật.", points: ["Đến ngày 23/7/2024, các cơ quan đã cập nhật 140.462 văn bản quy phạm pháp luật, trong đó Trung ương cập nhật 43.847 văn bản.","Văn bản được đầu mối tại các bộ, ngành, địa phương cập nhật trực tiếp theo quy trình kiểm tra, đối chiếu chặt chẽ.","Sau hơn 10 năm khai thác, cơ sở dữ liệu góp phần minh bạch hệ thống pháp luật."] },
+};
+
+
+const NEWS_IMAGES = {};
+SOFTWARE.forEach((s) => {
+    (s.gallery || []).forEach((g) => { if (!NEWS_IMAGES[g.source]) NEWS_IMAGES[g.source] = g.src; });
+    (s.awards || []).forEach((a) => (a.sources || []).forEach((k) => { if (!NEWS_IMAGES[k] && a.image) NEWS_IMAGES[k] = a.image; }));
+});
+
+// Tin chỉ gắn với hệ thống khi nguồn chỉ được một hệ thống dẫn chiếu
+const NEWS_REFS = {};
+SOFTWARE.forEach((s) => new Set(s.sources || []).forEach((k) => { (NEWS_REFS[k] = NEWS_REFS[k] || []).push(s.slug); }));
+
+// Giờ đăng (giờ Việt Nam) lấy từ siêu dữ liệu bài gốc; bài trên Cổng TTĐT Bộ Tư pháp không công bố giờ đăng
+const NEWS_TIMES = {
+    dbnd1130: '23:11',
+    lsvn1130: '11:24',
+    nd1027: '11:31',
+    dcpl1017: '08:43',
+    dcpl1009tthc: '11:17',
+    dcpl1009ai: '17:08',
+    dcpl0918: '16:23',
+    bpl0709: '19:57',
+    dcpl0619: '08:07',
+    dcplVbpl0423: '17:45',
+    vnp0403: '18:53',
+    bpl0327: '21:34',
+    dcpl0318: '07:46',
+    dcpl1230: '18:53',
+    bpl1223: '14:23',
+    dcpl1025: '16:02',
+    bpl0531: '19:52',
+    sggp0310: '18:22',
+    vt0131: '19:47',
+    dcplVda: '01:16',
+    bplVda: '15:47',
+    dbnd0803: '08:50',
+};
+
+const toTime = (d, t = '00:00') => { const [dd, mm, yy] = d.split('/').map(Number); const [h, mi] = t.split(':').map(Number); return new Date(yy, mm - 1, dd, h, mi).getTime(); };
+
+export const NEWS = (() => {
+    const seen = new Set();
+    return Object.entries(SOURCES)
+        .filter(([k, s]) => s.date && s.url && !s.internal && !NEWS_EXCLUDE.has(k))
+        .sort((a, b) => toTime(b[1].date, NEWS_TIMES[b[0]]) - toTime(a[1].date, NEWS_TIMES[a[0]]))
+        .filter(([, s]) => { const t = s.title.trim().toLowerCase(); if (seen.has(t)) return false; seen.add(t); return true; })
+        .map(([key, s]) => ({ key, title: s.title, url: s.url, date: s.date, time: NEWS_TIMES[key] || '', site: SITE_NAMES[s.site] || s.site, image: NEWS_IMAGES[key] || NEWS_CONTENT[key]?.image || null, sapo: NEWS_CONTENT[key]?.sapo || '', points: NEWS_CONTENT[key]?.points || [], related: NEWS_REFS[key]?.length === 1 ? NEWS_REFS[key][0] : null }));
+})();
+
+/* ===================== Văn bản, tài liệu ===================== */
+
+// Thuộc tính theo Công báo điện tử Chính phủ (congbao.chinhphu.vn); toàn văn: bản PDF Công báo hoặc bản chữ
+const CONG_BAO = 'Công báo điện tử Chính phủ';
+export const DOCUMENTS = [
+    {
+        key: 'luat-ho-tich-2026', type: 'Luật', number: '03/2026/QH16', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
+        issued: '23/04/2026', effective: '01/03/2027', gazette: 'Công báo số 285 ngày 27/05/2026',
+        title: 'Luật Hộ tịch', related: 'co-so-du-lieu-ho-tich-dien-tu',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/27/469530-1779268193_v1_1779843006_signed.pdf' }],
+        source: CONG_BAO,
+    },
+    {
+        key: 'qd-35-2026-qd-ttg', type: 'Quyết định', number: '35/2026/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Lê Tiến Châu',
+        issued: '13/07/2026', effective: '01/09/2026', gazette: 'Công báo số 436 ngày 25/07/2026',
+        title: 'Ban hành Quy chế quản lý, vận hành, khai thác Cổng Pháp luật quốc gia', related: 'cong-phap-luat-quoc-gia',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/24/470094-1784882584_v1_1784887712_signed.pdf' }],
+        source: CONG_BAO,
+    },
+    {
+        key: 'qd-1264-qd-ttg', type: 'Quyết định', number: '1264/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Lê Tiến Châu',
+        issued: '13/07/2026', effective: '13/07/2026',
+        title: 'Phê duyệt Đề án “Phát triển Cổng Pháp luật quốc gia giai đoạn 2026 – 2030”', related: 'cong-phap-luat-quoc-gia',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/27/470095-1785126300_v1_1785131787_signed.pdf' }],
+        source: CONG_BAO,
+    },
+    {
+        key: 'luat-thi-hanh-an-dan-su-2025', type: 'Luật', number: '106/2025/QH15', agency: 'Quốc hội',
+        issued: '05/12/2025', effective: '01/07/2026',
+        title: 'Luật Thi hành án dân sự', related: 'du-lieu-thi-hanh-an-dan-su',
+        files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/23/106signed-1769138719665511309712.pdf' }],
+        source: CONG_BAO,
+    },
+    {
+        key: 'nd-99-2022-nd-cp', type: 'Nghị định', number: '99/2022/NĐ-CP', agency: 'Chính phủ',
+        issued: '30/11/2022', effective: '15/01/2023', gazette: 'Công báo số 897 + 898, 899 + 900, 901 + 902',
+        title: 'Về đăng ký biện pháp bảo đảm', related: 'dang-ky-giao-dich-bao-dam-truc-tuyen',
+        files: [
+            { label: 'Phần 1 (Công báo số 897 + 898)', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38274/42494-1-2022897-89899-2022-nd-cp.pdf' },
+            { label: 'Phần 2 (Công báo số 899 + 900)', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38274/42499-1-2022899-90099-2022-nd-cp.pdf' },
+            { label: 'Phần 3 (Công báo số 901 + 902)', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38274/42502-1-2022901-90299-2022-nd-cp.pdf' },
+        ],
+        source: CONG_BAO,
+    },
+    {
+        key: 'nd-52-2015-nd-cp', type: 'Nghị định', number: '52/2015/NĐ-CP', agency: 'Chính phủ', signer: 'Nguyễn Tấn Dũng',
+        issued: '28/05/2015', effective: '20/07/2015', gazette: 'Công báo số 591 + 592',
+        title: 'Về Cơ sở dữ liệu quốc gia về pháp luật', related: 'co-so-du-lieu-quoc-gia-ve-phap-luat',
+        text: '/data/van-ban/nd52.json',
+        source: CONG_BAO,
+    },
+];
+export const getDocument = (key) => DOCUMENTS.find((d) => d.key === key);

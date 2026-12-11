@@ -3,16 +3,23 @@ import { Link } from 'react-router-dom';
 import { Check, ChevronDown, ChevronRight, LayoutGrid, Search } from 'lucide-react';
 import { CATEGORIES, OVERVIEW, SOFTWARE } from '../../data/chuyenDoiSoData';
 import {
-    C, CdsTheme, ChuyenDoiSoStyles, CountUpText, FONT, ParticleNetwork, Reveal, SoftwareCard, themeVars, titleGradient, useCds, useSectionFont,
+    C, CdsTheme, ChuyenDoiSoStyles, CountUpText, FONT, Pagination, ParticleNetwork, Reveal, SoftwareCard, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
+import { FeaturedNews } from './ChuyenDoiSoNews';
+import { DocumentsBlock } from './ChuyenDoiSoDocs';
+import { FeaturedSystems } from './ChuyenDoiSoFeatured';
+
+// Khối danh sách hệ thống trên trang chính đang ẩn (danh sách đầy đủ ở trang /he-thong)
+const SHOW_SYSTEM_LIST = false;
 import { DrumBackdrop, VietnamHero } from './ChuyenDoiSoHero';
 
 const TABS = [{ key: 'all', label: 'Tất cả', icon: LayoutGrid }, ...CATEGORIES];
+const PAGE_SIZES = [6, 9, 12, 18];
 
 // Hoạt động chuyển đổi số tiêu biểu trong xây dựng và thi hành pháp luật (theo nội dung các hệ thống)
 const CITIZEN_BENEFITS = [
     { text: 'Lấy ý kiến dự thảo văn bản trực tuyến', slug: 'cong-phap-luat-quoc-gia' },
-    { text: 'Rà soát văn bản quy phạm pháp luật bằng AI', slug: 'tro-ly-ao-ra-soat-van-ban' },
+    { text: 'Ứng dụng AI trong công tác rà soát văn bản quy phạm pháp luật', slug: 'tro-ly-ao-ra-soat-van-ban' },
     { text: 'Nộp hồ sơ trực tuyến, nhận kết quả điện tử', slug: 'he-thong-giai-quyet-thu-tuc-hanh-chinh' },
     { text: 'Yêu cầu thi hành án dân sự trực tuyến', slug: 'du-lieu-thi-hanh-an-dan-su' },
 ];
@@ -81,7 +88,7 @@ const ScrollNavButton = () => {
     const [ready, setReady] = useState(false);
     useEffect(() => {
         const onScroll = () => {
-            const el = document.getElementById('danh-sach');
+            const el = document.getElementById('he-thong-tieu-bieu');
             if (!el) return;
             setDown(el.getBoundingClientRect().top > window.innerHeight * 0.4);
         };
@@ -93,19 +100,19 @@ const ScrollNavButton = () => {
     }, []);
     const go = () => {
         const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        if (down) document.getElementById('danh-sach')?.scrollIntoView({ behavior, block: 'start' });
+        if (down) document.getElementById('he-thong-tieu-bieu')?.scrollIntoView({ behavior, block: 'start' });
         else window.scrollTo({ top: 0, behavior });
     };
     return (
         <button
             type="button"
             onClick={go}
-            aria-label={down ? 'Di chuyển xuống danh sách hệ thống' : 'Di chuyển lên đầu trang'}
+            aria-label={down ? 'Di chuyển xuống khối hệ thống tiêu biểu' : 'Di chuyển lên đầu trang'}
             className={`cds-scroll-btn group fixed left-1/2 bottom-3 z-[90] flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md pl-4 pr-1 py-1 text-[12.5px] text-white/70 transition-all duration-500 hover:text-white hover:bg-white/[0.1] hover:border-white/30 ${ready ? 'opacity-80 hover:opacity-100' : 'opacity-0 translate-y-3 pointer-events-none'}`}
             style={{ translate: '-50% 0', fontFamily: FONT }}
         >
             <span className="relative h-[18px] overflow-hidden min-w-[132px] text-left">
-                <span className={`absolute inset-0 transition-all duration-500 ${down ? 'translate-y-0 opacity-100' : '-translate-y-5 opacity-0'}`}>Danh sách hệ thống</span>
+                <span className={`absolute inset-0 transition-all duration-500 ${down ? 'translate-y-0 opacity-100' : '-translate-y-5 opacity-0'}`}>Hệ thống tiêu biểu</span>
                 <span className={`absolute inset-0 transition-all duration-500 ${down ? 'translate-y-5 opacity-0' : 'translate-y-0 opacity-100'}`}>Về đầu trang</span>
             </span>
             <span className="w-6 h-6 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-white/85 group-hover:bg-white/20">
@@ -120,6 +127,8 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
     useSectionFont();
     const [tab, setTab] = useState('all');
     const [q, setQ] = useState('');
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(9);
     const heroRef = useRef(null);
     const [heroMin, setHeroMin] = useState('calc(100svh - 170px)');
 
@@ -152,6 +161,16 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
         return SOFTWARE.filter((s) => (tab === 'all' || s.category === tab)
             && (!kw || `${s.name} ${s.summary} ${s.cover} ${s.short}`.toLowerCase().includes(kw)));
     }, [tab, q]);
+
+    // Về trang 1 khi đổi nhóm, từ khóa hoặc số bản ghi mỗi trang
+    useEffect(() => { setPage(1); }, [tab, q, pageSize]);
+    const pages = Math.max(1, Math.ceil(list.length / pageSize));
+    const current = Math.min(page, pages);
+    const paged = list.slice((current - 1) * pageSize, current * pageSize);
+    const goPage = (n) => {
+        setPage(n);
+        document.getElementById('danh-sach')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
     return (
         <CdsTheme.Provider value={{ mode, base }}>
@@ -218,10 +237,25 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
             </section>
 
             <div className="relative container mx-auto px-4 max-w-[1100px]">
+                {/* ================= TIN TỨC NỔI BẬT ================= */}
+                <FeaturedNews />
+
+                {/* ================= HỆ THỐNG TIÊU BIỂU (SLIDE) ================= */}
+                <FeaturedSystems />
+
+                {/* ================= VĂN BẢN, TÀI LIỆU ================= */}
+                <DocumentsBlock />
+
                 {/* ================= DANH SÁCH ================= */}
-                <section id="danh-sach" className="pt-8 pb-24 scroll-mt-4">
+                {SHOW_SYSTEM_LIST && (
+                <section id="danh-sach" className="pt-14 pb-24 scroll-mt-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                        <h2 className="text-[32px] md:text-[36px] font-semibold" style={titleGradient}>Phần mềm tiêu biểu</h2>
+                        <h2 className="text-[32px] md:text-[36px] font-semibold">
+                            <Link to={`${base}/he-thong`} className="group inline-flex items-center gap-2" style={titleGradient} title="Xem danh sách hệ thống thông tin">
+                                Hệ thống tiêu biểu
+                                <ChevronRight size={28} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                            </Link>
+                        </h2>
                         <label className="relative w-full sm:w-[260px]">
                             <input
                                 type="text"
@@ -238,17 +272,30 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                     <TabBar value={tab} onChange={setTab} counts={counts} />
 
                     {list.length ? (
-                        <div key={`${tab}-${q}`} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {list.map((s, i) => (
+                        <>
+                        <div key={`${tab}-${q}-${current}-${pageSize}`} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {paged.map((s, i) => (
                                 <Reveal key={s.slug} delay={(i % 3) * 70} className="h-full">
                                     <SoftwareCard item={s} />
                                 </Reveal>
                             ))}
                         </div>
+                        <Pagination
+                            page={current}
+                            pageSize={pageSize}
+                            total={list.length}
+                            sizes={PAGE_SIZES}
+                            unit="hệ thống"
+                            onPage={goPage}
+                            onSize={setPageSize}
+                        />
+                        </>
                     ) : (
                         <p className="text-center py-16 text-[15px]" style={{ color: C.meta }}>Không tìm thấy hệ thống phù hợp.</p>
                     )}
                 </section>
+                )}
+                <div className="pb-24" />
 
             </div>
         </div>

@@ -96,7 +96,7 @@ const VietnamMap = () => {
 // Khung 345 × 472 (trùng tỉ lệ bản đồ để giữ nguyên bố cục)
 const SC = 172.5;
 const HUB = 104;
-const PANS = [52, 293];
+const PANS = [28, 317];
 const PAN_Y = 262;
 
 // Hình khối cổ điển; kind: body | gold | shaft | pan
@@ -106,7 +106,7 @@ const SCALE_PARTS = [
     { kind: 'gold', d: `M${SC - 8},56 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z` },
     { kind: 'body', d: `M${SC - 6},63 L${SC + 6},63 L${SC + 7},82 L${SC - 7},82 Z` },
     // Đòn cân dày, cong nhẹ
-    { kind: 'body', d: `M42,118 Q${SC},74 303,118 L303,133 Q${SC},101 42,133 Z` },
+    { kind: 'body', d: `M18,118 Q${SC},72 327,118 L327,133 Q${SC},99 18,133 Z` },
     // Trục tâm: vành vàng + lõi
     { kind: 'gold', d: `M${SC - 27},${HUB} a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0 Z M${SC - 20},${HUB} a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 Z`, rule: 'evenodd' },
     { kind: 'body', d: `M${SC - 17},${HUB} a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 Z` },
@@ -149,25 +149,25 @@ const BinaryScaleCanvas = () => {
         if (!el || !canvas) return undefined;
         const ctx = canvas.getContext('2d');
         const still = reduced();
-        let pts = []; let s = 1; let w = 0; let h = 0; let raf; let offset = 0; let lastShift = 0;
+        let pts = []; let s = 1; let ox = 0; let w = 0; let h = 0; let raf; let offset = 0; let lastShift = 0;
 
         const build = () => {
             const r = el.getBoundingClientRect();
-            w = r.width; h = r.height; s = w / 345;
+            w = r.width; h = r.height; s = h / 472; ox = (w - 345 * s) / 2;
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
             canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
             const probe = document.createElement('canvas').getContext('2d');
-            probe.setTransform(s, 0, 0, s, 0, 0);
+            probe.setTransform(s, 0, 0, s, ox, 0);
             const parts = SCALE_PARTS.map((p) => ({ ...p, path: new Path2D(p.d) }));
             const hit = (x, y) => {
                 let kind = null;
                 for (const p of parts) if (probe.isPointInPath(p.path, x, y, p.rule || 'nonzero')) kind = p.kind;
                 return kind;
             };
-            const cw = 3.5; const ch = 4.7;
+            const cw = 4.5; const ch = 6.1;
             const next = [];
             for (let y = ch / 2; y < h; y += ch) {
                 for (let x = cw / 2; x < w; x += cw) {
@@ -176,7 +176,7 @@ const BinaryScaleCanvas = () => {
                     const edge = !hit(x - cw, y) || !hit(x + cw, y) || !hit(x, y - ch) || !hit(x, y + ch);
                     let b = 0.55;
                     if (kind === 'shaft') {
-                        const u = (x / s - SC) / 20;
+                        const u = ((x - ox) / s - SC) / 20;
                         const flute = Math.abs(Math.abs(u) - 0.45) < 0.08 || Math.abs(u) < 0.05;
                         b = (0.35 + 0.55 * Math.cos(u * Math.PI / 2.2)) * (flute ? 0.45 : 1);
                     } else if (kind === 'pan') {
@@ -186,10 +186,10 @@ const BinaryScaleCanvas = () => {
                 }
             }
             SCALE_CHAINS.forEach(([x1, y1, x2, y2, back]) => {
-                const len = Math.hypot(x2 - x1, y2 - y1) * s; const n = Math.floor(len / 4.6);
+                const len = Math.hypot(x2 - x1, y2 - y1) * s; const n = Math.floor(len / 6);
                 for (let i = 0; i <= n; i++) {
                     const t = i / n;
-                    next.push({ x: (x1 + (x2 - x1) * t) * s, y: (y1 + (y2 - y1) * t) * s, kind: 'chain', b: back ? 0.35 : 0.9, edge: false, ph: Math.random() * 6.28 });
+                    next.push({ x: ox + (x1 + (x2 - x1) * t) * s, y: (y1 + (y2 - y1) * t) * s, kind: 'chain', b: back ? 0.35 : 0.9, edge: false, ph: Math.random() * 6.28 });
                 }
             });
             next.sort((a, b2) => (a.kind < b2.kind ? -1 : 1));
@@ -199,13 +199,13 @@ const BinaryScaleCanvas = () => {
         const draw = (now) => {
             ctx.clearRect(0, 0, w, h);
             // Khối nền mờ để cán cân có độ dày
-            ctx.save(); ctx.scale(s, s);
+            ctx.save(); ctx.translate(ox, 0); ctx.scale(s, s);
             ctx.fillStyle = 'rgba(30,64,175,0.30)';
             ctx.strokeStyle = 'rgba(125,211,252,0.35)'; ctx.lineWidth = 0.6;
             SCALE_PARTS.forEach((p) => { const path = new Path2D(p.d); ctx.fill(path, p.rule || 'nonzero'); ctx.stroke(path); });
             ctx.restore();
 
-            const fs = 4.9;
+            const fs = 6.3;
             ctx.font = `600 ${fs}px Consolas, "Courier New", monospace`;
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             const t = now / 1000;
@@ -238,36 +238,19 @@ const BinaryScaleCanvas = () => {
     }, []);
 
     return (
-        <div ref={box} className="absolute inset-0">
+        <div ref={box} className="absolute inset-y-0" style={{ left: '-14%', right: '-14%' }}>
             <canvas ref={cvs} className="absolute inset-0" style={{ filter: 'drop-shadow(0 0 3px rgba(56,189,248,0.75)) drop-shadow(0 0 12px rgba(37,99,235,0.45))' }} />
         </div>
     );
 };
 
-// Lá nguyệt quế dọc theo đường cong bậc hai
-const laurel = (side) => {
-    const p0 = [SC + side * 74, 446]; const p1 = [SC + side * 168, 440]; const p2 = [SC + side * 150, 326];
-    const leaves = [];
-    for (let i = 0; i < 11; i++) {
-        const t = 0.06 + (i / 10) * 0.9;
-        const x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0];
-        const y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1];
-        const dx = 2 * (1 - t) * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]);
-        const dy = 2 * (1 - t) * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]);
-        const a = Math.atan2(dy, dx) * 180 / Math.PI;
-        const size = 1 - t * 0.45;
-        leaves.push({ x, y, a: a + 38, size, k: `o${i}` }, { x, y, a: a - 38, size, k: `i${i}` });
-    }
-    return { d: `M${p0[0]},${p0[1]} Q${p1[0]},${p1[1]} ${p2[0]},${p2[1]}`, leaves };
-};
-const LAURELS = [laurel(-1), laurel(1)];
 const RAYS = Array.from({ length: 28 }, (_, i) => {
     const a = (i / 28) * Math.PI * 2; const len = i % 2 ? 92 : 132; const wdt = 0.035;
     return `M${SC},${HUB} L${SC + Math.cos(a - wdt) * len},${HUB + Math.sin(a - wdt) * len} L${SC + Math.cos(a + wdt) * len},${HUB + Math.sin(a + wdt) * len} Z`;
 });
 const RING_R = 124;
 const RING_TEXT = BITS.join('').repeat(3).slice(0, 190);
-const SPARKS = [[34, 60], [312, 52], [18, 196], [330, 210], [96, 30], [252, 22], [8, 360], [338, 370]];
+const SPARKS = [[34, 60], [312, 52], [-36, 178], [382, 190], [96, 30], [252, 22], [30, 372], [316, 380]];
 
 const BinaryScaleDecor = () => (
     <svg viewBox={MAP_VIEWBOX} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
@@ -307,16 +290,6 @@ const BinaryScaleDecor = () => (
             <circle cx={SC} cy={HUB} r={RING_R - 9} strokeWidth="0.8" strokeDasharray="1.5 5" />
             <circle cx={SC} cy={HUB} r={RING_R + 9} strokeWidth="0.6" />
         </g>
-
-        {/* Cành nguyệt quế vàng hai bên bệ */}
-        {LAURELS.map((l) => (
-            <g key={l.d}>
-                <path d={l.d} fill="none" stroke="#ffd66b" strokeOpacity="0.7" strokeWidth="1.2" />
-                {l.leaves.map((f) => (
-                    <ellipse key={f.k} cx={f.x} cy={f.y} rx={9 * f.size} ry={3.2 * f.size} transform={`rotate(${f.a} ${f.x} ${f.y}) translate(${7 * f.size} 0)`} fill="rgba(255,214,107,0.16)" stroke="#ffd66b" strokeOpacity="0.85" strokeWidth="0.8" />
-                ))}
-            </g>
-        ))}
 
         {/* Bệ phát sáng dạng hologram */}
         <ellipse cx={SC} cy="446" rx="150" ry="13" fill="#38bdf8" opacity="0.1" />

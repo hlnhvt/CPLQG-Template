@@ -134,6 +134,9 @@ import AIPhapLuatPage from './pages/ai-phap-luat/AIPhapLuatPage';
 import AIPhapLuatDetailPage from './pages/ai-phap-luat/AIPhapLuatDetailPage';
 import ChuyenDoiSoPage from './pages/chuyen-doi-so/ChuyenDoiSoPage';
 import ChuyenDoiSoDetailPage from './pages/chuyen-doi-so/ChuyenDoiSoDetailPage';
+import ChuyenDoiSoNewsPage, { ChuyenDoiSoNewsDetail } from './pages/chuyen-doi-so/ChuyenDoiSoNews';
+import ChuyenDoiSoSystemsPage from './pages/chuyen-doi-so/ChuyenDoiSoSystems';
+import ChuyenDoiSoDocsPage, { ChuyenDoiSoDocDetail } from './pages/chuyen-doi-so/ChuyenDoiSoDocs';
 
 // Nghi Quyet 66
 import NghiQuyet66Page from './pages/NghiQuyet66Page';
@@ -508,8 +511,18 @@ const AppLayout = () => {
                     <Route path="/ai-phap-luat" element={<AIPhapLuatPage />} />
                     <Route path="/ai-phap-luat/:slug" element={<AIPhapLuatDetailPage />} />
                     <Route path="/chuyen-doi-so" element={<ChuyenDoiSoPage />} />
+                    <Route path="/chuyen-doi-so/he-thong" element={<ChuyenDoiSoSystemsPage />} />
+                    <Route path="/chuyen-doi-so/van-ban" element={<ChuyenDoiSoDocsPage />} />
+                    <Route path="/chuyen-doi-so/van-ban/:key" element={<ChuyenDoiSoDocDetail />} />
+                    <Route path="/chuyen-doi-so/tin-tuc" element={<ChuyenDoiSoNewsPage />} />
+                    <Route path="/chuyen-doi-so/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail />} />
                     <Route path="/chuyen-doi-so/:slug" element={<ChuyenDoiSoDetailPage />} />
                     <Route path="/chuyen-doi-so-sang" element={<ChuyenDoiSoPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/he-thong" element={<ChuyenDoiSoSystemsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/van-ban" element={<ChuyenDoiSoDocsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/van-ban/:key" element={<ChuyenDoiSoDocDetail mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/tin-tuc" element={<ChuyenDoiSoNewsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/:slug" element={<ChuyenDoiSoDetailPage mode="light" />} />
                     <Route path="/chuyen-doi-so-can-can" element={<ChuyenDoiSoPage hero="scale" />} />
 
