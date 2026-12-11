@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    ArrowUpRight, FileText, Globe, GraduationCap, Home, LayoutGrid, Lightbulb, Menu, MousePointerClick, Newspaper, Server, X,
+    ArrowUpRight, Briefcase, FileText, FlaskConical, Info, ShieldCheck, Globe, GraduationCap, Home, LayoutGrid, Lightbulb, Menu, MousePointerClick, Newspaper, Server, X,
 } from 'lucide-react';
 import { C, useCds } from './ChuyenDoiSoShared';
 
@@ -12,11 +12,15 @@ const SECTIONS = [
     { id: 'he-thong-tieu-bieu', label: 'Hệ thống tiêu biểu', icon: LayoutGrid },
     { id: 'chuyen-muc-kinh-nghiem-chuyen-doi-so', label: 'Kinh nghiệm chuyển đổi số', icon: Globe },
     { id: 'chuyen-muc-hoc-tap-so', label: 'Pháp luật trong phong trào Học tập số', icon: GraduationCap },
+    { id: 'chuyen-muc-nghien-cuu-chuyen-doi-so', label: 'Nghiên cứu chuyển đổi số', icon: FlaskConical },
+    { id: 'chuyen-muc-an-toan-an-ninh-thong-tin', label: 'An toàn, an ninh thông tin', icon: ShieldCheck },
     { id: 'dich-vu-phap-ly-so', label: 'Dịch vụ pháp lý số', icon: MousePointerClick },
     { id: 'van-ban-phap-luat', label: 'Văn bản pháp luật về chuyển đổi số', icon: FileText },
+    { id: 'chuyen-muc-chinh-sach-ho-tro-doanh-nghiep-so', label: 'Chính sách hỗ trợ doanh nghiệp số', icon: Briefcase },
     { id: 'dong-gop-sang-kien', label: 'Đóng góp sáng kiến', icon: Lightbulb },
 ];
 const PAGES = [
+    { path: '/gioi-thieu', label: 'Giới thiệu chuyên trang', icon: Info },
     { path: '/dich-vu-so', label: 'Dịch vụ pháp lý số', icon: MousePointerClick },
     { path: '/tin-tuc', label: 'Tất cả tin tức', icon: Newspaper },
     { path: '/he-thong', label: 'Hệ thống thông tin', icon: Server },

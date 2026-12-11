@@ -30,6 +30,64 @@ export const SOURCES = {
         title: 'Công chứng điện tử được áp dụng từ 01/7/2025',
         url: 'https://lsvn.vn/cong-chung-dien-tu-duoc-ap-dung-tu-01-7-2025-a154059.html',
     },
+    // Chuyên mục "Chính sách hỗ trợ doanh nghiệp số"
+    vcciDeAnDnnvv: {
+        site: 'vcci.com.vn', date: '17/03/2026',
+        title: 'Phê duyệt Đề án chuyển đổi số các doanh nghiệp nhỏ và vừa giai đoạn 2026 – 2030',
+        url: 'https://www.vcci.com.vn/tin-tuc/phe-duyet-de-an-chuyen-doi-so-cac-doanh-nghiep-nho-va-vua-giai-doan-2026-2030',
+    },
+    vcciDongHanhDn: {
+        site: 'vcci.com.vn', date: '17/07/2026',
+        title: 'Đồng hành sâu sát với doanh nghiệp',
+        url: 'https://www.vcci.com.vn/tin-tuc/dong-hanh-sau-sat-voi-doanh-nghiep',
+    },
+    dnhnBinhTrungAi: {
+        site: 'doanhnghiephoinhap.vn', date: '17/07/2026',
+        title: 'TP. Hồ Chí Minh: Doanh nghiệp phường Bình Trưng được hướng dẫn tra cứu pháp luật bằng AI, giảm rủi ro khi kinh doanh',
+        url: 'https://doanhnghiephoinhap.vn/tp-ho-chi-minh-doanh-nghiep-phuong-binh-trung-duoc-huong-dan-tra-cuu-phap-luat-bang-ai-giam-rui-ro-khi-kinh-doanh-143502.html',
+    },
+    dbndHtplSo: {
+        site: 'daibieunhandan.vn', date: '10/12/2025',
+        title: 'Số hóa công tác hỗ trợ pháp lý cho doanh nghiệp',
+        url: 'https://daibieunhandan.vn/so-hoa-cong-tac-ho-tro-phap-ly-cho-doanh-nghiep-10401004.html',
+    },
+    // Chuyên mục "Nghiên cứu chuyển đổi số"
+    dcplCsdlLon: {
+        site: 'danchuphapluat.vn', date: '19/11/2026',
+        title: 'Xây dựng Cơ sở dữ liệu lớn về pháp luật: Tạo nền tảng dữ liệu cho quản trị pháp luật thông minh',
+        url: 'https://danchuphapluat.vn/xay-dung-co-so-du-lieu-lon-ve-phap-luat-tao-nen-tang-du-lieu-cho-quan-tri-phap-luat-thong-minh-10713.html',
+    },
+    dcplBaoCaoKas: {
+        site: 'danchuphapluat.vn', date: '25/09/2026',
+        title: 'Chuyển đổi số công tác báo cáo: Tạo lập dữ liệu dùng chung, nâng cao hiệu quả thi hành pháp luật',
+        url: 'https://danchuphapluat.vn/chuyen-doi-so-cong-tac-bao-cao-tao-lap-du-lieu-dung-chung-nang-cao-hieu-qua-thi-hanh-phap-luat-10381.html',
+    },
+    dcplTheCheKhcn: {
+        site: 'danchuphapluat.vn', date: '15/02/2026',
+        title: 'Hoàn thiện thể chế pháp luật để khoa học, công nghệ và chuyển đổi số trở thành động lực phát triển quốc gia',
+        url: 'https://danchuphapluat.vn/hoan-thien-the-che-phap-luat-de-khoa-hoc-cong-nghe-va-chuyen-doi-so-tro-thanh-dong-luc-phat-trien-quoc-gia-8690.html',
+    },
+    // Chuyên mục "An toàn, an ninh thông tin"
+    dbndDienTapAnm: {
+        site: 'daibieunhandan.vn', date: '27/10/2026',
+        title: 'Diễn tập an ninh mạng quốc gia 2026: Lấy hạ tầng tài chính làm bài toán “thực chiến” trọng tâm',
+        url: 'https://daibieunhandan.vn/dien-tap-an-ninh-mang-quoc-gia-2026-lay-ha-tang-tai-chinh-lam-bai-toan-thuc-chien-trong-tam-10440759.html',
+    },
+    dcplThamDinhAnm: {
+        site: 'danchuphapluat.vn', date: '16/08/2025',
+        title: 'Nâng cao hiệu quả quản lý và tăng cường khả năng ứng phó trong lĩnh vực an ninh mạng',
+        url: 'https://danchuphapluat.vn/nang-cao-hieu-qua-quan-ly-va-tang-cuong-kha-nang-ung-pho-trong-linh-vuc-an-ninh-mang-7269.html',
+    },
+    vnnDienTapBtp: {
+        site: 'vietnamnet.vn', date: '23/12/2023',
+        title: 'Bộ Tư pháp diễn tập thực chiến bảo đảm an toàn thông tin mạng',
+        url: 'https://vietnamnet.vn/bo-tu-phap-dien-tap-thuc-chien-bao-dam-an-toan-an-ninh-thong-tin-mang-2231180.html',
+    },
+    bplDoiUngCuu: {
+        site: 'baophapluat.vn', date: '01/12/2022',
+        title: 'Ra mắt Đội ứng cứu sự cố an toàn thông tin mạng Bộ Tư pháp',
+        url: 'https://doanhnhan.baophapluat.vn/ra-mat-doi-ung-cuu-su-co-an-toan-thong-tin-mang-bo-tu-phap-48829.html',
+    },
     ndHopTac: {
         site: 'nhandan.vn', date: '11/09/2026',
         title: "Hợp tác để thích ứng với công nghệ",
@@ -778,6 +836,9 @@ export const SITE_NAMES = {
     'viettimes.vn': 'VietTimes',
     'sggp.org.vn': 'Báo Sài Gòn Giải Phóng',
     'nhandan.vn': 'Báo Nhân Dân',
+    'vietnamnet.vn': 'VietNamNet',
+    'vcci.com.vn': 'VCCI',
+    'doanhnghiephoinhap.vn': 'Doanh nghiệp và Hội nhập',
 };
 
 // Nguồn là văn bản pháp luật hoặc trang giới thiệu hệ thống, không phải tin bài
@@ -785,6 +846,17 @@ export const SITE_NAMES = {
 const NEWS_EXCLUDE = new Set(['dataMoj', 'luatHt', 'thads0113', 'vbpl', 'nd52', 'lvn2626', 'lvn35', 'aipl', 'dcpl2023gdbd']);
 // Tóm lược nội dung (biên tập lại, không sao chép nguyên văn) và ảnh đại diện của bài gốc
 export const NEWS_CONTENT = {
+    vcciDeAnDnnvv: { image: "https://api.vcci.com.vn/storage/filestin-tuc/f54481f9444abc41b53bd1d5fa9f0ed0.jpg", sapo: "Ngày 16/3/2026, Phó Thủ tướng Chính phủ Nguyễn Chí Dũng ký Quyết định số 433/QĐ-TTg phê duyệt Đề án chuyển đổi số các doanh nghiệp nhỏ và vừa giai đoạn 2026 – 2030.", points: ["Đến năm 2030, ít nhất 500 nghìn doanh nghiệp nhỏ và vừa được hỗ trợ thông qua các hoạt động của Đề án; trong đó ít nhất 300 nghìn doanh nghiệp được hỗ trợ ứng dụng sản phẩm, giải pháp công nghệ số, nền tảng số, trí tuệ nhân tạo.", "Đề án hướng tới hình thành nhóm 200 doanh nghiệp nhỏ và vừa tiêu biểu về chuyển đổi số và mạng lưới ít nhất 500 tổ chức, cá nhân tư vấn chuyển đổi số.", "Luật Hỗ trợ doanh nghiệp nhỏ và vừa năm 2017 và các văn bản hướng dẫn được nghiên cứu sửa đổi, bổ sung nhằm tháo gỡ vướng mắc trong chính sách hỗ trợ ứng dụng công nghệ số."] },
+    vcciDongHanhDn: { image: "https://api.vcci.com.vn/storage/files/f64654af93101068809c6194ed318d38.png", sapo: "Doanh nghiệp nhỏ và vừa chiếm gần 98% tổng số doanh nghiệp đang hoạt động nhưng là nhóm dễ chịu tác động trước rủi ro pháp lý; công tác hỗ trợ pháp lý cần được đổi mới, lấy chuyển đổi số làm động lực.", points: ["Theo Trung tâm hỗ trợ pháp lý cho doanh nghiệp nhỏ và vừa (Cục Pháp luật dân sự – kinh tế, Bộ Tư pháp), vẫn còn khoảng cách lớn giữa chính sách và khả năng tiếp cận thực tế của doanh nghiệp, hộ kinh doanh.", "Nhiều doanh nghiệp siêu nhỏ và hộ kinh doanh chưa có bộ phận pháp chế hoặc nhân sự chuyên trách về pháp luật.", "Chương trình hỗ trợ pháp lý giai đoạn 2026 – 2030 định hướng tích hợp dữ liệu pháp luật trên Cổng Pháp luật quốc gia, đẩy mạnh học trực tuyến, trợ lý ảo, chatbot và tư vấn trực tuyến."] },
+    dnhnBinhTrungAi: { image: "https://doanhnghiephoinhap.vn/stores/news_dataimages/2026/072026/17/07/in_social/748216078-122166170504715826-6529272020283754795-n20260717070034.jpg", sapo: "Ngày 16/7/2026, Trung tâm Chuyển đổi số TP. Hồ Chí Minh phối hợp với Viện Khoa học Pháp lý và Phát triển Doanh nghiệp tổ chức tập huấn “Hướng dẫn tiếp cận thông tin pháp lý và ứng dụng công nghệ số” tại phường Bình Trưng.", points: ["Chương trình được tổ chức theo Kế hoạch số 314/KH-UBND ngày 19/6/2026 về hỗ trợ pháp lý liên ngành, với sự tham gia của hơn 220 doanh nghiệp nhỏ và vừa, hộ kinh doanh trên địa bàn.", "Doanh nghiệp được hướng dẫn tra cứu văn bản trên Cơ sở dữ liệu quốc gia về pháp luật và các nền tảng chính thống để xác định hiệu lực văn bản trước khi áp dụng.", "Giảng viên giới thiệu Trợ lý AI pháp luật như công cụ hỗ trợ tìm kiếm nhanh quy định, thủ tục; kết quả tra cứu cần được đối chiếu với nguồn dữ liệu chính thức."] },
+    dbndHtplSo: { image: "https://dbnd.1cdn.vn/thumbs/1200x630/2025/12/18/image3.jpg", sapo: "Dự thảo Chương trình Hỗ trợ pháp lý liên ngành cho doanh nghiệp nhỏ và vừa, hộ kinh doanh, hợp tác xã giai đoạn 2026 – 2031 xác định ứng dụng khoa học công nghệ và chuyển đổi số là giải pháp mang tính nền tảng.", points: ["Thông tin pháp luật được cung cấp trên các nền tảng số, trước hết là Trang Thông tin hỗ trợ pháp lý cho doanh nghiệp của Bộ Tư pháp và Cổng Pháp luật quốc gia.", "Chương trình định hướng cung cấp tư vấn pháp lý cơ bản 24/7 qua AI Chatbot trên Cổng Pháp luật quốc gia và các cổng, trang thông tin điện tử của cơ quan thực hiện hỗ trợ pháp lý.", "Phản ánh, kiến nghị pháp lý của doanh nghiệp được sàng lọc theo lĩnh vực bằng công cụ công nghệ thông tin, phân tích dữ liệu và chuyển đúng cơ quan có thẩm quyền."] },
+    dcplCsdlLon: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/112026/18/17/in_social/co-so-du-lieu-lon-ve-phap-luat-18-11-2620261118174136.png?v=2.720260907143942", sapo: "Bộ Tư pháp đang triển khai Đề án xây dựng Cơ sở dữ liệu lớn về pháp luật do Thủ tướng Chính phủ phê duyệt, hướng tới hình thành hạ tầng dữ liệu pháp luật quốc gia thống nhất, hiện đại, dùng chung.", points: ["Quyết định số 1949/QĐ-TTg ngày 08/10/2026 phê duyệt Đề án, xác định Cơ sở dữ liệu lớn về pháp luật là hạ tầng dữ liệu quan trọng của quốc gia, làm nền tảng cho quản trị pháp luật thông minh.", "Dữ liệu lấy văn bản quy phạm pháp luật làm cốt lõi, mở rộng sang hồ sơ xây dựng văn bản, điều ước quốc tế, bản án, án lệ và tài liệu nghiệp vụ; đây là nền tảng phát triển các ứng dụng trí tuệ nhân tạo.", "Ngày 11/11/2026, Bộ Tư pháp ban hành Quyết định số 2472/QĐ-BTP về Kế hoạch triển khai Đề án, phân công rõ trách nhiệm, sản phẩm, lộ trình và thời hạn hoàn thành."] },
+    dcplBaoCaoKas: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/092026/25/18/in_social/1790336355092-1489635037647758387-g6953067757442450145-5bba9cb4c6ba806fa792b644f2f35b7220260925184036.jpg?v=2.720260907143942", sapo: "Ngày 25/9/2026, Bộ Tư pháp phối hợp với Viện Konrad-Adenauer-Stiftung (KAS) tổ chức Hội thảo “Nhu cầu và giải pháp chuyển đổi số trong công tác báo cáo về tổ chức thi hành pháp luật”.", points: ["Công tác báo cáo về tổ chức thi hành pháp luật hiện vẫn thực hiện thủ công, chưa có phần mềm thống nhất, chuyên biệt trên phạm vi toàn quốc.", "Đại diện Cục Quản lý thi hành án dân sự đề xuất giải pháp dựa trên 3 trụ cột: dữ liệu tập trung, người dùng là trung tâm, liên thông đa cấp; áp dụng nguyên tắc “một lần nhập, dùng chung toàn hệ thống”.", "Đại diện Vụ Công tác xây dựng văn bản quy phạm pháp luật đề xuất mô hình quản trị vòng đời văn bản dựa trên dữ liệu, gồm 7 giai đoạn từ nhận diện vấn đề, xây dựng chính sách đến sửa đổi, thay thế văn bản."] },
+    dcplTheCheKhcn: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/022026/13/13/in_social/03-63831745105445367420260213135151.jpg?v=2.720260907143942", sapo: "Bài viết phân tích yêu cầu hoàn thiện thể chế pháp luật nhằm đưa khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số trở thành động lực chính cho phát triển bền vững của đất nước.", points: ["Nghị quyết số 57-NQ/TW ngày 22/12/2024 của Bộ Chính trị xác định khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số là trung tâm của chiến lược phát triển quốc gia.", "Tác giả đề cập mô hình “quản lý kiến tạo”, kết hợp tư duy thiết kế với cơ chế thử nghiệm có kiểm soát (sandbox).", "Năm 2025, Quốc hội thông qua nhiều đạo luật quan trọng; Luật Trí tuệ nhân tạo năm 2025 là đạo luật đầu tiên của Việt Nam điều chỉnh toàn diện về phát triển, ứng dụng và quản trị trí tuệ nhân tạo."] },
+    dbndDienTapAnm: { image: "https://dbnd.1cdn.vn/thumbs/1200x630/2026/10/27/nth09916.jpeg", sapo: "Ngày 27/10/2026, Cục An ninh mạng, Bộ Công an phối hợp với Hiệp hội An ninh mạng quốc gia tổ chức Chương trình Diễn tập an ninh mạng quốc gia năm 2026, mô phỏng tấn công vào hệ thống thông tin của một tổ chức tài chính.", points: ["Phiên thực hành kéo dài 7,5 giờ liên tục, với 90 cán bộ, chuyên viên thuộc 46 đơn vị, gồm đơn vị thường trực bảo vệ an ninh mạng của 14 bộ, ngành và Phòng An ninh mạng Công an 32 tỉnh, thành phố.", "Năm 2026 là năm Luật Bảo vệ dữ liệu cá nhân (hiệu lực từ ngày 01/01/2026) và Luật An ninh mạng năm 2025 (hiệu lực từ ngày 01/7/2026) chính thức đi vào cuộc sống.", "Phiên hội thảo phổ biến nội dung mới của Luật An ninh mạng, Luật Bảo vệ dữ liệu cá nhân và các văn bản hướng dẫn thi hành."] },
+    dcplThamDinhAnm: { image: "https://danchuphapluat.vn/stores/news_dataimages/2025/082025/15/20/in_social/tc20250815204157.png?v=2.720260907143942", sapo: "Ngày 15/8/2025, Thứ trưởng Bộ Tư pháp Đặng Hoàng Oanh chủ trì Hội đồng thẩm định dự án Luật An ninh mạng năm 2025.", points: ["Theo cơ quan chủ trì soạn thảo, hoạt động tấn công mạng, gián điệp mạng nhằm vào cơ quan, tổ chức, doanh nghiệp Việt Nam diễn ra ngày càng phức tạp, tinh vi.", "Việc kiểm soát, bảo vệ dữ liệu, nhất là dữ liệu cá nhân, chưa tương xứng với giá trị và mức độ khai thác dữ liệu trong nền kinh tế số, xã hội số.", "Trong 6 tháng đầu năm 2025, đơn vị chuyên trách (A05) phát hiện 25 vụ việc hệ thống thông tin của một số cơ quan, đơn vị tồn tại lỗ hổng bảo mật nghiêm trọng hoặc lây nhiễm mã độc."] },
+    vnnDienTapBtp: { image: "https://static-images.vnncdn.net/files/publish/2023/12/26/bo-tu-phap-dien-tap-thuc-chien-bao-dam-an-toan-thong-tin-mang-145.png?width=0&s=9iQDiLLDG9gdVxc8EcFBeA", sapo: "Chiều 22/12/2023, Bộ Tư pháp tổ chức diễn tập thực chiến bảo đảm an toàn thông tin mạng nhằm nâng cao năng lực xử lý của đội ứng cứu sự cố, bảo đảm sẵn sàng ứng phó khi có sự cố trên hệ thống.", points: ["Diễn tập được triển khai theo Kế hoạch số 01/KH-CNTT ngày 15/3/2023 của Cục Công nghệ thông tin, thực hiện Chỉ thị số 60/CT-BTTTT ngày 16/9/2021 của Bộ Thông tin và Truyền thông.", "Diễn tập thực chiến được thực hiện trên hệ thống thật, không có kịch bản trước nhưng được giới hạn về mục tiêu, đối tượng, công cụ và thời gian để giảm thiểu rủi ro.", "Tham dự có đại diện Cục Công nghệ thông tin, Bộ Tư pháp và Ban Cơ yếu Chính phủ."] },
+    bplDoiUngCuu: { image: "https://cdn.baophapluat.vn/600x315/uploaded/images/2026/01/07/52c004bd-2aea-48f6-94dd-3b88b151d237.jpg", sapo: "Ngày 30/11/2022, Bộ Tư pháp tổ chức Lễ ra mắt Đội ứng cứu sự cố an toàn thông tin mạng của Bộ, nhằm kịp thời ứng cứu, khắc phục sự cố an toàn thông tin mạng.", points: ["Tham dự có đại diện các đơn vị thuộc Bộ Tư pháp, Cục An toàn thông tin (Bộ Thông tin và Truyền thông) và lực lượng an ninh mạng của Bộ Công an.", "Hoạt động ứng cứu sự cố cần chuyển từ bị động sang chủ động: chủ động săn lùng mối nguy hại và rà quét lỗ hổng trên các hệ thống thông tin.", "Tại buổi lễ, các đại biểu trao đổi, thảo luận và diễn tập thực chiến ứng cứu sự cố, bảo đảm an toàn, an ninh thông tin mạng tại Bộ Tư pháp."] },
     ndHopTac: { image: "https://cdn.nhandan.vn/images/IvCZyovHroGqKo00FqhL-NRxqCmVYH4S9hcWLXTfWF8xkSt2smczGF8Hz2pIsonY/221.jpg.webp", sapo: "Tại Diễn đàn Pháp luật ASEAN năm 2026, đại biểu các nước và tổ chức quốc tế chia sẻ kinh nghiệm ứng dụng trí tuệ nhân tạo (AI) trong xây dựng và thi hành pháp luật, đồng thời nhấn mạnh yêu cầu tăng cường hợp tác trong ASEAN.", points: ["Philippines: một số cơ quan Chính phủ phát triển mô hình ngôn ngữ lớn phù hợp nhu cầu trong nước, như “eLegis Reference System” của Bộ Nội vụ và “iTanong” của Bộ Khoa học và Công nghệ.", "Theo chuyên gia Viện Nghiên cứu Kinh tế ASEAN và Đông Á, AI được dùng để phân tích tài liệu tại Brazil, Hy Lạp; phân luồng vụ việc tại Pháp; ghi âm, dịch thuật ở Tây Ban Nha, Slovenia, Hy Lạp.", "Singapore áp dụng khuôn khổ quản trị việc sử dụng AI gồm 5 lớp, từ luật do cơ quan lập pháp ban hành đến các khuôn khổ tự nguyện, tương ứng với mức độ rủi ro của công cụ."] },
     dcplHeSinhThai: { image: "https://danchuphapluat.vn/stores/news_dataimages/2026/082026/18/21/in_article/in_social/1787048452875-2177887111381105279-2177887111381105279-3f9df8d2f5e54e26e25f9dc8dfe06ce6-120260818212403.jpg?v=2.720260907143942", sapo: "Chiều 18/8, phiên toàn thể 2 của Diễn đàn Pháp luật ASEAN năm 2026 thảo luận các mô hình, kinh nghiệm và định hướng ứng dụng trí tuệ nhân tạo trong xây dựng, tổ chức thi hành pháp luật và hoạt động tư pháp.", points: ["Kinh nghiệm quốc tế cho thấy AI không thay thế vai trò của chủ thể có thẩm quyền mà là công cụ hỗ trợ phân tích dữ liệu, xây dựng chính sách, hoàn thiện hệ thống pháp luật.", "Đề xuất Việt Nam chuyển từ ứng dụng AI ở một số công đoạn sang thiết kế hệ sinh thái AI hỗ trợ toàn bộ vòng đời xây dựng và thi hành pháp luật; tăng cường trao đổi kinh nghiệm với OECD, Liên hợp quốc, Ngân hàng Thế giới và các nước ASEAN.", "Các nước ASEAN chọn điểm khởi đầu khác nhau nhưng đều không xem AI là giải pháp tách rời dữ liệu, quy trình và trách nhiệm của cơ quan sử dụng; hợp tác khu vực nên tập trung chia sẻ phương pháp, dữ liệu, kết quả thử nghiệm và bài học quản trị."] },
     bplAsean: { image: "https://cdn.baophapluat.vn/1200x630/uploaded/images/2026/08/18/b2d47aea-901c-4859-8307-ea71434f715d.jpg", sapo: "Sáng 18/8, Diễn đàn Pháp luật ASEAN năm 2026 với chủ đề “Ứng dụng trí tuệ nhân tạo trong công tác xây dựng và thi hành pháp luật trong kỷ nguyên số” do Bộ Tư pháp Việt Nam đăng cai đã khai mạc tại Hà Nội.", points: ["Tham dự có lãnh đạo Bộ Tư pháp các nước ASEAN, Ban Thư ký ASEAN, Bộ Tư pháp Nhật Bản và các đối tác phát triển.", "Phó Thủ tướng Lê Tiến Châu nêu 3 câu hỏi lớn: pháp luật điều chỉnh AI thế nào để vừa bảo vệ quyền con người vừa không cản trở đổi mới sáng tạo; AI hỗ trợ nâng cao chất lượng xây dựng và thi hành pháp luật ra sao; AI mang lại lợi ích gì cho người dân, doanh nghiệp.", "Các thách thức về bảo mật dữ liệu, đạo đức thuật toán, an ninh mạng vượt quá năng lực của một quốc gia đơn lẻ, đòi hỏi các nước cùng hợp tác."] },
@@ -837,6 +909,9 @@ SOFTWARE.forEach((s) => new Set(s.sources || []).forEach((k) => { (NEWS_REFS[k] 
 // Giờ đăng (giờ Việt Nam) lấy từ siêu dữ liệu bài gốc; bài trên Cổng TTĐT Bộ Tư pháp không công bố giờ đăng
 const NEWS_TIMES = {
     ndHopTac: '15:35', dcplHeSinhThai: '07:28', bplAsean: '10:40',
+    vcciDeAnDnnvv: '10:23', vcciDongHanhDn: '13:23', dnhnBinhTrungAi: '15:13', dbndHtplSo: '18:45',
+    dcplCsdlLon: '08:10', dcplBaoCaoKas: '23:06', dcplTheCheKhcn: '06:14',
+    dbndDienTapAnm: '18:55', dcplThamDinhAnm: '10:51', vnnDienTapBtp: '09:07', bplDoiUngCuu: '16:03',
     dcpl0625: '16:47', lsvnDeAn: '10:40', ndBdhvs: '22:39', dbndBdhvs: '10:18', ndPhaLong: '13:13',
     dbnd1130: '23:11',
     lsvn1130: '11:24',
@@ -875,6 +950,21 @@ export const NEWS_TOPICS = [
         key: 'hoc-tap-so', title: 'Pháp luật trong phong trào Học tập số',
         desc: 'Lồng ghép phổ biến, giáo dục pháp luật vào phong trào “Bình dân học vụ số”, “học tập số”.',
         keys: ['dbndBdhvs', 'ndPhaLong', 'ndBdhvs'],
+    },
+    {
+        key: 'nghien-cuu-chuyen-doi-so', title: 'Nghiên cứu chuyển đổi số',
+        desc: 'Nghiên cứu, trao đổi về thể chế, dữ liệu và giải pháp chuyển đổi số trong xây dựng và thi hành pháp luật.',
+        keys: ['dcplCsdlLon', 'dcplBaoCaoKas', 'dcplTheCheKhcn'],
+    },
+    {
+        key: 'an-toan-an-ninh-thong-tin', title: 'An toàn, an ninh thông tin',
+        desc: 'Bảo đảm an toàn, an ninh thông tin mạng, bảo vệ dữ liệu trong quá trình chuyển đổi số.',
+        keys: ['dbndDienTapAnm', 'dcplThamDinhAnm', 'vnnDienTapBtp', 'bplDoiUngCuu'],
+    },
+    {
+        key: 'chinh-sach-ho-tro-doanh-nghiep-so', title: 'Chính sách hỗ trợ doanh nghiệp số',
+        desc: 'Chính sách hỗ trợ doanh nghiệp chuyển đổi số, ứng dụng công nghệ số và tiếp cận pháp luật trên môi trường số.',
+        keys: ['vcciDongHanhDn', 'dnhnBinhTrungAi', 'vcciDeAnDnnvv', 'dbndHtplSo'],
     },
 ];
 export const getTopic = (key) => NEWS_TOPICS.find((t) => t.key === key);

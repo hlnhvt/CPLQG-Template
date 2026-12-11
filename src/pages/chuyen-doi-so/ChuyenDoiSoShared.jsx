@@ -413,7 +413,7 @@ export const SystemEmblem = ({ item, size = 64, rings = true, className = '' }) 
     );
 };
 
-// Ảnh đại diện hệ thống: logo đơn vị chủ quản + tên ngắn trên nền màu theo nhóm hệ thống
+// Ảnh đại diện hệ thống: logo đơn vị chủ quản trên nền màu theo nhóm hệ thống
 export const Cover = ({ item, large = false, className = '' }) => {
     const cat = getCategory(item.category);
     return (
@@ -421,17 +421,35 @@ export const Cover = ({ item, large = false, className = '' }) => {
             className={`cds-keep relative overflow-hidden ${className}`}
             style={{ background: `linear-gradient(135deg, ${cat.from} 0%, ${cat.to} 120%)` }}
         >
-            <div className="absolute inset-0" style={{ background: 'radial-gradient(80% 80% at 50% 42%, rgba(255,255,255,0.24), transparent 70%)' }} />
+            {/* Quầng sáng, lưới chấm, dải sáng chéo */}
+            <div className="absolute inset-0" style={{ background: 'radial-gradient(60% 75% at 50% 50%, rgba(255,255,255,0.26), transparent 70%)' }} />
             <div className="absolute inset-0 cds-cover-grid opacity-40" />
+            <span className="absolute -top-1/2 left-[8%] w-[22%] h-[200%] rotate-[24deg]" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent)' }} aria-hidden="true" />
+            <span className="absolute -top-1/2 left-[34%] w-[6%] h-[200%] rotate-[24deg]" style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)' }} aria-hidden="true" />
+            <span className="absolute -bottom-1/3 -left-[12%] w-[55%] aspect-square rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,214,107,0.22), transparent 65%)' }} aria-hidden="true" />
 
-            <div className={`relative h-full flex flex-col items-center justify-center text-center ${large ? 'gap-6 px-8' : 'gap-3.5 px-4'}`}>
-                <SystemEmblem item={item} size={large ? 112 : 62} />
-                <span
-                    className={`relative font-bold leading-tight text-white line-clamp-2 ${large ? 'text-[22px] max-w-[80%]' : 'text-[14px] max-w-[88%]'}`}
-                    style={{ textShadow: '0 2px 10px rgba(3,12,40,0.35)' }}
-                >
-                    {item.short || item.name}
-                </span>
+            {/* Đường lượn phía dưới */}
+            <svg className="absolute inset-x-0 bottom-0 w-full h-[45%]" viewBox="0 0 400 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M0 70 C 70 30, 130 110, 210 70 S 330 30, 400 60" stroke="rgba(255,255,255,0.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                <path d="M0 88 C 80 50, 140 125, 220 88 S 340 50, 400 80" stroke="rgba(255,255,255,0.14)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                <path d="M0 104 C 90 70, 150 135, 230 104 S 350 70, 400 98" stroke="rgba(255,214,107,0.45)" strokeWidth="1" strokeDasharray="2 5" vectorEffect="non-scaling-stroke" />
+            </svg>
+
+            {/* Đốm sáng nhỏ */}
+            {[[12, 30], [86, 22], [78, 78], [22, 74], [64, 14]].map(([x, y], i) => (
+                <span key={i} className="absolute w-1 h-1 rounded-full bg-white" style={{ left: `${x}%`, top: `${y}%`, opacity: 0.55 - i * 0.06, boxShadow: '0 0 6px rgba(255,255,255,0.9)' }} aria-hidden="true" />
+            ))}
+
+            {/* Trống đồng làm khung cho logo đơn vị chủ quản */}
+            <div className="relative h-full flex items-center justify-center">
+                <img
+                    src={DRUM_IMG}
+                    alt=""
+                    aria-hidden="true"
+                    className="cds-cover-ring absolute h-[150%] aspect-square max-w-none opacity-[0.38]"
+                    style={{ filter: 'brightness(3) saturate(0)', WebkitMaskImage: 'radial-gradient(circle, #000 50%, transparent 70%)', maskImage: 'radial-gradient(circle, #000 50%, transparent 70%)' }}
+                />
+                <SystemEmblem item={item} size={large ? 124 : 72} rings={false} className="ring-4 ring-white/25 rounded-full" />
             </div>
 
             <span className={`absolute ${large ? 'left-5 top-5' : 'left-3 top-3'}`}>
@@ -602,8 +620,41 @@ const LIGHT_CSS = rules.join('\n') + `
 .cds-light .cds-scroll-btn > span:last-child { background: rgba(11,31,77,.06) !important; border-color: rgba(11,31,77,.12) !important; color: #34445f !important; }
 `;
 
-export const ChuyenDoiSoStyles = () => (
+/* Nền trang trí tĩnh cho phần thân trang (sau banner/hero): lưới chấm, quầng sáng, đường lượn */
+const DECOR_GLOWS = [
+    { top: 300, left: '-12%', size: 760, color: 'var(--cds-decor-glow-1)' },
+    { top: 1000, left: '62%', size: 680, color: 'var(--cds-decor-glow-2)' },
+    { top: 2000, left: '-8%', size: 720, color: 'var(--cds-decor-glow-2)' },
+    { top: 2900, left: '58%', size: 760, color: 'var(--cds-decor-glow-1)' },
+    { top: 4000, left: '-10%', size: 720, color: 'var(--cds-decor-glow-1)' },
+    { top: 5000, left: '60%', size: 700, color: 'var(--cds-decor-glow-2)' },
+    { top: 6100, left: '-6%', size: 720, color: 'var(--cds-decor-glow-1)' },
+];
+const DECOR_WAVES = [700, 3300, 5900];
+
+export const PageDecor = ({ top = 400 }) => (
+    <div aria-hidden="true" className="cds-page-decor absolute inset-x-0 bottom-0 -z-10 pointer-events-none overflow-hidden" style={{ top }}>
+        <div className="absolute inset-0 cds-decor-dots" />
+        {DECOR_GLOWS.map((g, i) => (
+            <span key={`g${i}`} className="absolute rounded-full" style={{ top: g.top, left: g.left, width: g.size, height: g.size, background: `radial-gradient(circle, ${g.color}, transparent 68%)` }} />
+        ))}
+        {DECOR_WAVES.map((t) => (
+            <svg key={`w${t}`} className="absolute left-0 w-full h-[220px]" style={{ top: t }} viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
+                <path d="M0 120 C 260 40, 480 200, 760 120 S 1200 30, 1440 100" stroke="var(--cds-decor-line)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                <path d="M0 150 C 280 70, 500 230, 780 150 S 1220 60, 1440 130" stroke="var(--cds-decor-line)" strokeWidth="1" strokeDasharray="3 6" vectorEffect="non-scaling-stroke" />
+                <path d="M0 180 C 300 100, 520 260, 800 180 S 1240 90, 1440 160" stroke="var(--cds-decor-line-gold)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            </svg>
+        ))}
+    </div>
+);
+
+export const ChuyenDoiSoStyles = ({ decorTop = 400 }) => (
+    <>
     <style>{`
+        .cds-dark, .cds-light { isolation: isolate; }
+        .cds-dark { --cds-decor-glow-1: rgba(56,132,255,0.24); --cds-decor-glow-2: rgba(255,194,25,0.08); --cds-decor-line: rgba(148,197,255,0.2); --cds-decor-line-gold: rgba(255,214,107,0.24); --cds-decor-dot: rgba(148,197,255,0.13); }
+        .cds-light { --cds-decor-glow-1: rgba(59,130,246,0.14); --cds-decor-glow-2: rgba(245,158,11,0.09); --cds-decor-line: rgba(30,64,175,0.16); --cds-decor-line-gold: rgba(217,119,6,0.2); --cds-decor-dot: rgba(30,64,175,0.11); }
+        .cds-decor-dots { background-image: radial-gradient(var(--cds-decor-dot) 1px, transparent 1px); background-size: 26px 26px; }
         .cds-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .7s cubic-bezier(.16,1,.3,1); }
         .cds-reveal.is-on { opacity: 1; transform: none; }
         .cds-in { animation: cdsIn .8s cubic-bezier(.16,1,.3,1) both; }
@@ -664,4 +715,6 @@ export const ChuyenDoiSoStyles = () => (
             .cds-holo { display: none; }
         }
     `}</style>
+    <PageDecor top={decorTop} />
+    </>
 );

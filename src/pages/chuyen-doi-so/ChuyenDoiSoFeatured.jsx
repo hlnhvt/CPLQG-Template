@@ -173,7 +173,7 @@ export const FeaturedSystems = () => {
                     <div className="relative h-full max-w-[1100px] mx-auto px-4">
 
                     {/* Trống đồng làm khung, logo đơn vị chủ quản đặt ở tâm */}
-                    <span className="hidden sm:flex absolute right-[12%] top-1/2 -translate-y-1/2 translate-x-1/2 items-center justify-center pointer-events-none" aria-hidden="true">
+                    <span className="hidden sm:flex absolute right-[19%] top-1/2 -translate-y-1/2 translate-x-1/2 items-center justify-center pointer-events-none" aria-hidden="true">
                         <span className="absolute w-[300px] h-[300px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.28), transparent 70%)' }} />
                         <img
                             src={DRUM_IMG}

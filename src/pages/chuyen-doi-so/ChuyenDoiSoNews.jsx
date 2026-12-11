@@ -180,14 +180,68 @@ const TopicBlock = ({ topic, delay = 0 }) => {
     );
 };
 
-export const TopicNewsBlocks = () => (
+// topics: danh sách key chuyên mục hiển thị cạnh nhau (mỗi khối 50%)
+export const TopicNewsBlocks = ({ topics = ['kinh-nghiem-chuyen-doi-so', 'hoc-tap-so'] }) => (
     <section className="pt-14" aria-label="Chuyên mục tin">
         <style>{NEWS_CSS}</style>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {NEWS_TOPICS.map((t, i) => <TopicBlock key={t.key} topic={t} delay={i * 80} />)}
+            {topics.map(getTopic).filter(Boolean).map((t, i) => <TopicBlock key={t.key} topic={t} delay={i * 80} />)}
         </div>
     </section>
 );
+
+/* ===================== Khối chuyên mục rộng toàn chiều ngang: 1 tin nổi bật + danh sách ===================== */
+
+export const TopicWideBlock = ({ topicKey }) => {
+    const { base } = useCds();
+    const topic = getTopic(topicKey);
+    if (!topic) return null;
+    const url = `${base}/chuyen-muc/${topic.key}`;
+    const items = NEWS.filter((n) => topic.keys.includes(n.key)).slice(0, 4);
+    const [first, ...rest] = items;
+    return (
+        <section id={`chuyen-muc-${topic.key}`} className="pt-14 scroll-mt-6" aria-labelledby={`cds-topic-${topic.key}`}>
+            <style>{NEWS_CSS}</style>
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
+                <div>
+                    <h2 id={`cds-topic-${topic.key}`} className="text-[28px] md:text-[32px] font-semibold leading-tight">
+                        <Link to={url} className="group inline-flex items-center gap-2" style={titleGradient}>
+                            {topic.title}
+                            <ChevronRight size={26} className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        </Link>
+                    </h2>
+                    <p className="mt-1 text-[14.5px]" style={{ color: C.meta }}>{topic.desc}</p>
+                </div>
+                <Link to={url} className="group shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
+                    Xem tất cả <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                </Link>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-8">
+                {first && (
+                    <Reveal>
+                        <NewsLink item={first} className="flex flex-col">
+                            <NewsThumb item={first} medium className="rounded-xl border border-white/10" />
+                            <span className="cds-news-title mt-4 text-[20px] font-semibold leading-snug line-clamp-2 transition-colors" style={{ color: C.text }}>{first.title}</span>
+                            <span className="mt-2"><Meta item={first} size={12} /></span>
+                            {first.sapo && <span className="mt-2 text-[14.5px] leading-relaxed line-clamp-3" style={{ color: C.meta }}>{first.sapo}</span>}
+                        </NewsLink>
+                    </Reveal>
+                )}
+                <Reveal delay={80} className="flex flex-col">
+                    {rest.map((n, i) => (
+                        <NewsLink key={n.key} item={n} className={`flex items-start gap-4 py-4 ${i ? 'border-t' : 'pt-0'}`} style={DIVIDER}>
+                            <NewsThumb item={n} className="w-[38%] shrink-0 rounded-lg" />
+                            <span className="flex flex-col min-w-0 gap-2">
+                                <span className="cds-news-title font-semibold text-[15.5px] leading-snug line-clamp-3 transition-colors" style={{ color: C.text }}>{n.title}</span>
+                                <Meta item={n} size={11} />
+                            </span>
+                        </NewsLink>
+                    ))}
+                </Reveal>
+            </div>
+        </section>
+    );
+};
 
 /* ===================== Trang danh sách tin tức chuyển đổi số ===================== */
 

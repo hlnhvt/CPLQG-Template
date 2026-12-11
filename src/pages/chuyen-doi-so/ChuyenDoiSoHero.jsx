@@ -34,8 +34,28 @@ export const DrumBackdrop = () => (
 const TS_SHIFT = { x: -85, y: -15 };
 const MAP_VIEWBOX = '0 0 345 472';
 const shiftIsland = (i) => (i.g === 'truong-sa' ? { ...i, x: i.x + TS_SHIFT.x, y: i.y + TS_SHIFT.y } : i);
+// Các đảo thuộc quần đảo Hoàng Sa, Trường Sa
+const ARCHIPELAGOS = ['hoang-sa', 'truong-sa'].map((g) => ({ g, islands: VN_ISLANDS.filter((i) => i.g === g).map(shiftIsland) }));
 // Các tỉnh, thành tiêu biểu hiển thị dạng chấm sáng tĩnh
 const CITY_POINTS = Object.values(VN_CITIES);
+
+// Lớp quần đảo Hoàng Sa, Trường Sa: vẽ riêng, đặt trên vòng quỹ đạo để luôn hiển thị rõ
+const ArchipelagoLayer = () => (
+    <svg viewBox={MAP_VIEWBOX} className="w-full h-full overflow-visible" aria-label="Quần đảo Hoàng Sa và quần đảo Trường Sa" role="img">
+            <style>{`.cds-light .vn-isle { fill: #2563eb; stroke: #ffffff; } .cds-light .vn-isle-glow { fill: #3b82f6; opacity: .22; }`}</style>
+            {/* Các đảo thuộc quần đảo Hoàng Sa, Trường Sa: chấm xanh có quầng sáng (cùng tông với bản đồ) */}
+            {ARCHIPELAGOS.map((a) => (
+                <g key={a.g}>
+                    {a.islands.map((i) => (
+                        <g key={`${i.x}-${i.y}`}>
+                            <circle className="vn-isle-glow" cx={i.x} cy={i.y} r="4.2" fill="#67e8f9" opacity="0.28" />
+                            <circle className="vn-isle" cx={i.x} cy={i.y} r="2.5" fill="#7dd3fc" stroke="#e0f7ff" strokeWidth="0.6" />
+                        </g>
+                    ))}
+                </g>
+            ))}
+    </svg>
+);
 
 const VietnamMap = () => {
     const motion = !reduced();
@@ -73,10 +93,6 @@ const VietnamMap = () => {
                 </g>
             )}
 
-            {/* Hoàng Sa, Trường Sa */}
-            {VN_ISLANDS.filter((i) => i.g !== 'ven-bo').map(shiftIsland).map((i) => (
-                <circle key={`${i.x}-${i.y}`} cx={i.x} cy={i.y} r="1.8" fill="#ffd66b" />
-            ))}
             {VN_ISLANDS.filter((i) => i.g === 'ven-bo').map((i) => (
                 <circle key={`${i.x}-${i.y}`} cx={i.x} cy={i.y} r="1.3" fill="#a5f3fc" />
             ))}
@@ -533,6 +549,11 @@ export const VietnamHero = ({ visual = 'map' }) => {
             <div className={`absolute left-[55%] top-0 -translate-x-1/2 h-full aspect-[345/472] z-10 pointer-events-none transition-opacity duration-500 ${activeItem ? 'opacity-60' : 'opacity-100'}`}>
                 {visual === 'scale' ? <JusticeScale /> : <VietnamMap />}
             </div>
+            {visual !== 'scale' && (
+                <div className={`absolute left-[55%] top-0 -translate-x-1/2 h-full aspect-[345/472] z-[35] pointer-events-none transition-opacity duration-500 ${activeItem ? 'opacity-60' : 'opacity-100'}`}>
+                    <ArchipelagoLayer />
+                </div>
+            )}
 
             {/* Vành quỹ đạo: nửa trước */}
             <svg className="absolute inset-0 w-full h-full z-20 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

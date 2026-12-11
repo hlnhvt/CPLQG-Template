@@ -178,7 +178,7 @@ export const InitiativeBlock = () => {
                             <Lightbulb size={16} /> Chung tay hoàn thiện, thúc đẩy chuyển đổi số
                         </span>
                         <p className="mt-3 text-[16px] leading-[1.75] text-justify max-w-[900px]" style={{ color: C.text }}>
-                            Bộ Tư pháp trân trọng mời người dân, doanh nghiệp, cơ quan, tổ chức, chuyên gia, nhà khoa học tham gia đóng góp ý kiến, sáng kiến, giải pháp nhằm hoàn thiện và thúc đẩy công tác chuyển đổi số trong xây dựng và thi hành pháp luật, góp phần xây dựng hệ thống pháp luật công khai, minh bạch, dễ tiếp cận, lấy người dân, doanh nghiệp làm trung tâm.
+                            Cổng Pháp luật quốc gia trân trọng mời người dân, doanh nghiệp, cơ quan, tổ chức, chuyên gia, nhà khoa học tham gia đóng góp ý kiến, sáng kiến, giải pháp nhằm hoàn thiện và thúc đẩy công tác chuyển đổi số trong xây dựng và thi hành pháp luật, góp phần xây dựng hệ thống pháp luật công khai, minh bạch, dễ tiếp cận, lấy người dân, doanh nghiệp làm trung tâm.
                         </p>
                     </div>
 

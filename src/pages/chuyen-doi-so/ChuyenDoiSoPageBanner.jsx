@@ -5,7 +5,7 @@ import { C, ParticleNetwork, titleGradient } from './ChuyenDoiSoShared';
 import { DrumBackdrop } from './ChuyenDoiSoHero';
 
 /* Banner đầu trang danh sách: cùng phong cách hero (trống đồng mờ, lưới, mạng hạt, vầng sáng) */
-export default function PageBanner({ crumbs = [], title, desc, children }) {
+export default function PageBanner({ crumbs = [], title, desc, children, wide = false }) {
     return (
         <section className="relative overflow-hidden">
             <div className="absolute inset-0" style={{ background: 'var(--cds-hero-glow)' }} />
@@ -14,7 +14,7 @@ export default function PageBanner({ crumbs = [], title, desc, children }) {
             <ParticleNetwork />
             <div className="absolute inset-x-0 bottom-0 h-16 pointer-events-none" style={{ background: `linear-gradient(180deg, transparent, ${C.bg})` }} />
 
-            <div className="relative container mx-auto px-4 max-w-[1100px]">
+            <div className={`relative container mx-auto px-4 ${wide ? 'max-w-[1280px]' : 'max-w-[1100px]'}`}>
                 <nav className="flex flex-wrap items-center gap-1.5 text-[13px] pt-5" style={{ color: C.meta }}>
                     {crumbs.map((c, i) => (
                         <React.Fragment key={c.label}>

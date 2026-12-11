@@ -1,11 +1,11 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronDown, ChevronRight, LayoutGrid, Search } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight, Info, LayoutGrid, Search } from 'lucide-react';
 import { CATEGORIES, OVERVIEW, SOFTWARE } from '../../data/chuyenDoiSoData';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, CountUpText, FONT, Pagination, ParticleNetwork, Reveal, SoftwareCard, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
-import { FeaturedNews, TopicNewsBlocks } from './ChuyenDoiSoNews';
+import { FeaturedNews, TopicNewsBlocks, TopicWideBlock } from './ChuyenDoiSoNews';
 import { DocumentsBlock } from './ChuyenDoiSoDocs';
 import { FeaturedSystems } from './ChuyenDoiSoFeatured';
 import SideNav from './ChuyenDoiSoSideNav';
@@ -20,12 +20,6 @@ const TABS = [{ key: 'all', label: 'Tất cả', icon: LayoutGrid }, ...CATEGORI
 const PAGE_SIZES = [6, 9, 12, 18];
 
 // Hoạt động chuyển đổi số tiêu biểu trong xây dựng và thi hành pháp luật (theo nội dung các hệ thống)
-const CITIZEN_BENEFITS = [
-    { text: 'Lấy ý kiến dự thảo văn bản trực tuyến', slug: 'cong-phap-luat-quoc-gia' },
-    { text: 'Ứng dụng AI trong công tác rà soát văn bản quy phạm pháp luật', slug: 'tro-ly-ao-ra-soat-van-ban' },
-    { text: 'Nộp hồ sơ trực tuyến, nhận kết quả điện tử', slug: 'he-thong-giai-quyet-thu-tuc-hanh-chinh' },
-    { text: 'Yêu cầu thi hành án dân sự trực tuyến', slug: 'du-lieu-thi-hanh-an-dan-su' },
-];
 
 /* Thanh tab: viên nền vàng trượt theo nhóm đang chọn */
 const TabBar = ({ value, onChange, counts }) => {
@@ -86,6 +80,21 @@ const TabBar = ({ value, onChange, counts }) => {
 };
 
 /* Nút cố định giữa đáy màn hình: xuống danh sách ↔ lên đầu trang */
+/* Nút vào trang "Giới thiệu chuyên trang" (gọn: biểu tượng + nhãn + mũi tên) */
+const CycleLink = ({ to }) => (
+    <Link
+        to={to}
+        className="cds-cycle-link group relative mt-[clamp(18px,3vh,28px)] inline-flex items-center gap-2.5 rounded-full border pl-1.5 pr-4 py-1.5 overflow-hidden cds-in"
+        style={{ animationDelay: '180ms', borderColor: 'rgba(255,214,107,0.5)', background: 'rgba(255,194,25,0.1)' }}
+    >
+        <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, #ffd85a, #ffc219 50%, #f59e0b)' }}>
+            <Info size={16} strokeWidth={2.4} className="text-[#051440]" />
+        </span>
+        <span className="text-[15px] font-semibold text-white">Giới thiệu chuyên trang</span>
+        <ArrowRight size={16} className="text-[#ffd66b] transition-transform group-hover:translate-x-0.5" />
+    </Link>
+);
+
 const ScrollNavButton = () => {
     const [down, setDown] = useState(true);
     const [ready, setReady] = useState(false);
@@ -151,6 +160,11 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
     useEffect(() => {
         window.scrollTo(0, 0);
         document.title = 'Chuyển đổi số trong Xây dựng và Thi hành pháp luật - Cổng Pháp luật quốc gia';
+        // Liên kết dạng /chuyen-doi-so#khoi: cuộn tới khối sau khi trang hiển thị
+        const id = window.location.hash.slice(1);
+        if (!id) return undefined;
+        const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 500);
+        return () => clearTimeout(t);
     }, []);
 
     const counts = useMemo(() => {
@@ -178,7 +192,13 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
     return (
         <CdsTheme.Provider value={{ mode, base }}>
         <div className={`cds-${mode} relative min-h-screen overflow-x-clip`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
-            <ChuyenDoiSoStyles />
+            <ChuyenDoiSoStyles decorTop="92vh" />
+            <style>{`
+                .cds-cycle-link { transition: border-color .3s, box-shadow .3s; }
+                .cds-cycle-link:hover { border-color: rgba(255,214,107,0.75) !important; box-shadow: 0 12px 34px -14px rgba(255,194,25,0.55); }
+                .cds-cycle-link::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%); transform: translateX(-120%); }
+                .cds-cycle-link:hover::after { transform: translateX(120%); transition: transform .9s ease; }
+            `}</style>
             <ScrollNavButton />
 
             {/* ================= HERO (trống đồng phủ mờ toàn khối) ================= */}
@@ -208,18 +228,7 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                             <p className="text-[17px] leading-[1.7] mt-[clamp(12px,2vh,20px)] text-justify cds-in" style={{ color: C.text, animationDelay: '120ms', textWrap: 'pretty' }}>
                                 Đẩy mạnh ứng dụng công nghệ số trong xây dựng và tổ chức thi hành pháp luật; các hệ thống thông tin, cơ sở dữ liệu của Ngành được triển khai đồng bộ, kết nối thông suốt từ Trung ương đến địa phương, phục vụ người dân, doanh nghiệp ngày càng tốt hơn.
                             </p>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 mt-[clamp(14px,2.4vh,24px)] cds-in" style={{ animationDelay: '180ms' }}>
-                                {CITIZEN_BENEFITS.map((b) => (
-                                    <li key={b.text}>
-                                        <Link to={`${base}/${b.slug}`} className="group flex items-center gap-3 text-[15.5px] text-white/90 hover:text-white transition-colors">
-                                            <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110" style={{ background: 'rgba(255,194,25,0.14)', border: '1px solid rgba(255,214,107,0.45)' }}>
-                                                <Check size={15} strokeWidth={2.5} style={{ color: C.gold }} />
-                                            </span>
-                                            <span className="leading-snug">{b.text}</span>
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
+                            <CycleLink to={`${base}/gioi-thieu`} />
                         </div>
                         <div className="hidden lg:block cds-in" style={{ animationDelay: '150ms' }}>
                             <VietnamHero visual={hero} />
@@ -252,11 +261,17 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                 {/* ================= 2 CHUYÊN MỤC: KINH NGHIỆM CHUYỂN ĐỔI SỐ / HỌC TẬP SỐ ================= */}
                 <TopicNewsBlocks />
 
+                {/* ================= 2 CHUYÊN MỤC: NGHIÊN CỨU CHUYỂN ĐỔI SỐ / AN TOÀN, AN NINH THÔNG TIN ================= */}
+                <TopicNewsBlocks topics={['nghien-cuu-chuyen-doi-so', 'an-toan-an-ninh-thong-tin']} />
+
                 {/* ================= DỊCH VỤ PHÁP LÝ SỐ ================= */}
                 <ServicesBlock />
 
                 {/* ================= VĂN BẢN PHÁP LUẬT VỀ CHUYỂN ĐỔI SỐ ================= */}
                 <DocumentsBlock />
+
+                {/* ================= CHÍNH SÁCH HỖ TRỢ DOANH NGHIỆP SỐ ================= */}
+                <TopicWideBlock topicKey="chinh-sach-ho-tro-doanh-nghiep-so" />
 
                 {/* ================= ĐÓNG GÓP SÁNG KIẾN ================= */}
                 <InitiativeBlock />
