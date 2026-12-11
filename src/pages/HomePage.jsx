@@ -9,6 +9,7 @@ import RecommendedForYou from '../components/RecommendedForYou';
 import FixedBottomCarousel from '../components/FixedBottomCarousel';
 import NewsHighlightsHome from '../components/NewsHighlightsHome';
 import NationalAssemblySection from '../components/NationalAssemblySection';
+import ChuyenDoiSoBanner from '../components/ChuyenDoiSoBanner';
 import { useAuth } from '../contexts/AuthContext';
 
 function HomePage() {
@@ -22,6 +23,9 @@ function HomePage() {
             <div className="flex-grow bg-white">
                 {/* {(user && hasConfiguredPrefs) && <RecommendedForYou />} */}
                 <NewlyIssuedDocs />
+                <div className="container mx-auto px-4 py-4">
+                    <ChuyenDoiSoBanner />
+                </div>
                 <NewsHighlightsHome />
                 <NationalAssemblySection />
                 <PoliciesAndLife />

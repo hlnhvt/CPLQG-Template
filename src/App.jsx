@@ -130,6 +130,10 @@ import TongRaSoatPage from './pages/TongRaSoatPage';
 import TongRaSoatDocDetailPage from './pages/tong-ra-soat/TongRaSoatDocDetailPage';
 import TongRaSoatNewsDetailPage from './pages/tong-ra-soat/TongRaSoatNewsDetailPage';
 import TongRaSoatAIDetailPage from './pages/tong-ra-soat/TongRaSoatAIDetailPage';
+import AIPhapLuatPage from './pages/ai-phap-luat/AIPhapLuatPage';
+import AIPhapLuatDetailPage from './pages/ai-phap-luat/AIPhapLuatDetailPage';
+import ChuyenDoiSoPage from './pages/chuyen-doi-so/ChuyenDoiSoPage';
+import ChuyenDoiSoDetailPage from './pages/chuyen-doi-so/ChuyenDoiSoDetailPage';
 
 // Nghi Quyet 66
 import NghiQuyet66Page from './pages/NghiQuyet66Page';
@@ -501,6 +505,13 @@ const AppLayout = () => {
                     <Route path="/tong-ra-soat/van-ban/:id" element={<TongRaSoatDocDetailPage />} />
                     <Route path="/tong-ra-soat/tin-tuc/:id" element={<TongRaSoatNewsDetailPage />} />
                     <Route path="/tong-ra-soat/ai/:id" element={<TongRaSoatAIDetailPage />} />
+                    <Route path="/ai-phap-luat" element={<AIPhapLuatPage />} />
+                    <Route path="/ai-phap-luat/:slug" element={<AIPhapLuatDetailPage />} />
+                    <Route path="/chuyen-doi-so" element={<ChuyenDoiSoPage />} />
+                    <Route path="/chuyen-doi-so/:slug" element={<ChuyenDoiSoDetailPage />} />
+                    <Route path="/chuyen-doi-so-sang" element={<ChuyenDoiSoPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/:slug" element={<ChuyenDoiSoDetailPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-can-can" element={<ChuyenDoiSoPage hero="scale" />} />
 
                     {/* Legal Aid Routes */}
                     <Route path="/tro-giup-phap-ly" element={<GioiThieuTGPLPage />} />

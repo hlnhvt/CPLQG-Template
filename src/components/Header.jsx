@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, ChevronDown, User, LogOut, Bookmark, Bell, LayoutDashboard, Settings, FileText, HelpCircle, Edit, Menu, X, Building2 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import NotificationDropdown from './NotificationDropdown';
 import AccessibilitySettings from './AccessibilitySettings';
@@ -34,6 +34,8 @@ const Header = ({ title = "CỔNG PHÁP LUẬT QUỐC GIA", homeUrl = "/", isSub
     const displayUser = user;
 
     const navigate = useNavigate();
+    const { pathname } = useLocation();
+    const isAIPhapLuatActive = pathname === '/ai-phap-luat' || pathname.startsWith('/ai-phap-luat/');
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [notifOpen, setNotifOpen] = useState(false);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -639,8 +641,8 @@ const Header = ({ title = "CỔNG PHÁP LUẬT QUỐC GIA", homeUrl = "/", isSub
                             </div>
 
                             <Link
-                                to="/tong-ra-soat/ai/blegal"
-                                className="whitespace-nowrap text-white hover:text-yellow-300 hover:bg-white/10 px-3 py-1 rounded-md transition-all duration-200"
+                                to="/ai-phap-luat"
+                                className={`whitespace-nowrap text-white hover:text-yellow-300 hover:bg-white/10 px-3 py-1 rounded-md transition-all duration-200 ${isAIPhapLuatActive ? 'bg-white/20' : ''}`}
                             >
                                 AI pháp luật
                             </Link>
@@ -950,14 +952,15 @@ const Header = ({ title = "CỔNG PHÁP LUẬT QUỐC GIA", homeUrl = "/", isSub
                                 </div>
 
                                 <div className="border-b border-white/5">
+                                    <Link to="/chuyen-doi-so" onClick={() => setIsSidebarOpen(false)} className="block px-5 py-4 font-bold hover:bg-white/5 transition-colors">Chuyển đổi số trong Xây dựng và Thi hành pháp luật</Link>
+                                </div>
+
+                                <div className="border-b border-white/5">
                                     <Link to="/du-thao" onClick={() => setIsSidebarOpen(false)} className="block px-5 py-4 font-bold hover:bg-white/5 transition-colors">Dự thảo VBQPPL</Link>
                                 </div>
 
                                 <div className="border-b border-white/5">
-                                    <button onClick={() => toggleMobileNavGroup('ai')} className="w-full flex items-center justify-between px-5 py-4 font-bold hover:bg-white/5 transition-colors">
-                                        AI pháp luật
-                                        <ChevronDown size={16} className={`transition-transform duration-300 ${mobileNavExpanded.ai ? 'rotate-180' : ''}`} />
-                                    </button>
+                                    <Link to="/ai-phap-luat" onClick={() => setIsSidebarOpen(false)} className={`block px-5 py-4 font-bold hover:bg-white/5 transition-colors ${isAIPhapLuatActive ? 'bg-white/10' : ''}`}>AI pháp luật</Link>
                                 </div>
                             </>
                         )}
