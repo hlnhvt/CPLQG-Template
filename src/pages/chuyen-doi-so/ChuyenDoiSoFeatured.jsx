@@ -143,7 +143,7 @@ export const FeaturedSystems = () => {
             >
                 <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.18), transparent 70%)' }} />
 
-                <div key={s.slug} className="cds-fs-in cds-keep relative h-[470px] sm:h-[500px] lg:h-[432px] overflow-hidden" style={{ '--fs-dir': `${dir * 28}px` }}>
+                <div key={s.slug} className="cds-fs-in cds-keep relative h-[500px] sm:h-[500px] lg:h-[432px] overflow-hidden" style={{ '--fs-dir': `${dir * 28}px` }}>
                     {/* Nền: ảnh thumbnail phủ toàn khối */}
                     <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${cat?.from || '#1d4ed8'} 0%, ${cat?.to || '#0ea5e9'} 130%)` }} aria-hidden="true">
                         <span className="absolute inset-0" style={{ background: 'radial-gradient(70% 90% at 100% 0%, rgba(255,255,255,0.25), transparent 60%)' }} />
@@ -192,14 +192,27 @@ export const FeaturedSystems = () => {
 
                     {/* Nội dung đặt trên nền */}
                     <div className="relative h-full flex flex-col py-6 md:py-8 max-w-[700px] min-h-0">
-                        <span className="shrink-0 flex flex-wrap items-center gap-2">
+                        <span className="shrink-0 flex items-start justify-between gap-3">
+                        <span className="flex flex-wrap items-center gap-2">
                             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <img src="/logo.png" alt="" className="w-6 h-6" />
                                 <span className="text-[11px] font-semibold uppercase tracking-wider text-white/95">Bộ Tư pháp</span>
                             </span>
                             <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white/95" style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.28)' }}>{cat?.label}</span>
                         </span>
-                        <h3 className="shrink-0 mt-6 text-[23px] md:text-[28px] font-bold leading-[1.2] text-white line-clamp-2">
+                        {/* Điện thoại: logo đơn vị chủ quản trong khung trống đồng xoay */}
+                        <span className="sm:hidden relative w-[64px] h-[64px] shrink-0 -mt-1 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                            <span className="absolute w-[120px] h-[120px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.3), transparent 68%)' }} />
+                            <img
+                                src={DRUM_IMG}
+                                alt=""
+                                className="absolute w-[118px] h-[118px] max-w-none opacity-[0.5] cds-spin"
+                                style={{ '--dur': '40s', filter: 'brightness(3) saturate(0)', WebkitMaskImage: 'radial-gradient(circle, #000 52%, transparent 70%)', maskImage: 'radial-gradient(circle, #000 52%, transparent 70%)' }}
+                            />
+                            <SystemEmblem item={s} size={56} rings={false} className="ring-2 ring-white/30 rounded-full" />
+                        </span>
+                        </span>
+                        <h3 className="shrink-0 mt-3 sm:mt-6 text-[23px] md:text-[28px] font-bold leading-[1.2] text-white line-clamp-2">
                             <Link to={`${base}/${s.slug}`} className="hover:underline decoration-1 underline-offset-4">{s.name}</Link>
                         </h3>
                         <p className="shrink-0 mt-2.5 text-[15px] leading-relaxed text-white/80 line-clamp-2">{s.summary}</p>

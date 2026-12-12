@@ -95,6 +95,40 @@ const CycleLink = ({ to }) => (
     </Link>
 );
 
+/* Bản đồ và vòng quỹ đạo: màn rộng giữ nguyên; màn hẹp thu nhỏ theo bề rộng khung (chỉ dựng một bản) */
+const useMinWidth = (px) => {
+    const query = `(min-width: ${px}px)`;
+    const [ok, setOk] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+    useEffect(() => {
+        const mq = window.matchMedia(query);
+        const on = () => setOk(mq.matches);
+        on(); mq.addEventListener('change', on);
+        return () => mq.removeEventListener('change', on);
+    }, [query]);
+    return ok;
+};
+const HERO_W = 540; // bề rộng phủ cả các nhãn hệ thống trên vòng quỹ đạo
+const HERO_H = 470;
+const HeroVisual = ({ visual }) => {
+    const wide = useMinWidth(1024);
+    const box = useRef(null);
+    const [scale, setScale] = useState(0.66);
+    useLayoutEffect(() => {
+        if (wide || !box.current) return undefined;
+        const ro = new ResizeObserver(([e]) => setScale(Math.min(1, e.contentRect.width / HERO_W)));
+        ro.observe(box.current);
+        return () => ro.disconnect();
+    }, [wide]);
+    if (wide) return <VietnamHero visual={visual} />;
+    return (
+        <div ref={box} className="relative w-full mt-2" style={{ height: HERO_H * scale }}>
+            <div className="absolute left-1/2 top-0" style={{ transform: `translateX(-50%) scale(${scale})`, transformOrigin: 'top center' }}>
+                <VietnamHero visual={visual} />
+            </div>
+        </div>
+    );
+};
+
 const ScrollNavButton = () => {
     const [down, setDown] = useState(true);
     const [ready, setReady] = useState(false);
@@ -230,8 +264,8 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                             </p>
                             <CycleLink to={`${base}/gioi-thieu`} />
                         </div>
-                        <div className="hidden lg:block cds-in" style={{ animationDelay: '150ms' }}>
-                            <VietnamHero visual={hero} />
+                        <div className="cds-in" style={{ animationDelay: '150ms' }}>
+                            <HeroVisual visual={hero} />
                         </div>
                     </div>
 
