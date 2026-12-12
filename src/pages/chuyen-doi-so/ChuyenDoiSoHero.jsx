@@ -512,7 +512,8 @@ export const VietnamHero = ({ visual = 'map' }) => {
                     let op = 0.45 + (depth + 1) * 0.275;
                     op = op * (1 - 0.6 * dim * (1 - pop[i])) + (1 - op) * pop[i];
                     b.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s.toFixed(3)})`;
-                    b.style.zIndex = pop[i] > 0.05 ? '70' : depth > 0 ? '30' : '5';
+                    // Lớp hiển thị theo độ sâu: mục ở chính giữa phía trước nằm trên cùng (vẫn dưới lớp quần đảo z-35)
+                    b.style.zIndex = pop[i] > 0.05 ? '70' : String(depth > 0 ? 20 + Math.round(depth * 14) : 1 + Math.round((depth + 1) * 8));
                     b.style.opacity = op.toFixed(3);
                     b.style.filter = depth < -0.2 && pop[i] < 0.5 ? 'blur(0.6px)' : 'none';
                     b.dataset.active = act === i ? '1' : '0';
