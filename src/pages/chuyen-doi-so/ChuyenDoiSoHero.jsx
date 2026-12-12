@@ -330,6 +330,7 @@ const JusticeScale = () => (
 /* ===================== Vòng quỹ đạo 3D các hệ thống ===================== */
 
 const ORBIT_SLUGS = [
+    'cong-phap-luat-quoc-gia',
     'he-thong-giai-quyet-thu-tuc-hanh-chinh',
     'co-so-du-lieu-ho-tich-dien-tu',
     'du-lieu-thi-hanh-an-dan-su',
