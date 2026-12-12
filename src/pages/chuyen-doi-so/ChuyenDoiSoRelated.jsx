@@ -50,11 +50,13 @@ const RelatedCard = ({ site, delay }) => (
             style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
         >
             <span className="absolute -top-16 -right-16 w-44 h-44 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(255,194,25,0.14), transparent 70%)' }} aria-hidden="true" />
-            <span className="relative w-14 h-14 rounded-full bg-white p-[3px] shrink-0 ring-2 ring-white/25 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
-                <img src={site.logo} alt={`Logo ${site.unit}`} className="w-full h-full object-contain" />
+            <span className="relative flex items-center gap-3.5">
+                <span className="w-14 h-14 rounded-full bg-white p-[3px] shrink-0 ring-2 ring-white/25 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
+                    <img src={site.logo} alt={`Logo ${site.unit}`} className="w-full h-full object-contain" />
+                </span>
+                <h3 className="text-[19px] font-semibold leading-snug" style={{ color: C.text }}>{site.title}</h3>
             </span>
-            <h3 className="relative mt-5 text-[19px] font-semibold leading-snug" style={{ color: C.text }}>{site.title}</h3>
-            <p className="relative mt-2 text-[14.5px] leading-relaxed" style={{ color: C.meta }}>{site.desc}</p>
+            <p className="relative mt-4 text-[14.5px] leading-relaxed" style={{ color: C.meta }}>{site.desc}</p>
             <span className="relative mt-auto pt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: C.gold }}>
                 Truy cập chuyên trang
                 {site.external ? <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /> : <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />}

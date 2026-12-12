@@ -229,13 +229,15 @@ export const TopicWideBlock = ({ topicKey }) => {
                         </NewsLink>
                     </Reveal>
                 )}
-                <Reveal delay={80} className="flex flex-col">
+                {/* Cột phải: 3 tin có sapo, chia đều chiều cao để ngang bằng tin chính */}
+                <Reveal delay={80} className="flex flex-col h-full">
                     {rest.map((n, i) => (
-                        <NewsLink key={n.key} item={n} className={`flex items-start gap-4 py-4 ${i ? 'border-t' : 'pt-0'}`} style={DIVIDER}>
+                        <NewsLink key={n.key} item={n} className={`flex-1 flex items-start gap-4 py-4 ${i ? 'border-t' : 'pt-0'} ${i === rest.length - 1 ? 'pb-0' : ''}`} style={DIVIDER}>
                             <NewsThumb item={n} className="w-[38%] shrink-0 rounded-lg" />
-                            <span className="flex flex-col min-w-0 gap-2">
-                                <span className="cds-news-title font-semibold text-[15.5px] leading-snug line-clamp-3 transition-colors" style={{ color: C.text }}>{n.title}</span>
+                            <span className="flex flex-col min-w-0 gap-1.5">
+                                <span className="cds-news-title font-semibold text-[15.5px] leading-snug line-clamp-2 transition-colors" style={{ color: C.text }}>{n.title}</span>
                                 <Meta item={n} size={11} />
+                                {n.sapo && <span className="text-[13.5px] leading-relaxed line-clamp-3" style={{ color: C.meta }}>{n.sapo}</span>}
                             </span>
                         </NewsLink>
                     ))}
