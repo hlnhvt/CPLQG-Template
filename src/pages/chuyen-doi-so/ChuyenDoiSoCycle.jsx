@@ -6,6 +6,7 @@ import {
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Reveal, themeVars, titleGradient, unitLogo, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
+import { RELATED_SITES } from './ChuyenDoiSoRelated';
 
 const DRUM_IMG = '/images/chuyen-doi-so/trong-dong-line.webp';
 const DIVIDER = { borderColor: 'var(--cds-badge-bg)' };
@@ -293,7 +294,7 @@ const INTRO_COL_IDS = { 'Tầm nhìn': 'tam-nhin', 'Mục tiêu ưu tiên': 'muc
 // Mục lục đầy đủ (phần và mục con)
 const TOC = [
     { ...PARTS[0], items: [{ id: 'tam-nhin', title: 'Tầm nhìn' }, { id: 'muc-tieu-uu-tien', title: 'Mục tiêu ưu tiên' }, { id: 'gia-tri-cot-loi', title: 'Giá trị cốt lõi' }] },
-    { ...PARTS[1], items: [] },
+    { ...PARTS[1], items: [{ id: 'chuyen-trang-lien-quan', title: 'Chuyên trang liên quan' }] },
     {
         ...PARTS[2],
         items: [
@@ -579,6 +580,27 @@ export default function ChuyenDoiSoIntroPage({ mode = 'dark' }) {
                                 </Reveal>
                             ))}
                         </ul>
+
+                        {/* Chuyên trang liên quan trên Cổng Pháp luật quốc gia */}
+                        <div id="chuyen-trang-lien-quan" className="pt-10">
+                            <h3 className="text-[19px] md:text-[21px] font-semibold" style={{ color: C.text }}>Chuyên trang liên quan</h3>
+                            <p className="mt-2 max-w-[900px] text-[15.5px] leading-[1.75]" style={{ color: C.meta }}>
+                                Bên cạnh các chuyên mục nêu trên, Cổng Pháp luật quốc gia có các chuyên trang riêng về trợ giúp pháp lý, hỗ trợ pháp lý cho doanh nghiệp và phổ biến, giáo dục pháp luật. Chuyên trang Chuyển đổi số không trùng lặp nội dung với các chuyên trang này mà dẫn liên kết để người dùng tiếp cận.
+                            </p>
+                            <ul className="mt-2 grid grid-cols-1 md:grid-cols-3 gap-x-8">
+                                {RELATED_SITES.map((it) => (
+                                    <li key={it.key} className="border-b" style={DIVIDER}>
+                                        <Link to={it.path} className="cds-cy-link group flex items-start gap-3 py-4">
+                                            <span className="min-w-0 flex-1">
+                                                <span className="cds-cy-name block text-[16.5px] font-semibold leading-snug transition-colors" style={{ color: C.text }}>{it.title}</span>
+                                                <span className="block mt-1 text-[14px] leading-relaxed" style={{ color: C.meta }}>{it.desc}</span>
+                                            </span>
+                                            <ArrowUpRight size={18} className="shrink-0 mt-1 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" style={{ color: C.gold }} />
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </section>
 
                     {/* Chu trình chuyển đổi số */}

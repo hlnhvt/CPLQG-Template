@@ -11,6 +11,7 @@ import { FeaturedSystems } from './ChuyenDoiSoFeatured';
 import SideNav from './ChuyenDoiSoSideNav';
 import { ServicesBlock } from './ChuyenDoiSoServices';
 import { InitiativeBlock } from './ChuyenDoiSoInitiative';
+import { RelatedSitesBlock } from './ChuyenDoiSoRelated';
 
 // Khối danh sách hệ thống trên trang chính đang ẩn (danh sách đầy đủ ở trang /he-thong)
 const SHOW_SYSTEM_LIST = false;
@@ -306,6 +307,9 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
 
                 {/* ================= CHÍNH SÁCH HỖ TRỢ DOANH NGHIỆP SỐ ================= */}
                 <TopicWideBlock topicKey="chinh-sach-ho-tro-doanh-nghiep-so" />
+
+                {/* ================= CHUYÊN TRANG LIÊN QUAN ================= */}
+                <RelatedSitesBlock />
 
                 {/* ================= ĐÓNG GÓP SÁNG KIẾN ================= */}
                 <InitiativeBlock />

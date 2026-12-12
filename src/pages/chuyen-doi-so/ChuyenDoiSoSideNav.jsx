@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    ArrowUpRight, Briefcase, FileText, FlaskConical, Info, ShieldCheck, Globe, GraduationCap, Home, LayoutGrid, Lightbulb, Menu, MousePointerClick, Newspaper, Server, X,
+    ArrowUpRight, Briefcase, FileText, Waypoints, FlaskConical, Info, ShieldCheck, Globe, GraduationCap, Home, LayoutGrid, Lightbulb, Menu, MousePointerClick, Newspaper, Server, X,
 } from 'lucide-react';
 import { C, useCds } from './ChuyenDoiSoShared';
 
@@ -17,6 +17,7 @@ const SECTIONS = [
     { id: 'dich-vu-phap-ly-so', label: 'Dịch vụ pháp lý số', icon: MousePointerClick },
     { id: 'van-ban-phap-luat', label: 'Văn bản pháp luật về chuyển đổi số', icon: FileText },
     { id: 'chuyen-muc-chinh-sach-ho-tro-doanh-nghiep-so', label: 'Chính sách hỗ trợ doanh nghiệp số', icon: Briefcase },
+    { id: 'chuyen-trang-lien-quan', label: 'Chuyên trang liên quan', icon: Waypoints },
     { id: 'dong-gop-sang-kien', label: 'Đóng góp sáng kiến', icon: Lightbulb },
 ];
 const PAGES = [
