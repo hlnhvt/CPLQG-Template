@@ -16,7 +16,7 @@ export const RELATED_SITES = [
         href: '/tro-giup-phap-ly',
         unit: 'Bộ Tư pháp',
         logo: BTP_LOGO,
-        desc: 'Chuyên trang cung cấp thông tin về trợ giúp pháp lý; người dân tra cứu tổ chức, người thực hiện trợ giúp pháp lý qua danh bạ điện tử.',
+        desc: 'Chuyên trang cung cấp thông tin về chính sách, pháp luật và hoạt động trợ giúp pháp lý; hỗ trợ người dân tra cứu tổ chức, người thực hiện trợ giúp pháp lý qua danh bạ điện tử để kịp thời tiếp cận dịch vụ trợ giúp pháp lý theo quy định của pháp luật.',
     },
     {
         key: 'ho-tro-phap-ly-doanh-nghiep',
@@ -24,7 +24,7 @@ export const RELATED_SITES = [
         href: '/ho-tro-phap-ly-doanh-nghiep',
         unit: 'Bộ Tư pháp',
         logo: BTP_LOGO,
-        desc: 'Chuyên trang cung cấp thông tin pháp luật, tài liệu, biểu mẫu phục vụ doanh nghiệp; doanh nghiệp tiếp cận hỗ trợ pháp lý trên môi trường số.',
+        desc: 'Chuyên trang cung cấp thông tin pháp luật, tài liệu và biểu mẫu phục vụ hoạt động sản xuất, kinh doanh; tạo điều kiện để doanh nghiệp tiếp cận các hoạt động hỗ trợ pháp lý trên môi trường số một cách thuận lợi, kịp thời.',
     },
     {
         key: 'pho-bien-giao-duc',
@@ -33,7 +33,7 @@ export const RELATED_SITES = [
         external: true,
         unit: 'Cục Phổ biến, Giáo dục pháp luật và Trợ giúp pháp lý',
         logo: BTP_LOGO,
-        desc: 'Chuyên trang cung cấp thông tin, tài liệu phổ biến, giáo dục pháp luật, gắn với Đề án “Chuyển đổi số trong công tác phổ biến, giáo dục pháp luật giai đoạn 2025 – 2030”.',
+        desc: 'Chuyên trang cung cấp thông tin, tài liệu phổ biến, giáo dục pháp luật cho cơ quan, tổ chức và người dân; gắn với việc thực hiện Đề án “Chuyển đổi số trong công tác phổ biến, giáo dục pháp luật giai đoạn 2025 – 2030”.',
     },
 ];
 
