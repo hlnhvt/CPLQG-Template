@@ -50,14 +50,8 @@ const RelatedCard = ({ site, delay }) => (
             style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
         >
             <span className="absolute -top-16 -right-16 w-44 h-44 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(255,194,25,0.14), transparent 70%)' }} aria-hidden="true" />
-            <span className="relative flex items-center gap-3">
-                <span className="w-14 h-14 rounded-full bg-white p-[3px] shrink-0 ring-2 ring-white/25 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
-                    <img src={site.logo} alt={`Logo ${site.unit}`} className="w-full h-full object-contain" />
-                </span>
-                <span className="min-w-0 text-[12.5px] leading-snug" style={{ color: C.meta }}>
-                    <span className="block text-[11px] uppercase tracking-[0.1em]" style={{ color: C.gold }}>Đơn vị chủ quản</span>
-                    {site.unit}
-                </span>
+            <span className="relative w-14 h-14 rounded-full bg-white p-[3px] shrink-0 ring-2 ring-white/25 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
+                <img src={site.logo} alt={`Logo ${site.unit}`} className="w-full h-full object-contain" />
             </span>
             <h3 className="relative mt-5 text-[19px] font-semibold leading-snug" style={{ color: C.text }}>{site.title}</h3>
             <p className="relative mt-2 text-[14.5px] leading-relaxed" style={{ color: C.meta }}>{site.desc}</p>
