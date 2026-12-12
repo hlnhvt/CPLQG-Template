@@ -45,6 +45,46 @@ export const FeaturedSystems = () => {
     const next = useCallback(() => go(index + 1, 1), [go, index]);
     const prev = useCallback(() => go(index - 1, -1), [go, index]);
 
+    // Kéo chuột / vuốt trái, phải để chuyển slide; vuốt dọc vẫn cuộn trang (touch-action: pan-y)
+    const drag = useRef(null);
+    const suppressClick = useRef(false);
+    const [dragX, setDragX] = useState(0);
+    const [dragging, setDragging] = useState(false);
+    const [settle, setSettle] = useState(false);
+    const SWIPE_PX = 50;
+    const onPointerDown = (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        suppressClick.current = false;
+        drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, horiz: null };
+    };
+    const onPointerMove = (e) => {
+        const d = drag.current;
+        if (!d || d.id !== e.pointerId) return;
+        const dx = e.clientX - d.x;
+        const dy = e.clientY - d.y;
+        if (d.horiz === null) {
+            if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            d.horiz = Math.abs(dx) > Math.abs(dy);
+            if (!d.horiz) { drag.current = null; return; }
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            setSettle(false);
+            setDragging(true);
+        }
+        setDragX(dx);
+    };
+    const endDrag = (e, cancelled) => {
+        const d = drag.current;
+        drag.current = null;
+        if (!d || !d.horiz) return;
+        const dx = e.clientX - d.x;
+        const moved = !cancelled && Math.abs(dx) >= SWIPE_PX;
+        suppressClick.current = true;
+        setDragging(false);
+        setSettle(!moved);
+        setDragX(0);
+        if (moved) (dx < 0 ? next : prev)();
+    };
+
     // Đóng danh sách khi bấm ra ngoài hoặc nhấn Esc
     useEffect(() => {
         if (!open) return undefined;
@@ -131,11 +171,17 @@ export const FeaturedSystems = () => {
             </div>
 
             <div
-                className="relative mx-[calc(50%-50vw)] border-y overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300/70"
+                className={`relative mx-[calc(50%-50vw)] border-y overflow-hidden outline-none select-none touch-pan-y focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300/70 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
                 style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}
                 onKeyDown={(e) => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); }}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={(e) => endDrag(e, false)}
+                onPointerCancel={(e) => endDrag(e, true)}
+                onClickCapture={(e) => { if (suppressClick.current) { e.preventDefault(); e.stopPropagation(); suppressClick.current = false; } }}
+                onDragStart={(e) => e.preventDefault()}
                 tabIndex={0}
                 role="region"
                 aria-roledescription="carousel"
@@ -143,6 +189,7 @@ export const FeaturedSystems = () => {
             >
                 <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.18), transparent 70%)' }} />
 
+                <div style={{ transform: dragX ? `translateX(${dragX * 0.6}px)` : undefined, transition: settle ? 'transform .3s ease' : 'none' }}>
                 <div key={s.slug} className="cds-fs-in cds-keep relative h-[500px] sm:h-[500px] lg:h-[432px] overflow-hidden" style={{ '--fs-dir': `${dir * 28}px` }}>
                     {/* Nền: ảnh thumbnail phủ toàn khối */}
                     <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${cat?.from || '#1d4ed8'} 0%, ${cat?.to || '#0ea5e9'} 130%)` }} aria-hidden="true">
@@ -243,13 +290,14 @@ export const FeaturedSystems = () => {
                     </div>
                     </div>
                 </div>
+                </div>
 
                 {/* Tiến trình tự chuyển slide */}
                 <span className="absolute inset-x-0 bottom-0 h-[3px] z-10" style={{ background: 'var(--cds-badge-bg)' }} aria-hidden="true">
                     <span
                         key={index}
                         className="cds-fs-bar block h-full"
-                        style={{ background: 'linear-gradient(90deg, #ffd66b, #ffc219)', animationPlayState: hover || open ? 'paused' : 'running' }}
+                        style={{ background: 'linear-gradient(90deg, #ffd66b, #ffc219)', animationPlayState: hover || open || dragging ? 'paused' : 'running' }}
                         onAnimationEnd={next}
                     />
                 </span>

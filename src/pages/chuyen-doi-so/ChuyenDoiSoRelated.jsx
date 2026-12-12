@@ -9,6 +9,7 @@ const DIVIDER = { borderColor: 'var(--cds-badge-bg)' };
 // unit: đơn vị chủ quản. Phổ biến, giáo dục pháp luật: theo chân trang pbgdpl.moj.gov.vn (12/2026);
 // hai chuyên trang còn lại chưa công bố đơn vị cấp Cục nên ghi Bộ Tư pháp. Logo: logo Bộ Tư pháp (chưa có logo riêng cấp Cục).
 const BTP_LOGO = '/images/chuyen-doi-so/don-vi/bo-tu-phap.png';
+const DRUM_IMG = '/images/chuyen-doi-so/trong-dong-line.webp';
 export const RELATED_SITES = [
     {
         key: 'tro-giup-phap-ly',
@@ -50,6 +51,8 @@ const RelatedCard = ({ site, delay }) => (
             style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
         >
             <span className="absolute -top-16 -right-16 w-44 h-44 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(255,194,25,0.14), transparent 70%)' }} aria-hidden="true" />
+            {/* Trống đồng trang trí (tĩnh) ở góc phải dưới */}
+            <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-rel-drum absolute -right-20 -bottom-24 w-[280px] h-[280px] max-w-none opacity-[0.16] pointer-events-none transition-opacity duration-300 group-hover:opacity-[0.24]" />
             <span className="relative flex items-center gap-3.5">
                 <span className="w-14 h-14 rounded-full bg-white p-[3px] shrink-0 ring-2 ring-white/25 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]">
                     <img src={site.logo} alt={`Logo ${site.unit}`} className="w-full h-full object-contain" />
@@ -69,6 +72,7 @@ const RelatedCard = ({ site, delay }) => (
 
 export const RelatedSitesBlock = () => (
     <section id="chuyen-trang-lien-quan" className="pt-14 scroll-mt-6" aria-labelledby="cds-related-title">
+        <style>{'.cds-light .cds-drum-img.cds-rel-drum { opacity: .14 !important; }'}</style>
         <div className="pb-3 mb-6 border-b" style={DIVIDER}>
             <h2 id="cds-related-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight" style={titleGradient}>Chuyên trang liên quan</h2>
         </div>
