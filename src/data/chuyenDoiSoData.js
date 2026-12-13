@@ -350,7 +350,7 @@ export const SOFTWARE = [
         category: 'thi-hanh',
         icon: FileCheck2,
         status: 'Đang vận hành',
-        unit: 'Bộ Tư pháp',
+        unit: ['Bộ Tư pháp', 'Cục Công nghệ thông tin – xây dựng, vận hành'],
         launched: 'Vận hành thống nhất trên toàn quốc từ ngày 01/7/2026',
         legal: [
             'Thông tư số 14/2026/TT-BTP ngày 30/9/2026 của Bộ trưởng Bộ Tư pháp hướng dẫn thực hiện thủ tục hành chính trên môi trường điện tử (có hiệu lực từ ngày 10/10/2026)',
@@ -444,7 +444,7 @@ export const SOFTWARE = [
         icon: Landmark,
         status: 'Đang vận hành',
         url: 'https://phapluat.gov.vn',
-        unit: 'Bộ Tư pháp',
+        unit: ['Bộ Tư pháp', 'Cục Phổ biến, giáo dục pháp luật và Trợ giúp pháp lý – giúp Bộ trưởng quản lý', 'Cục Công nghệ thông tin – hạ tầng kỹ thuật, phần mềm'],
         launched: 'Khai trương ngày 31/5/2025',
         legal: [
             'Quyết định số 35/2026/QĐ-TTg ngày 13/7/2026 của Thủ tướng Chính phủ ban hành Quy chế quản lý, vận hành, khai thác Cổng Pháp luật quốc gia (có hiệu lực từ ngày 01/9/2026)',
@@ -523,7 +523,7 @@ export const SOFTWARE = [
         category: 'thi-hanh',
         icon: Gavel,
         status: 'Đang vận hành',
-        unit: 'Bộ Tư pháp',
+        unit: ['Bộ Tư pháp', 'Cục Quản lý thi hành án dân sự – quản lý, triển khai'],
         launched: 'Vận hành trên toàn quốc từ ngày 20/01/2026; khai trương ngày 03/4/2026',
         legal: [
             'Luật Thi hành án dân sự năm 2025 (Điều 5 về chuyển đổi số trong thi hành án dân sự có hiệu lực từ ngày 20/01/2026)',
@@ -627,7 +627,7 @@ export const SOFTWARE = [
         category: 'xay-dung',
         icon: FolderOpen,
         status: 'Đang vận hành',
-        unit: 'Bộ Tư pháp',
+        unit: ['Bộ Tư pháp', 'Cục Công nghệ thông tin – xây dựng, vận hành'],
         summary: 'Hệ thống xử lý văn bản, hồ sơ công việc và điều hành nội bộ trên môi trường mạng tại các đơn vị thuộc Bộ.',
         description: [
             'Hệ thống quản lý văn bản, điều hành và hồ sơ lưu trữ được triển khai đồng bộ tại các đơn vị thuộc Bộ Tư pháp, phục vụ xử lý văn bản, hồ sơ công việc trên môi trường mạng, giảm mạnh việc sử dụng văn bản giấy.',
@@ -733,6 +733,7 @@ export const SOFTWARE = [
         category: 'thi-hanh',
         icon: Sparkles,
         status: 'Đang vận hành',
+        unit: ['Bộ Tư pháp', 'Cục Phổ biến, giáo dục pháp luật và Trợ giúp pháp lý – quản lý Cổng Pháp luật quốc gia'],
         url: '/ai-phap-luat',
         launched: 'Cùng thời điểm khai trương Cổng Pháp luật quốc gia (31/5/2025)',
         summary: 'Trợ lý ứng dụng trí tuệ nhân tạo hỗ trợ người dân, doanh nghiệp hỏi đáp pháp luật bằng ngôn ngữ tự nhiên, trả lời kèm căn cứ pháp lý.',
