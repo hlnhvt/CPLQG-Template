@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-    ArrowRight, ArrowUpRight, BookOpen, BookOpenCheck, Bot, Briefcase, Building2, ChevronDown, Database, FilePen, FileSearch,
+    ArrowRight, ArrowUpRight, BookOpen, BookOpenCheck, Bot, Briefcase, Building2, ChevronDown, ChevronRight, Database, FilePen, FileSearch,
     GraduationCap, HeartHandshake, Info, Lightbulb, ListChecks, MessageSquareWarning, MonitorPlay, Search, ShieldAlert,
     ShieldCheck, Users, Wrench, X,
 } from 'lucide-react';
@@ -153,7 +153,7 @@ export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
     const guides = useMemo(() => GUIDES.filter((g) => g.audiences.includes(aud)), [aud]);
     const resources = useMemo(() => SORTED_RES.filter((r) => r.audiences.includes(aud)).slice(0, 4), [aud]);
     const [openKeys, setOpenKeys] = useState(() => new Set([guides[0]?.key]));
-    useEffect(() => { document.title = 'Cẩm nang sử dụng dịch vụ pháp lý số - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
+    useEffect(() => { document.title = 'Cẩm nang chuyển đổi số - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
     useEffect(() => { setOpenKeys(new Set([guides[0]?.key])); }, [aud]); // eslint-disable-line react-hooks/exhaustive-deps
     const toggle = (k) => setOpenKeys((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
     const tone = AUDIENCE_TONE[aud];
@@ -164,8 +164,8 @@ export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
             base={base}
             banner={(
                 <PageBanner
-                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Cẩm nang sử dụng dịch vụ pháp lý số' }]}
-                    title="Cẩm nang sử dụng dịch vụ pháp lý số"
+                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Cẩm nang chuyển đổi số' }]}
+                    title="Cẩm nang chuyển đổi số"
                     desc="Hướng dẫn từng bước giúp người dân, doanh nghiệp, cơ quan, tổ chức tiếp cận và sử dụng các dịch vụ pháp lý trên môi trường số một cách thuận tiện, an toàn."
                 />
             )}
@@ -248,7 +248,7 @@ export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
                             <div className="mt-1 [&>a+a]:border-t">
                                 {resources.map((r) => <ResourceRow key={r.key} r={r} />)}
                             </div>
-                            <Link to={`${base}/tai-lieu`} className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold" style={{ color: C.gold }}>Tất cả tài liệu, hướng dẫn <ArrowRight size={14} /></Link>
+                            <Link to={`${base}/tai-lieu`} className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold" style={{ color: C.gold }}>Tất cả tài liệu chuyển đổi số <ArrowRight size={14} /></Link>
                         </div>
                     )}
                 </aside>
@@ -307,7 +307,7 @@ export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
     const [q, setQ] = useState('');
     const [kind, setKind] = useState('all');
     const [aud, setAud] = useState('all');
-    useEffect(() => { document.title = 'Tài liệu, hướng dẫn - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
+    useEffect(() => { document.title = 'Tài liệu chuyển đổi số - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
     const kw = fold(q.trim());
     const match = (r, k, a) => (k === 'all' || r.kind === k) && (a === 'all' || r.audiences.includes(a)) && (!kw || fold(`${r.title} ${r.desc} ${r.issuer}`).includes(kw));
     const list = SORTED_RES.filter((r) => match(r, kind, aud));
@@ -320,8 +320,8 @@ export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
             base={base}
             banner={(
                 <PageBanner
-                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Tài liệu, hướng dẫn' }]}
-                    title="Tài liệu, hướng dẫn"
+                    crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Tài liệu chuyển đổi số' }]}
+                    title="Tài liệu chuyển đổi số"
                     desc="Tài liệu bồi dưỡng, hướng dẫn kỹ thuật, cẩm nang và nền tảng học trực tuyến phục vụ công tác chuyển đổi số, nâng cao kỹ năng số và bảo đảm an toàn thông tin."
                 />
             )}
@@ -353,55 +353,59 @@ export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
 
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 justify-between rounded-2xl border px-5 py-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-panel)' }}>
                 <p className="text-[13.5px] leading-relaxed" style={{ color: C.meta }}><b style={{ color: C.text }}>Lưu ý:</b> {RESOURCE_SOURCE_NOTE}</p>
-                <Link to={`${base}/cam-nang`} className="shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold" style={GOLD}><BookOpenCheck size={16} /> Cẩm nang sử dụng dịch vụ</Link>
+                <Link to={`${base}/cam-nang`} className="shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold" style={GOLD}><BookOpenCheck size={16} /> Cẩm nang chuyển đổi số</Link>
             </div>
         </Shell>
     );
 }
 
-/* ===================== Khối "Cẩm nang, tài liệu hướng dẫn" trên trang chính ===================== */
+/* ===================== 2 khối trên trang chính (mỗi khối 50%): Cẩm nang chuyển đổi số / Tài liệu chuyển đổi số ===================== */
+
+const HalfHead = ({ to, title }) => (
+    <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
+        <h2 className="text-[20px] sm:text-[21px] md:text-[23px] font-semibold leading-snug">
+            <Link to={to} className="group inline" style={titleGradient}>
+                {title}
+                <ChevronRight size={22} className="inline-block ml-1 -mt-1 align-middle transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+            </Link>
+        </h2>
+    </div>
+);
 
 export const GuideResourcesBlock = () => {
     const { base } = useCds();
     return (
-        <section id="cam-nang-tai-lieu" className="pt-14 scroll-mt-6" aria-labelledby="cds-guide-title">
+        <section className="pt-14" aria-label="Cẩm nang và tài liệu chuyển đổi số">
             <style>{GUIDE_CSS}</style>
-            <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <div>
-                    <h2 id="cds-guide-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight" style={titleGradient}>Cẩm nang, tài liệu hướng dẫn</h2>
-                    <p className="mt-1 text-[14.5px]" style={{ color: C.meta }}>Hướng dẫn sử dụng dịch vụ pháp lý số theo từng đối tượng và tài liệu phục vụ công tác chuyển đổi số.</p>
-                </div>
-                <Link to={`${base}/tai-lieu`} className="group shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
-                    Tất cả tài liệu <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
-                </Link>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-8">
-                <div className="flex flex-col gap-3">
-                    {GUIDE_AUDIENCES.map((a, i) => {
-                        const Icon = AUDIENCE_ICON[a.key];
-                        const t = AUDIENCE_TONE[a.key];
-                        const count = GUIDES.filter((g) => g.audiences.includes(a.key)).length;
-                        return (
-                            <Reveal key={a.key} delay={i * 60}>
-                                <Link to={`${base}/cam-nang?doi-tuong=${a.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-4 sm:p-5" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-16 top-1/2 -translate-y-1/2 w-[200px] h-[200px] max-w-none opacity-[0.12] pointer-events-none" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                {/* Cẩm nang chuyển đổi số */}
+                <Reveal id="cam-nang-chuyen-doi-so" className="flex flex-col min-w-0 scroll-mt-6">
+                    <HalfHead to={`${base}/cam-nang`} title="Cẩm nang chuyển đổi số" />
+                    <div className="flex flex-col gap-3 flex-1">
+                        {GUIDE_AUDIENCES.map((a) => {
+                            const Icon = AUDIENCE_ICON[a.key];
+                            const t = AUDIENCE_TONE[a.key];
+                            const count = GUIDES.filter((g) => g.audiences.includes(a.key)).length;
+                            return (
+                                <Link key={a.key} to={`${base}/cam-nang?doi-tuong=${a.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex-1 flex items-center gap-4 rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-16 top-1/2 -translate-y-1/2 w-[190px] h-[190px] max-w-none opacity-[0.12] pointer-events-none" />
                                     <span className="relative w-12 h-12 rounded-xl shrink-0 flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${t[0]}, ${t[1]})` }}><Icon size={22} /></span>
                                     <span className="relative min-w-0 flex-1">
-                                        <span className="block text-[17px] font-semibold" style={{ color: C.text }}>Cẩm nang cho {a.label.toLowerCase()}</span>
+                                        <span className="block text-[16.5px] font-semibold" style={{ color: C.text }}>Dành cho {a.label.toLowerCase()}</span>
                                         <span className="block mt-0.5 text-[13.5px] leading-snug" style={{ color: C.meta }}>{a.desc}</span>
+                                        <span className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>{count} hướng dẫn <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" /></span>
                                     </span>
-                                    <span className="relative shrink-0 hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>{count} hướng dẫn <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></span>
                                 </Link>
-                            </Reveal>
-                        );
-                    })}
-                </div>
-                <Reveal delay={80}>
-                    <div className="rounded-2xl border px-5 py-2" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                        <p className="pt-3 text-[13px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}>Tài liệu mới</p>
-                        <div className="[&>a+a]:border-t">
-                            {SORTED_RES.slice(0, 4).map((r) => <ResourceRow key={r.key} r={r} />)}
-                        </div>
+                            );
+                        })}
+                    </div>
+                </Reveal>
+
+                {/* Tài liệu chuyển đổi số */}
+                <Reveal id="tai-lieu-chuyen-doi-so" delay={80} className="flex flex-col min-w-0 scroll-mt-6">
+                    <HalfHead to={`${base}/tai-lieu`} title="Tài liệu chuyển đổi số" />
+                    <div className="[&>a+a]:border-t -mt-3.5">
+                        {SORTED_RES.slice(0, 5).map((r) => <ResourceRow key={r.key} r={r} />)}
                     </div>
                 </Reveal>
             </div>
