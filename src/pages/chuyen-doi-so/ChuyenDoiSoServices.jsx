@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronRight, Info, Landmark, Smartphone } from 'lucide-react';
 import { DIGITAL_SERVICES, SERVICE_GROUPS, SERVICE_STATUS } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
@@ -125,7 +125,7 @@ export const ServicesBlock = () => {
 /* ===================== Trang chuyên mục "Dịch vụ pháp lý số" ===================== */
 
 export default function ChuyenDoiSoServicesPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     const [group, setGroup] = useState('all');
     useEffect(() => { document.title = 'Dịch vụ pháp lý số - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);

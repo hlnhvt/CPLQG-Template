@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Award, Check, ChevronLeft, ChevronRight, Database, FileCheck2, Gauge, Link2, Sparkles } from 'lucide-react';
 import { getCategory } from '../../data/chuyenDoiSoData';
 
@@ -263,7 +263,9 @@ const DataChip = ({ value, label, className = '', delay = '0s' }) => (
     </div>
 );
 
-export const DrumHero = () => (
+export const DrumHero = () => {
+    const { noMetrics } = useCds();
+    return (
     <div className="relative w-[440px] h-[440px] lg:w-[500px] lg:h-[500px] mx-auto select-none">
         {/* Hào quang */}
         <div className="absolute inset-[6%] rounded-full cds-glow" style={{ background: 'radial-gradient(circle, rgba(255,194,25,0.30) 0%, rgba(59,130,246,0.30) 45%, transparent 70%)', filter: 'blur(24px)' }} />
@@ -324,17 +326,26 @@ export const DrumHero = () => (
         </div>
 
         {/* Thẻ số liệu nổi */}
-        <DataChip value="250" label="thủ tục hành chính trực tuyến" className="left-[-20%] top-[22%]" />
-        <DataChip value="126 triệu" label="dữ liệu hộ tịch chuẩn hóa" className="right-[-22%] top-[52%]" delay="-2s" />
-        <DataChip value="95%" label="văn bản xử lý qua mạng" className="left-[-16%] bottom-[12%]" delay="-4s" />
+        {!noMetrics && <DataChip value="250" label="thủ tục hành chính trực tuyến" className="left-[-20%] top-[22%]" />}
+        {!noMetrics && <DataChip value="126 triệu" label="dữ liệu hộ tịch chuẩn hóa" className="right-[-22%] top-[52%]" delay="-2s" />}
+        {!noMetrics && <DataChip value="95%" label="văn bản xử lý qua mạng" className="left-[-16%] bottom-[12%]" delay="-4s" />}
     </div>
-);
+    );
+};
 
 /* ===================== Ảnh bìa tự sinh cho phần mềm ===================== */
 
 /* ===================== Logo đơn vị ===================== */
 // Nguồn logo: mục "Cổng trang thành phần" trên moj.gov.vn
 const LOGO_DIR = '/images/chuyen-doi-so/don-vi';
+// Phiên bản chuyên trang theo đường dẫn: /chuyen-doi-so-v2 là bản không hiển thị số liệu
+export const V2_BASE = '/chuyen-doi-so-v2';
+export const useCdsBase = (mode = 'dark') => {
+    const { pathname } = useLocation();
+    const v2 = pathname === V2_BASE || pathname.startsWith(`${V2_BASE}/`);
+    return { base: v2 ? V2_BASE : (mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so'), noMetrics: v2 };
+};
+
 export const unitLogo = (name = '') => {
     const n = name.toLowerCase();
     if (n.includes('hành chính tư pháp')) return `${LOGO_DIR}/cuc-hanh-chinh-tu-phap.png`;

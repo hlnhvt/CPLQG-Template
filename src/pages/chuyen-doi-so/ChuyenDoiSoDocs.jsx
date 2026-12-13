@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarCheck2, CalendarDays, ChevronRight, FileText, Landmark, Loader2, Search, X } from 'lucide-react';
 import { DOC_GROUPS, DOCUMENTS, getDocument, getSoftware } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Pagination, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
@@ -155,7 +155,7 @@ const Crumbs = ({ base, current }) => (
 );
 
 export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     const [page, setPage] = useState(1);
     const [size, setSize] = useState(10);
@@ -346,7 +346,7 @@ const PdfViewer = ({ files, title }) => {
 /* ===================== Trang chi tiết văn bản ===================== */
 
 export function ChuyenDoiSoDocDetail({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     const { key } = useParams();
     useSectionFont();
     const doc = getDocument(key);

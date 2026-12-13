@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BookOpen, ChevronDown, Database, Gavel, Landmark, Lightbulb, ListTree, PenLine, RefreshCw, ScanSearch } from 'lucide-react';
 import { SOFTWARE } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Reveal, themeVars, titleGradient, unitLogo, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
@@ -538,7 +538,7 @@ const PartHead = ({ id }) => {
 /* ===================== Trang "Giới thiệu chuyên trang" (bao gồm Chu trình chuyển đổi số) ===================== */
 
 export default function ChuyenDoiSoIntroPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     useEffect(() => { document.title = 'Giới thiệu chuyên trang - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
     

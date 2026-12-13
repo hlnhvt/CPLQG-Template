@@ -526,6 +526,20 @@ const AppLayout = () => {
                     <Route path="/chuyen-doi-so/chuyen-muc/:topic" element={<ChuyenDoiSoNewsPage />} />
                     <Route path="/chuyen-doi-so/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail />} />
                     <Route path="/chuyen-doi-so/:slug" element={<ChuyenDoiSoDetailPage />} />
+                    {/* Bản v2: không hiển thị số liệu */}
+                    <Route path="/chuyen-doi-so-v2" element={<ChuyenDoiSoPage />} />
+                    <Route path="/chuyen-doi-so-v2/he-thong" element={<ChuyenDoiSoSystemsPage />} />
+                    <Route path="/chuyen-doi-so-v2/dich-vu-so" element={<ChuyenDoiSoServicesPage />} />
+                    <Route path="/chuyen-doi-so-v2/cam-nang" element={<ChuyenDoiSoGuidePage />} />
+                    <Route path="/chuyen-doi-so-v2/tai-lieu" element={<ChuyenDoiSoResourcesPage />} />
+                    <Route path="/chuyen-doi-so-v2/gioi-thieu" element={<ChuyenDoiSoIntroPage />} />
+                    <Route path="/chuyen-doi-so-v2/chu-trinh" element={<ChuyenDoiSoIntroPage />} />
+                    <Route path="/chuyen-doi-so-v2/van-ban" element={<ChuyenDoiSoDocsPage />} />
+                    <Route path="/chuyen-doi-so-v2/van-ban/:key" element={<ChuyenDoiSoDocDetail />} />
+                    <Route path="/chuyen-doi-so-v2/tin-tuc" element={<ChuyenDoiSoNewsPage />} />
+                    <Route path="/chuyen-doi-so-v2/chuyen-muc/:topic" element={<ChuyenDoiSoNewsPage />} />
+                    <Route path="/chuyen-doi-so-v2/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail />} />
+                    <Route path="/chuyen-doi-so-v2/:slug" element={<ChuyenDoiSoDetailPage />} />
                     <Route path="/chuyen-doi-so-sang" element={<ChuyenDoiSoPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/he-thong" element={<ChuyenDoiSoSystemsPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/dich-vu-so" element={<ChuyenDoiSoServicesPage mode="light" />} />

@@ -7,7 +7,7 @@ import {
 import {
     HANDBOOK, HANDBOOK_GROUPS, RESOURCES, RESOURCE_AUDIENCES, RESOURCE_KINDS, RESOURCE_SOURCE_NOTE,
 } from '../../data/chuyenDoiSoGuides';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
@@ -132,7 +132,7 @@ const HandbookArticle = ({ item, onGo }) => {
 };
 
 export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     const [params, setParams] = useSearchParams();
     const byKey = HANDBOOK.find((x) => x.key === params.get('muc'));
@@ -244,7 +244,7 @@ const ChipRow = ({ label, items, value, onChange }) => (
 );
 
 export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     const [q, setQ] = useState('');
     const [kind, setKind] = useState('all');

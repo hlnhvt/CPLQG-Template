@@ -5,7 +5,7 @@ import {
     FileText, Images, Landmark, Layers, ShieldCheck, TrendingDown, X,
 } from 'lucide-react';
 import { SOFTWARE, SOURCES, getCategory, getSoftware } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, CountUpText, Cover, FONT, ParticleNetwork, Reveal, SoftwareCard, StatusBadge, UnitLine, themeVars, titleGradient, useSectionFont,
 } from './ChuyenDoiSoShared';
 
@@ -344,7 +344,7 @@ const Effectiveness = ({ item, refIndex }) => {
 /* ===================== PAGE ===================== */
 
 export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base, noMetrics } = useCdsBase(mode);
     useSectionFont();
     const { slug } = useParams();
     const item = getSoftware(slug);
@@ -369,7 +369,7 @@ export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
     ].filter(Boolean);
 
     return (
-        <CdsTheme.Provider value={{ mode, base }}>
+        <CdsTheme.Provider value={{ mode, base, noMetrics }}>
         <div key={item.slug} className={`cds-${mode} relative min-h-screen overflow-hidden`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
             <ChuyenDoiSoStyles />
             <div className="absolute inset-x-0 top-0 h-[680px] pointer-events-none overflow-hidden">
@@ -450,10 +450,12 @@ export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
                             </section>
                         )}
 
-                        <section>
-                            <SectionTitle icon={BarChart3}>Hiệu quả hoạt động</SectionTitle>
-                            <Effectiveness item={item} refIndex={refIndex} />
-                        </section>
+                        {!noMetrics && (
+                            <section>
+                                <SectionTitle icon={BarChart3}>Hiệu quả hoạt động</SectionTitle>
+                                <Effectiveness item={item} refIndex={refIndex} />
+                            </section>
+                        )}
 
                         <Reveal as="section">
                             <SectionTitle icon={FileText}>Giới thiệu</SectionTitle>

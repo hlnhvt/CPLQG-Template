@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, Info, LayoutGrid, Search } from 'lucide-react';
 import { CATEGORIES, OVERVIEW, SOFTWARE } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, CountUpText, FONT, Pagination, ParticleNetwork, Reveal, SoftwareCard, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import { FeaturedNews, TopicNewsBlocks, TopicWideBlock } from './ChuyenDoiSoNews';
@@ -171,7 +171,7 @@ const ScrollNavButton = () => {
 };
 
 export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base, noMetrics } = useCdsBase(mode);
     useSectionFont();
     const [tab, setTab] = useState('all');
     const [q, setQ] = useState('');
@@ -226,7 +226,7 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
     };
 
     return (
-        <CdsTheme.Provider value={{ mode, base }}>
+        <CdsTheme.Provider value={{ mode, base, noMetrics }}>
         <div className={`cds-${mode} relative min-h-screen overflow-x-clip`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
             <ChuyenDoiSoStyles decorTop="92vh" />
             <style>{`
@@ -271,15 +271,15 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
                         </div>
                     </div>
 
-                    {/* ================= SỐ LIỆU (hiển thị ngay khi mở trang) ================= */}
-                    <div className="relative grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/[0.08] overflow-hidden backdrop-blur-md mt-4 cds-in" style={{ background: 'var(--cds-panel)', animationDelay: '240ms' }}>
+                    {/* ================= SỐ LIỆU (hiển thị ngay khi mở trang; bản v2 không hiển thị) ================= */}
+                    {!noMetrics && <div className="relative grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/[0.08] overflow-hidden backdrop-blur-md mt-4 cds-in" style={{ background: 'var(--cds-panel)', animationDelay: '240ms' }}>
                         {OVERVIEW.map((o, i) => (
                             <div key={o.label} className={`flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-3 px-4 py-3.5 sm:px-5 sm:py-4 ${i % 2 ? 'border-l border-white/[0.07]' : ''} ${i >= 2 ? 'border-t lg:border-t-0 border-white/[0.07]' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
                                 <CountUpText value={o.value} className="text-[22px] sm:text-[24px] md:text-[26px] font-bold leading-none whitespace-nowrap" style={{ color: C.gold }} />
                                 <span className="text-[12.5px] leading-snug" style={{ color: C.meta }}>{o.label}</span>
                             </div>
                         ))}
-                    </div>
+                    </div>}
                     </div>
                 </div>
             </section>

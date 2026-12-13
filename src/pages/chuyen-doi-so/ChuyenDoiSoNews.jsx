@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, ChevronRight, Clock } from 'lucide-react';
 import { NEWS, NEWS_TOPICS, getCategory, getSoftware, getTopic } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Pagination, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
@@ -254,7 +254,7 @@ export const TopicWideBlock = ({ topicKey }) => {
 const NEWS_SIZES = [5, 10, 20];
 
 export default function ChuyenDoiSoNewsPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     const { topic: topicKey } = useParams();
     const topic = topicKey ? getTopic(topicKey) : null;
@@ -321,7 +321,7 @@ export default function ChuyenDoiSoNewsPage({ mode = 'dark' }) {
 /* ===================== Trang chi tiết tin ===================== */
 
 export function ChuyenDoiSoNewsDetail({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     const { key } = useParams();
     useSectionFont();
     const item = NEWS.find((n) => n.key === key);

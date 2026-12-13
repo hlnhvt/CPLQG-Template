@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Landmark, Search, X } from 'lucide-react';
 import { CATEGORIES, SOFTWARE, getCategory } from '../../data/chuyenDoiSoData';
-import {
+import { useCdsBase,
     C, CdsTheme, ChuyenDoiSoStyles, Cover, FONT, Pagination, Reveal, StatusBadge, themeVars, titleGradient, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
@@ -22,7 +22,7 @@ const haystack = SOFTWARE.map((s) => ({ s, text: fold(`${s.name} ${s.short} ${s.
 /* ===================== Trang danh sách hệ thống thông tin ===================== */
 
 export default function ChuyenDoiSoSystemsPage({ mode = 'dark' }) {
-    const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
+    const { base } = useCdsBase(mode);
     useSectionFont();
     const [q, setQ] = useState('');
     const [group, setGroup] = useState('all');

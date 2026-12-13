@@ -418,8 +418,8 @@ OrbitBadge.displayName = 'OrbitBadge';
 /* Thẻ thông tin nổi khi rê chuột vào một hệ thống */
 const SystemPopover = React.forwardRef(({ item, below, onEnter, onLeave }, ref) => {
     const unit = UNITS[ORBIT_UNIT[item.slug]] || UNITS.btp;
-    const { base } = useCds();
-    const metrics = item.metrics.slice(0, 2);
+    const { base, noMetrics } = useCds();
+    const metrics = noMetrics ? [] : item.metrics.slice(0, 2);
     return (
         <div ref={ref} className="absolute left-0 top-0 z-[80] w-[330px] pointer-events-auto" onMouseEnter={onEnter} onMouseLeave={onLeave}>
             <div
@@ -451,7 +451,7 @@ const SystemPopover = React.forwardRef(({ item, below, onEnter, onLeave }, ref) 
                             </div>
                         ))}
                     </div>
-                ) : (
+                ) : !noMetrics && (
                     <p className="mt-3 rounded-xl border border-dashed border-white/15 px-3 py-2.5 text-[11.5px] text-[#d2def3]">Số liệu vận hành đang được tổng hợp</p>
                 )}
             </div>
