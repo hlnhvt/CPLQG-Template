@@ -327,16 +327,18 @@ export const GuideResourcesBlock = () => {
                 {/* Cẩm nang chuyển đổi số */}
                 <Reveal id="cam-nang-chuyen-doi-so" className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
                     <HalfHead to={`${base}/cam-nang`} title="Cẩm nang chuyển đổi số" />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="flex flex-col gap-2.5">
                         {groups.map((g) => {
                             const Icon = ICONS[g.icon] || BookOpen;
                             return (
-                                <Link key={g.key} to={`${base}/cam-nang?nhom=${g.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex flex-col rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-20 -bottom-20 w-[240px] h-[240px] max-w-none opacity-[0.14] pointer-events-none" />
-                                    <span className="relative w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${g.tone[0]}, ${g.tone[1]})` }}><Icon size={20} /></span>
-                                    <span className="relative mt-3 block text-[16px] font-semibold leading-snug" style={{ color: C.text }}>{g.label}</span>
-                                    <span className="relative mt-1 block text-[13px] leading-snug" style={{ color: C.meta }}>{g.desc}</span>
-                                    <span className="relative mt-auto pt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>Xem cẩm nang <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" /></span>
+                                <Link key={g.key} to={`${base}/cam-nang?nhom=${g.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex-1 flex items-center gap-4 rounded-2xl border px-4 py-3.5" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-24 top-1/2 -translate-y-1/2 w-[280px] h-[280px] max-w-none opacity-[0.14] pointer-events-none" />
+                                    <span className="relative w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${g.tone[0]}, ${g.tone[1]})` }}><Icon size={20} /></span>
+                                    <span className="relative min-w-0 flex-1">
+                                        <span className="block text-[16.5px] font-semibold leading-snug" style={{ color: C.text }}>{g.label}</span>
+                                        <span className="block mt-0.5 text-[13.5px] leading-snug" style={{ color: C.meta }}>{g.desc}</span>
+                                    </span>
+                                    <ChevronRight size={20} className="relative shrink-0 transition-transform group-hover:translate-x-1" style={{ color: C.gold }} />
                                 </Link>
                             );
                         })}
