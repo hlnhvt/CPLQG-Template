@@ -12,6 +12,7 @@ import SideNav from './ChuyenDoiSoSideNav';
 import { ServicesBlock } from './ChuyenDoiSoServices';
 import { InitiativeBlock } from './ChuyenDoiSoInitiative';
 import { RelatedSitesBlock } from './ChuyenDoiSoRelated';
+import { GuideResourcesBlock } from './ChuyenDoiSoGuide';
 
 // Khối danh sách hệ thống trên trang chính đang ẩn (danh sách đầy đủ ở trang /he-thong)
 const SHOW_SYSTEM_LIST = false;
@@ -301,6 +302,7 @@ export default function ChuyenDoiSoPage({ mode = 'dark', hero = 'map' }) {
 
                 {/* ================= DỊCH VỤ PHÁP LÝ SỐ ================= */}
                 <ServicesBlock />
+                <GuideResourcesBlock />
 
                 {/* ================= VĂN BẢN PHÁP LUẬT VỀ CHUYỂN ĐỔI SỐ ================= */}
                 <DocumentsBlock />

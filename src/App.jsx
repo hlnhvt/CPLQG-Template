@@ -137,6 +137,7 @@ import ChuyenDoiSoDetailPage from './pages/chuyen-doi-so/ChuyenDoiSoDetailPage';
 import ChuyenDoiSoNewsPage, { ChuyenDoiSoNewsDetail } from './pages/chuyen-doi-so/ChuyenDoiSoNews';
 import ChuyenDoiSoSystemsPage from './pages/chuyen-doi-so/ChuyenDoiSoSystems';
 import ChuyenDoiSoServicesPage from './pages/chuyen-doi-so/ChuyenDoiSoServices';
+import ChuyenDoiSoGuidePage, { ChuyenDoiSoResourcesPage } from './pages/chuyen-doi-so/ChuyenDoiSoGuide';
 import ChuyenDoiSoIntroPage from './pages/chuyen-doi-so/ChuyenDoiSoCycle';
 import ChuyenDoiSoDocsPage, { ChuyenDoiSoDocDetail } from './pages/chuyen-doi-so/ChuyenDoiSoDocs';
 
@@ -515,6 +516,8 @@ const AppLayout = () => {
                     <Route path="/chuyen-doi-so" element={<ChuyenDoiSoPage />} />
                     <Route path="/chuyen-doi-so/he-thong" element={<ChuyenDoiSoSystemsPage />} />
                     <Route path="/chuyen-doi-so/dich-vu-so" element={<ChuyenDoiSoServicesPage />} />
+                    <Route path="/chuyen-doi-so/cam-nang" element={<ChuyenDoiSoGuidePage />} />
+                    <Route path="/chuyen-doi-so/tai-lieu" element={<ChuyenDoiSoResourcesPage />} />
                     <Route path="/chuyen-doi-so/gioi-thieu" element={<ChuyenDoiSoIntroPage />} />
                     <Route path="/chuyen-doi-so/chu-trinh" element={<ChuyenDoiSoIntroPage />} />
                     <Route path="/chuyen-doi-so/van-ban" element={<ChuyenDoiSoDocsPage />} />
@@ -526,6 +529,8 @@ const AppLayout = () => {
                     <Route path="/chuyen-doi-so-sang" element={<ChuyenDoiSoPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/he-thong" element={<ChuyenDoiSoSystemsPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/dich-vu-so" element={<ChuyenDoiSoServicesPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/cam-nang" element={<ChuyenDoiSoGuidePage mode="light" />} />
+                    <Route path="/chuyen-doi-so-sang/tai-lieu" element={<ChuyenDoiSoResourcesPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/gioi-thieu" element={<ChuyenDoiSoIntroPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/chu-trinh" element={<ChuyenDoiSoIntroPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/van-ban" element={<ChuyenDoiSoDocsPage mode="light" />} />

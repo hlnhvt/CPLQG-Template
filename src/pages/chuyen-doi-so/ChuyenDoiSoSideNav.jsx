@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    ArrowUpRight, Briefcase, FileText, Waypoints, FlaskConical, Info, ShieldCheck, Globe, GraduationCap, Home, LayoutGrid, Lightbulb, Menu, MousePointerClick, Newspaper, Server, X,
+    ArrowUpRight, BookOpenCheck, Briefcase, FileText, Library, Waypoints, FlaskConical, Info, ShieldCheck, Globe, GraduationCap, Home, LayoutGrid, Lightbulb, Menu, MousePointerClick, Newspaper, Server, X,
 } from 'lucide-react';
 import { C, useCds } from './ChuyenDoiSoShared';
 
@@ -15,6 +15,7 @@ const SECTIONS = [
     { id: 'chuyen-muc-nghien-cuu-chuyen-doi-so', label: 'Nghiên cứu chuyển đổi số', icon: FlaskConical },
     { id: 'chuyen-muc-an-toan-an-ninh-thong-tin', label: 'An toàn, an ninh thông tin', icon: ShieldCheck },
     { id: 'dich-vu-phap-ly-so', label: 'Dịch vụ pháp lý số', icon: MousePointerClick },
+    { id: 'cam-nang-tai-lieu', label: 'Cẩm nang, tài liệu hướng dẫn', icon: BookOpenCheck },
     { id: 'van-ban-phap-luat', label: 'Văn bản pháp luật về chuyển đổi số', icon: FileText },
     { id: 'chuyen-muc-chinh-sach-ho-tro-doanh-nghiep-so', label: 'Chính sách hỗ trợ doanh nghiệp số', icon: Briefcase },
     { id: 'chuyen-trang-lien-quan', label: 'Chuyên trang liên quan', icon: Waypoints },
@@ -23,6 +24,8 @@ const SECTIONS = [
 const PAGES = [
     { path: '/gioi-thieu', label: 'Giới thiệu chuyên trang', icon: Info },
     { path: '/dich-vu-so', label: 'Dịch vụ pháp lý số', icon: MousePointerClick },
+    { path: '/cam-nang', label: 'Cẩm nang sử dụng dịch vụ', icon: BookOpenCheck },
+    { path: '/tai-lieu', label: 'Tài liệu, hướng dẫn', icon: Library },
     { path: '/tin-tuc', label: 'Tất cả tin tức', icon: Newspaper },
     { path: '/he-thong', label: 'Hệ thống thông tin', icon: Server },
     { path: '/van-ban', label: 'Văn bản pháp luật', icon: FileText },

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, CalendarCheck2, CalendarDays, ChevronRight, FileText, Landmark, Loader2, Search, X } from 'lucide-react';
-import { DOCUMENTS, getDocument, getSoftware } from '../../data/chuyenDoiSoData';
+import { DOC_GROUPS, DOCUMENTS, getDocument, getSoftware } from '../../data/chuyenDoiSoData';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Pagination, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
@@ -112,10 +112,7 @@ const SIZES = [5, 10, 20];
 // Tìm kiếm không phân biệt dấu tiếng Việt
 const fold = (s = '') => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 const SEARCH_INDEX = SORTED.map((d) => ({ d, text: fold(`${d.type} ${d.number} ${d.title} ${d.agency} ${d.signer || ''} ${d.issued}`) }));
-const TYPE_FILTERS = [
-    { key: 'all', label: 'Tất cả', count: SORTED.length },
-    ...[...new Set(SORTED.map((d) => d.type))].map((t) => ({ key: t, label: t, count: SORTED.filter((d) => d.type === t).length })),
-];
+const TYPES = [...new Set(SORTED.map((d) => d.type))];
 
 const PageShell = ({ mode, base, banner, children }) => (
     <CdsTheme.Provider value={{ mode, base }}>
@@ -150,12 +147,18 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
     const [size, setSize] = useState(10);
     const [q, setQ] = useState('');
     const [type, setType] = useState('all');
+    const [group, setGroup] = useState('all');
     useEffect(() => { document.title = 'Văn bản pháp luật về chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
-    useEffect(() => { setPage(1); }, [q, type, size]);
+    useEffect(() => { setPage(1); }, [q, type, group, size]);
     const list = useMemo(() => {
         const kw = fold(q.trim());
-        return SEARCH_INDEX.filter(({ d, text }) => (type === 'all' || d.type === type) && (!kw || text.includes(kw))).map(({ d }) => d);
-    }, [q, type]);
+        return SEARCH_INDEX.filter(({ d, text }) => (type === 'all' || d.type === type) && (group === 'all' || d.group === group) && (!kw || text.includes(kw))).map(({ d }) => d);
+    }, [q, type, group]);
+    // Số lượng trên từng nút lọc tính theo lựa chọn còn lại
+    const inGroup = (d, g) => g === 'all' || d.group === g;
+    const inType = (d, t) => t === 'all' || d.type === t;
+    const GROUP_FILTERS = [{ key: 'all', label: 'Tất cả nhóm' }, ...DOC_GROUPS].map((g) => ({ ...g, count: SORTED.filter((d) => inGroup(d, g.key) && inType(d, type)).length }));
+    const TYPE_FILTERS = [{ key: 'all', label: 'Tất cả' }, ...TYPES.map((t) => ({ key: t, label: t }))].map((t) => ({ ...t, count: SORTED.filter((d) => inType(d, t.key) && inGroup(d, group)).length })).filter((t) => t.key === 'all' || t.count > 0);
     const items = list.slice((page - 1) * size, page * size);
 
     return (
@@ -170,6 +173,18 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
                 />
             )}
         >
+            {/* Nhóm văn bản */}
+            <div className="cds-chip-scroll flex flex-nowrap gap-1 overflow-x-auto mb-4 p-1 rounded-full border w-fit max-w-full" role="group" aria-label="Lọc theo nhóm văn bản" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
+                {GROUP_FILTERS.map((g) => {
+                    const on = group === g.key;
+                    return (
+                        <button key={g.key} type="button" onClick={() => setGroup(g.key)} aria-pressed={on} className="shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold transition-all" style={on ? { background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440' } : { color: C.text }}>
+                            {g.label}
+                            <span className="text-[11.5px] min-w-[20px] h-[20px] px-1.5 rounded-full flex items-center justify-center" style={on ? { background: 'rgba(5,20,64,0.16)' } : { background: 'var(--cds-badge-bg)', color: 'var(--cds-badge-fg)' }}>{g.count}</span>
+                        </button>
+                    );
+                })}
+            </div>
             {/* Tìm kiếm + lọc loại văn bản */}
             <div className="flex flex-col md:flex-row md:items-center gap-3 pb-5 border-b" style={DIVIDER}>
                 <label className="relative flex-1 max-w-[520px]">
@@ -214,7 +229,7 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
             {items.length === 0 && (
                 <p className="text-center py-16 text-[15px]" style={{ color: C.meta }}>Không tìm thấy văn bản phù hợp{q ? ` với từ khóa “${q}”` : ''}.</p>
             )}
-            <ul key={`${q}-${type}-${page}-${size}`} className="flex flex-col">
+            <ul key={`${q}-${type}-${group}-${page}-${size}`} className="flex flex-col">
                 {items.map((d, i) => {
                     const sw = d.related ? getSoftware(d.related) : null;
                     return (
@@ -297,18 +312,18 @@ const PdfViewer = ({ files, title }) => {
                 href={f.url}
                 target="_blank"
                 rel="noreferrer"
-                className="md:hidden flex items-center justify-between gap-3 rounded-xl border px-4 py-4"
+                className={`${f.noEmbed ? '' : 'md:hidden '}flex items-center justify-between gap-3 rounded-xl border px-4 py-4`}
                 style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
             >
                 <span className="min-w-0">
                     <span className="block text-[15px] font-semibold" style={{ color: C.text }}>{f.label === 'Toàn văn' ? 'Mở toàn văn' : `Mở ${f.label}`}</span>
-                    <span className="block mt-0.5 text-[13px]" style={{ color: C.meta }}>Tệp PDF Công báo điện tử Chính phủ</span>
+                    <span className="block mt-0.5 text-[13px]" style={{ color: C.meta }}>{f.noEmbed ? `Tệp PDF lưu trên hệ thống của ${f.from}; mở tại trang mới` : 'Tệp PDF Công báo điện tử Chính phủ'}</span>
                 </span>
                 <span className="shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold" style={{ background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440' }}>Xem PDF</span>
             </a>
-            <div className="hidden md:block cds-keep rounded-xl overflow-hidden border border-white/10 bg-[#525659] shadow-[0_20px_50px_-30px_rgba(0,0,0,0.7)]">
+            {!f.noEmbed && <div className="hidden md:block cds-keep rounded-xl overflow-hidden border border-white/10 bg-[#525659] shadow-[0_20px_50px_-30px_rgba(0,0,0,0.7)]">
                 <iframe key={f.url} src={`${f.url}#view=FitH`} title={`${title} – ${f.label}`} className="block w-full h-[85vh] min-h-[560px]" />
-            </div>
+            </div>}
         </div>
     );
 };

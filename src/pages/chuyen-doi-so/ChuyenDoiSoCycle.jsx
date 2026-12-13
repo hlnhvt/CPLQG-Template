@@ -275,6 +275,8 @@ const SECTIONS_LIST = [
     { title: 'Tin tức chuyển đổi số', path: '/tin-tuc', desc: 'Chuyên mục cập nhật tin tức, sự kiện về chuyển đổi số trong xây dựng và thi hành pháp luật.' },
     { title: 'Hệ thống thông tin', path: '/he-thong', desc: 'Chuyên mục giới thiệu các hệ thống thông tin, cơ sở dữ liệu phục vụ xây dựng và thi hành pháp luật.' },
     { title: 'Dịch vụ pháp lý số', path: '/dich-vu-so', desc: 'Chuyên mục hướng dẫn người dân, doanh nghiệp thực hiện trực tuyến các dịch vụ pháp lý, thủ tục hành chính.' },
+    { title: 'Cẩm nang sử dụng dịch vụ pháp lý số', path: '/cam-nang', desc: 'Chuyên mục hướng dẫn từng bước người dân, doanh nghiệp, cơ quan, tổ chức sử dụng các dịch vụ pháp lý trên môi trường số.' },
+    { title: 'Tài liệu, hướng dẫn', path: '/tai-lieu', desc: 'Chuyên mục giới thiệu tài liệu bồi dưỡng, hướng dẫn kỹ thuật, cẩm nang phục vụ công tác chuyển đổi số và bảo đảm an toàn thông tin.' },
     { title: 'Văn bản pháp luật về chuyển đổi số', path: '/van-ban', desc: 'Chuyên mục hệ thống hóa các văn bản quy phạm pháp luật, văn bản chỉ đạo, điều hành về chuyển đổi số.' },
     { title: 'Kinh nghiệm chuyển đổi số', path: '/chuyen-muc/kinh-nghiem-chuyen-doi-so', desc: 'Chuyên mục giới thiệu kinh nghiệm chuyển đổi số, ứng dụng trí tuệ nhân tạo trong xây dựng và thi hành pháp luật của các quốc gia, tổ chức quốc tế.' },
     { title: 'Pháp luật trong phong trào Học tập số', path: '/chuyen-muc/hoc-tap-so', desc: 'Chuyên mục phản ánh hoạt động lồng ghép phổ biến, giáo dục pháp luật trong phong trào “Bình dân học vụ số”.' },

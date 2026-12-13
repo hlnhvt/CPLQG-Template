@@ -976,47 +976,66 @@ export const NEWS = (() => {
 const CONG_BAO = 'Công báo điện tử Chính phủ';
 export const DOCUMENTS = [
     {
-        key: 'luat-chuyen-doi-so-2025', type: 'Luật', number: '148/2025/QH15', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
+        key: 'luat-chuyen-doi-so-2025', group: 'qppl', type: 'Luật', number: '148/2025/QH15', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
         issued: '11/12/2025', effective: '01/07/2026', gazette: 'Công báo số 43 ngày 22/01/2026',
         title: 'Luật Chuyển đổi số',
         files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/26/148signed-1769418728734489723587.pdf' }],
         source: CONG_BAO,
     },
     {
-        key: 'luat-du-lieu-2024', type: 'Luật', number: '60/2024/QH15', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
+        key: 'luat-du-lieu-2024', group: 'qppl', type: 'Luật', number: '60/2024/QH15', agency: 'Quốc hội', signer: 'Trần Thanh Mẫn',
         issued: '30/11/2024', effective: '01/07/2025', gazette: 'Công báo số 1523 + 1524 ngày 29/12/2024',
         title: 'Luật Dữ liệu',
         files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/11/43563/53654-1-20241523-152460-2024-qh15.pdf' }],
         source: CONG_BAO,
     },
     {
-        key: 'qd-35-2026-qd-ttg', type: 'Quyết định', number: '35/2026/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Lê Tiến Châu',
+        key: 'qd-35-2026-qd-ttg', group: 'qppl', type: 'Quyết định', number: '35/2026/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Lê Tiến Châu',
         issued: '13/07/2026', effective: '01/09/2026', gazette: 'Công báo số 436 ngày 25/07/2026',
         title: 'Ban hành Quy chế quản lý, vận hành, khai thác Cổng Pháp luật quốc gia', related: 'cong-phap-luat-quoc-gia',
         files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/24/470094-1784882584_v1_1784887712_signed.pdf' }],
         source: CONG_BAO,
     },
     {
-        key: 'qd-1264-qd-ttg', type: 'Quyết định', number: '1264/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Lê Tiến Châu',
+        key: 'qd-1264-qd-ttg', group: 'chi-dao', type: 'Quyết định', number: '1264/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Lê Tiến Châu',
         issued: '13/07/2026', effective: '13/07/2026',
         title: 'Phê duyệt Đề án “Phát triển Cổng Pháp luật quốc gia giai đoạn 2026 – 2030”', related: 'cong-phap-luat-quoc-gia',
         files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/27/470095-1785126300_v1_1785131787_signed.pdf' }],
         source: CONG_BAO,
     },
     {
-        key: 'qd-766-qd-ttg', type: 'Quyết định', number: '766/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Nguyễn Chí Dũng',
+        key: 'qd-766-qd-ttg', group: 'chi-dao', type: 'Quyết định', number: '766/QĐ-TTg', agency: 'Thủ tướng Chính phủ', signer: 'Nguyễn Chí Dũng',
         issued: '15/04/2025', effective: '15/04/2025', gazette: 'Công báo số 673 + 674 ngày 28/04/2025',
         title: 'Phê duyệt Đề án “Chuyển đổi số trong công tác phổ biến, giáo dục pháp luật giai đoạn 2025 – 2030”',
         files: [{ label: 'Toàn văn', url: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/4/44751/56092-1-2025673-674766-qd-ttg.pdf' }],
         source: CONG_BAO,
     },
     {
-        key: 'nd-52-2015-nd-cp', type: 'Nghị định', number: '52/2015/NĐ-CP', agency: 'Chính phủ', signer: 'Nguyễn Tấn Dũng',
+        key: 'nd-52-2015-nd-cp', group: 'qppl', type: 'Nghị định', number: '52/2015/NĐ-CP', agency: 'Chính phủ', signer: 'Nguyễn Tấn Dũng',
         issued: '28/05/2015', effective: '20/07/2015', gazette: 'Công báo số 591 + 592',
         title: 'Về Cơ sở dữ liệu quốc gia về pháp luật', related: 'co-so-du-lieu-quoc-gia-ve-phap-luat',
         text: '/data/van-ban/nd52.json',
         source: CONG_BAO,
     },
+    // Văn bản chỉ đạo, điều hành: toàn văn lưu trên hệ thống của Bộ Tư pháp (không cho phép nhúng), mở tại trang mới
+    {
+        key: 'qd-1084-qd-btp', group: 'chi-dao', type: 'Quyết định', number: '1084/QĐ-BTP', agency: 'Bộ Tư pháp', signer: 'Hoàng Thanh Tùng',
+        issued: '22/04/2026',
+        title: 'Ban hành Kế hoạch về khoa học, công nghệ và đổi mới sáng tạo của Bộ Tư pháp giai đoạn 2026 – 2030',
+        files: [{ label: 'Toàn văn', url: 'https://portalmedia.moj.gov.vn/api/v1/files/ke-hoach-khcndmst-cua-btp-2026-2030-1778036885772-019e154bef697355b58292624f821fa2.pdf', noEmbed: true, from: 'Bộ Tư pháp' }],
+        source: 'Bộ Tư pháp',
+    },
+    {
+        key: 'qd-749-qd-ttg', group: 'chi-dao', type: 'Quyết định', number: '749/QĐ-TTg', agency: 'Thủ tướng Chính phủ',
+        issued: '03/06/2020',
+        title: 'Phê duyệt “Chương trình Chuyển đổi số quốc gia đến năm 2025, định hướng đến năm 2030”',
+        files: [{ label: 'Toàn văn', url: 'https://portalmedia.moj.gov.vn/api/v1/files/749-signed-019df0a0a17b7309b353ed30966a0174.pdf', noEmbed: true, from: 'Bộ Tư pháp' }],
+        source: 'Bộ Tư pháp',
+    },
+];
+export const DOC_GROUPS = [
+    { key: 'qppl', label: 'Văn bản quy phạm pháp luật' },
+    { key: 'chi-dao', label: 'Văn bản chỉ đạo, điều hành' },
 ];
 export const getDocument = (key) => DOCUMENTS.find((d) => d.key === key);
 
