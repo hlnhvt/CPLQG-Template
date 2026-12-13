@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-    ArrowRight, ArrowUpRight, BookOpen, BookOpenCheck, Briefcase, Building2, ChevronLeft, ChevronRight, Flag, GraduationCap, HelpCircle,
-    Info, MonitorPlay, Quote, Search, Users, Wrench, X,
+    ArrowRight, ArrowUpRight, BookOpen, BookOpenCheck, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, Flag, GraduationCap, HelpCircle,
+    MonitorPlay, Search, Users, Wrench, X,
 } from 'lucide-react';
 import {
-    HANDBOOK, HANDBOOK_CHECKED, HANDBOOK_GROUPS, HANDBOOK_SOURCE, RESOURCES, RESOURCE_AUDIENCES, RESOURCE_KINDS, RESOURCE_SOURCE_NOTE,
+    HANDBOOK, HANDBOOK_GROUPS, RESOURCES, RESOURCE_AUDIENCES, RESOURCE_KINDS, RESOURCE_SOURCE_NOTE,
 } from '../../data/chuyenDoiSoGuides';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Reveal, themeVars, titleGradient, useCds, useSectionFont,
@@ -63,6 +63,18 @@ const ResourceRow = ({ r }) => {
 const groupOf = (k) => HANDBOOK_GROUPS.find((g) => g.key === k);
 const itemsOf = (g) => HANDBOOK.filter((it) => it.group === g);
 
+// Một câu hỏi: bấm để mở/đóng câu trả lời
+const QaItem = ({ n, q, a, open, onToggle }) => (
+    <li className="rounded-xl border overflow-hidden" style={{ borderColor: open ? 'rgba(255,214,107,0.45)' : 'var(--cds-chip-border)', background: 'var(--cds-panel)' }}>
+        <button type="button" onClick={onToggle} aria-expanded={open} className="w-full flex items-start gap-3 px-4 py-3.5 text-left">
+            <span className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[12.5px] font-bold" style={GOLD}>{n}</span>
+            <span className="flex-1 pt-0.5 text-[15.5px] font-semibold leading-snug" style={{ color: C.text }}>{q}</span>
+            <ChevronDown size={18} className={`shrink-0 mt-1 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} style={{ color: C.gold }} />
+        </button>
+        {open && <p className="px-4 pb-4 pl-14 text-[15px] leading-[1.75]" style={{ color: C.text }}>{a}</p>}
+    </li>
+);
+
 const HandbookArticle = ({ item, onGo }) => {
     const g = groupOf(item.group);
     const list = itemsOf(item.group);
@@ -70,51 +82,36 @@ const HandbookArticle = ({ item, onGo }) => {
     const prev = HANDBOOK[idx - 1];
     const next = HANDBOOK[idx + 1];
     const pos = list.findIndex((x) => x.key === item.key) + 1;
+    const qa = item.qa || [];
+    const [openSet, setOpenSet] = useState(() => new Set([0]));
+    const allOpen = qa.length > 0 && openSet.size === qa.length;
+    const toggle = (i) => setOpenSet((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; });
     return (
         <article className="cds-keep relative overflow-hidden rounded-2xl border p-5 sm:p-7" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
             <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-40 -top-40 w-[460px] h-[460px] max-w-none opacity-[0.1] pointer-events-none" />
             <p className="relative text-[13px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}>{g.label} · Mục {pos}/{list.length}</p>
             <h2 className="relative mt-2 text-[24px] sm:text-[28px] font-semibold leading-tight" style={titleGradient}>{item.title}</h2>
+            {item.intro && <p className="relative mt-3 text-[15.5px] leading-[1.75]" style={{ color: C.meta }}>{item.intro}</p>}
 
-            {item.pending ? (
-                <p className="relative mt-5 flex gap-2.5 rounded-xl border px-4 py-3 text-[14.5px] leading-relaxed" style={{ borderColor: 'rgba(255,214,107,0.35)', background: 'rgba(255,194,25,0.07)', color: C.text }}>
-                    <Info size={17} className="shrink-0 mt-0.5" style={{ color: C.gold }} />{item.pending}
-                </p>
-            ) : (
-                <div className="relative mt-4 space-y-3">
-                    {item.summary.map((p) => <p key={p} className="text-[15.5px] leading-[1.75]" style={{ color: C.text }}>{p}</p>)}
-                </div>
-            )}
-
-            {item.questions.length > 0 && (
-                <div className="relative mt-7">
-                    <p className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}><HelpCircle size={16} /> Các câu hỏi trong mục</p>
-                    <ol className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        {item.questions.map((q, i) => (
-                            <li key={q} className="flex gap-3 rounded-xl border px-3.5 py-3" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-panel)' }}>
-                                <span className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[12px] font-bold" style={GOLD}>{i + 1}</span>
-                                <span className="text-[14.5px] leading-snug pt-0.5" style={{ color: C.text }}>{q}</span>
-                            </li>
-                        ))}
+            {qa.length > 0 && (
+                <div className="relative mt-6">
+                    <div className="flex items-center justify-between gap-3">
+                        <p className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}><HelpCircle size={16} /> Hỏi – đáp ({qa.length} câu hỏi)</p>
+                        <button type="button" onClick={() => setOpenSet(allOpen ? new Set() : new Set(qa.map((_, i) => i)))} className="shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-semibold" style={CHIP_OFF}>
+                            {allOpen ? 'Thu gọn tất cả' : 'Mở tất cả'}
+                        </button>
+                    </div>
+                    <ol className="mt-3 flex flex-col gap-2.5">
+                        {qa.map(([q, a], i) => <QaItem key={q} n={i + 1} q={q} a={a} open={openSet.has(i)} onToggle={() => toggle(i)} />)}
                     </ol>
                 </div>
             )}
 
-            {item.stories.length > 0 && (
-                <div className="relative mt-6">
-                    <p className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}><Quote size={15} /> Câu chuyện minh họa</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                        {item.stories.map((s) => <span key={s} className="rounded-full border px-3.5 py-1.5 text-[13.5px]" style={{ borderColor: 'var(--cds-chip-border)', color: C.text, background: 'var(--cds-badge-bg)' }}>{s}</span>)}
-                    </div>
+            {item.body && (
+                <div className="relative mt-5 space-y-3.5">
+                    {item.body.map((p) => <p key={p} className="text-[15.5px] leading-[1.8]" style={{ color: C.text }}>{p}</p>)}
                 </div>
             )}
-
-            <div className="relative mt-7 flex flex-wrap items-center gap-3">
-                <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-transform hover:-translate-y-0.5" style={GOLD}>
-                    Đọc toàn văn <ArrowUpRight size={15} />
-                </a>
-                <span className="text-[12.5px]" style={{ color: C.meta }}>Nguồn: {HANDBOOK_SOURCE}. Đối chiếu ngày {HANDBOOK_CHECKED}.</span>
-            </div>
 
             <div className="relative mt-7 pt-5 border-t grid grid-cols-2 gap-3" style={DIVIDER}>
                 {prev ? (
