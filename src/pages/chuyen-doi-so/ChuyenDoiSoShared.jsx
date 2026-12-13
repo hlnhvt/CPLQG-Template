@@ -340,10 +340,14 @@ export const DrumHero = () => {
 const LOGO_DIR = '/images/chuyen-doi-so/don-vi';
 // Phiên bản chuyên trang theo đường dẫn: /chuyen-doi-so-v2 là bản không hiển thị số liệu
 export const V2_BASE = '/chuyen-doi-so-v2';
+// /chuyen-doi-so-v3 là bản dựng theo bản thiết kế HTML v1.1 (các trang chuyên mục dùng giao diện sáng)
+export const V3_BASE = '/chuyen-doi-so-v3';
+const under = (pathname, b) => pathname === b || pathname.startsWith(`${b}/`);
 export const useCdsBase = (mode = 'dark') => {
     const { pathname } = useLocation();
-    const v2 = pathname === V2_BASE || pathname.startsWith(`${V2_BASE}/`);
-    return { base: v2 ? V2_BASE : (mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so'), noMetrics: v2 };
+    if (under(pathname, V2_BASE)) return { base: V2_BASE, noMetrics: true };
+    if (under(pathname, V3_BASE)) return { base: V3_BASE, noMetrics: false };
+    return { base: mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so', noMetrics: false };
 };
 
 export const unitLogo = (name = '') => {

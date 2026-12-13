@@ -138,6 +138,7 @@ import ChuyenDoiSoNewsPage, { ChuyenDoiSoNewsDetail } from './pages/chuyen-doi-s
 import ChuyenDoiSoSystemsPage from './pages/chuyen-doi-so/ChuyenDoiSoSystems';
 import ChuyenDoiSoServicesPage from './pages/chuyen-doi-so/ChuyenDoiSoServices';
 import ChuyenDoiSoGuidePage, { ChuyenDoiSoResourcesPage } from './pages/chuyen-doi-so/ChuyenDoiSoGuide';
+import ChuyenDoiSoV3Page, { ChuyenDoiSoV3DirectivePage, ChuyenDoiSoV3VideoPage } from './pages/chuyen-doi-so/ChuyenDoiSoV3';
 import ChuyenDoiSoIntroPage from './pages/chuyen-doi-so/ChuyenDoiSoCycle';
 import ChuyenDoiSoDocsPage, { ChuyenDoiSoDocDetail } from './pages/chuyen-doi-so/ChuyenDoiSoDocs';
 
@@ -540,6 +541,22 @@ const AppLayout = () => {
                     <Route path="/chuyen-doi-so-v2/chuyen-muc/:topic" element={<ChuyenDoiSoNewsPage />} />
                     <Route path="/chuyen-doi-so-v2/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail />} />
                     <Route path="/chuyen-doi-so-v2/:slug" element={<ChuyenDoiSoDetailPage />} />
+                    {/* Bản v3: theo bản thiết kế HTML v1.1 của dự án */}
+                    <Route path="/chuyen-doi-so-v3" element={<ChuyenDoiSoV3Page />} />
+                    <Route path="/chuyen-doi-so-v3/chi-dao-dieu-hanh" element={<ChuyenDoiSoV3DirectivePage />} />
+                    <Route path="/chuyen-doi-so-v3/video" element={<ChuyenDoiSoV3VideoPage />} />
+                    <Route path="/chuyen-doi-so-v3/he-thong" element={<ChuyenDoiSoSystemsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/dich-vu-so" element={<ChuyenDoiSoServicesPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/cam-nang" element={<ChuyenDoiSoGuidePage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/tai-lieu" element={<ChuyenDoiSoResourcesPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/gioi-thieu" element={<ChuyenDoiSoIntroPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/chu-trinh" element={<ChuyenDoiSoIntroPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/van-ban" element={<ChuyenDoiSoDocsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/van-ban/:key" element={<ChuyenDoiSoDocDetail mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/tin-tuc" element={<ChuyenDoiSoNewsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/chuyen-muc/:topic" element={<ChuyenDoiSoNewsPage mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/tin-tuc/:key" element={<ChuyenDoiSoNewsDetail mode="light" />} />
+                    <Route path="/chuyen-doi-so-v3/:slug" element={<ChuyenDoiSoDetailPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang" element={<ChuyenDoiSoPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/he-thong" element={<ChuyenDoiSoSystemsPage mode="light" />} />
                     <Route path="/chuyen-doi-so-sang/dich-vu-so" element={<ChuyenDoiSoServicesPage mode="light" />} />
