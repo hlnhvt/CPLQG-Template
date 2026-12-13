@@ -164,7 +164,7 @@ export const InitiativeBlock = () => {
     return (
         <section ref={ref} id="dong-gop-sang-kien" className="pt-14 scroll-mt-6" aria-labelledby="cds-init-title">
             <div className="pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-init-title" className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight" style={titleGradient}>Đóng góp sáng kiến trong công tác chuyển đổi số</h2>
+                <h2 id="cds-init-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight" style={titleGradient}>Đóng góp sáng kiến trong công tác chuyển đổi số</h2>
             </div>
 
             <Reveal className="relative overflow-hidden rounded-2xl border" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>

@@ -1,183 +1,265 @@
 /* =====================================================================
-   Cẩm nang sử dụng dịch vụ pháp lý số và Tài liệu, hướng dẫn
-   - Các bước của dịch vụ trên Cổng Pháp luật quốc gia: theo giao diện bản mẫu Cổng.
-   - Các bước của dịch vụ bên ngoài: chỉ ghi nội dung đã đối chiếu trên trang chính thức
-     của dịch vụ (ghi rõ nguồn, ngày đối chiếu); bước chưa xác minh không đưa vào.
-   - Tài liệu: tóm lược bằng lời văn riêng, dẫn liên kết tới trang của cơ quan đăng tải.
+   Cẩm nang chuyển đổi số
+   - Cấu trúc (nhóm, tên mục, các câu hỏi, câu chuyện minh họa) theo Cẩm nang Chuyển đổi số
+     của Bộ Thông tin và Truyền thông, đăng tải tại Trang Thông tin Chuyển đổi số – Bộ Tư pháp.
+   - Phần tóm lược do chuyên trang biên soạn lại, không sao chép nguyên văn; toàn văn đọc tại nguồn.
+   - Đối chiếu ngày 13/12/2026.
    ===================================================================== */
 
-export const GUIDE_AUDIENCES = [
-    { key: 'nguoi-dan', label: 'Người dân', desc: 'Tìm hiểu pháp luật, tham gia xây dựng pháp luật và thực hiện thủ tục trên môi trường số.' },
-    { key: 'doanh-nghiep', label: 'Doanh nghiệp', desc: 'Tra cứu quy định, góp ý chính sách, đăng ký giao dịch và tiếp cận hỗ trợ pháp lý trực tuyến.' },
-    { key: 'co-quan', label: 'Cơ quan, tổ chức', desc: 'Khai thác dữ liệu, văn bản và tài liệu phục vụ công tác chuyển đổi số trong lĩnh vực pháp luật.' },
+const CN = 'https://dx.moj.gov.vn/portal/cam-nang-cds/';
+export const HANDBOOK_SOURCE = 'Cẩm nang Chuyển đổi số của Bộ Thông tin và Truyền thông, đăng tải tại Trang Thông tin Chuyển đổi số – Bộ Tư pháp';
+export const HANDBOOK_CHECKED = '13/12/2026';
+
+export const HANDBOOK_GROUPS = [
+    { key: 'co-ban', label: 'Cẩm nang cơ bản', icon: 'BookOpen', tone: ['#c2410c', '#fbbf24'], desc: 'Khái niệm, sự cần thiết, chủ thể, thời điểm, nội dung, cách thức và chi phí của chuyển đổi số.' },
+    { key: 'nguoi-dan', label: 'Cẩm nang cho người dân', icon: 'Users', tone: ['#1d4ed8', '#0ea5e9'], desc: 'Xã hội số, lợi ích của chuyển đổi số và những điều mỗi người dân cần chuẩn bị.' },
+    { key: 'doanh-nghiep', label: 'Cẩm nang cho doanh nghiệp', icon: 'Briefcase', tone: ['#0f766e', '#2dd4bf'], desc: 'Thay đổi về tư duy kinh doanh, kênh phân phối, khách hàng và quản trị nội bộ.' },
+    { key: 'co-quan', label: 'Cẩm nang cho cơ quan nhà nước', icon: 'Building2', tone: ['#4338ca', '#a78bfa'], desc: 'Chính phủ số, chuyển đổi số trong hoạt động của cơ quan nhà nước và từng ngành, lĩnh vực.' },
+    { key: 'tong-ket', label: 'Tổng kết', icon: 'Flag', tone: ['#0b2a7a', '#3b82f6'], desc: 'Lời tổng kết và lời cảm ơn của cẩm nang.', minor: true },
 ];
 
-const CHECKED = '12/12/2026';
-
-export const GUIDES = [
+export const HANDBOOK = [
+    // ---------- Cẩm nang cơ bản
     {
-        key: 'tra-cuu-van-ban',
-        audiences: ['nguoi-dan', 'doanh-nghiep', 'co-quan'],
-        icon: 'FileSearch',
-        title: 'Tra cứu văn bản quy phạm pháp luật',
-        where: 'Cổng Pháp luật quốc gia',
-        intro: 'Người dùng tra cứu toàn văn và tình trạng hiệu lực của văn bản quy phạm pháp luật mà không cần đăng nhập.',
-        prepare: ['Từ khóa, số hiệu hoặc tên văn bản cần tìm.'],
-        steps: [
-            { t: 'Truy cập mục Văn bản pháp luật', d: 'Trên thanh menu của Cổng, chọn “Văn bản pháp luật”, sau đó mở trang tìm kiếm văn bản.' },
-            { t: 'Nhập từ khóa và lọc kết quả', d: 'Nhập từ khóa; sử dụng “Bộ lọc” theo hình thức văn bản, cơ quan ban hành, lĩnh vực, tình trạng hiệu lực, ngày ban hành, ngày hiệu lực hoặc chọn “Tìm kiếm nâng cao”.' },
-            { t: 'Xem văn bản', d: 'Chọn văn bản trong danh sách kết quả để xem toàn văn, tình trạng hiệu lực và các thông tin liên quan.' },
+        key: 'chuyen-doi-so-la-gi', group: 'co-ban', title: 'Chuyển đổi số là gì?', url: `${CN}chuyen-oi-so-la-gi-tdo44259d9.html`,
+        summary: [
+            'Chuyển đổi số là quá trình thay đổi tổng thể, toàn diện cách sống, cách làm việc và phương thức sản xuất của cá nhân, tổ chức dựa trên công nghệ số.',
+            'Mục này phân biệt chuyển đổi số với tin học hóa, vốn chủ yếu số hóa các quy trình sẵn có; giới thiệu Cách mạng công nghiệp lần thứ tư và các công nghệ số chủ yếu như trí tuệ nhân tạo, Internet vạn vật, dữ liệu lớn, điện toán đám mây, chuỗi khối; đồng thời nêu những khó khăn, thách thức của chuyển đổi số.',
         ],
-        link: { label: 'Tra cứu văn bản', href: '/van-ban/tim-kiem' },
-        source: 'Giao diện Cổng Pháp luật quốc gia',
+        questions: [
+            'Tin học hóa là gì?', 'Quá trình thay đổi tổng thể và toàn diện là gì?', 'Sự khác nhau căn bản giữa chuyển đổi số và tin học hóa là gì?',
+            'Sự khác nhau căn bản giữa chuyển đổi số với khoa học công nghệ và đổi mới sáng tạo là gì?', 'Công nghệ số là gì?', 'Cách mạng công nghiệp lần thứ tư là gì?',
+            'Sự khác biệt căn bản của cuộc Cách mạng công nghiệp lần thứ tư là gì?', 'Trí tuệ nhân tạo là gì?', 'Internet vạn vật là gì?', 'Dữ liệu lớn là gì?',
+            'Điện toán đám mây là gì?', 'Chuỗi khối là gì?', 'Khó khăn và thách thức lớn nhất của chuyển đổi số là gì?', 'Chuyển đổi số có gì không tốt?',
+            'Tại sao nói chuyển đổi số là thay đổi kích thước bàn ăn?',
+        ],
+        stories: [],
     },
     {
-        key: 'hoi-dap-ai',
-        audiences: ['nguoi-dan', 'doanh-nghiep'],
-        icon: 'Bot',
-        title: 'Hỏi đáp pháp luật với AI Pháp luật',
-        where: 'Cổng Pháp luật quốc gia',
-        intro: 'Người dùng đặt câu hỏi bằng ngôn ngữ tự nhiên và nhận câu trả lời kèm căn cứ pháp lý.',
-        prepare: ['Mô tả ngắn gọn tình huống, vấn đề pháp lý cần hỏi.'],
-        steps: [
-            { t: 'Truy cập AI Pháp luật', d: 'Trên thanh menu của Cổng, chọn “AI pháp luật”.' },
-            { t: 'Đặt câu hỏi', d: 'Nhập câu hỏi bằng ngôn ngữ tự nhiên; nêu rõ tình huống, đối tượng, thời điểm để nhận câu trả lời sát thực tế.' },
-            { t: 'Đối chiếu căn cứ pháp lý', d: 'Đọc câu trả lời và căn cứ pháp lý được dẫn; mở toàn văn văn bản để đối chiếu trước khi áp dụng.' },
+        key: 'vi-sao-can', group: 'co-ban', title: 'Chuyển đổi số vì sao lại cần?', url: `${CN}chuyen-oi-so-vi-sao-lai-can-tdo4au5886.html`,
+        summary: [
+            'Mục này lý giải sự cần thiết của chuyển đổi số đối với quốc gia, doanh nghiệp và mỗi cá nhân; phân tích cơ hội của Việt Nam trong chuyển đổi số và nguy cơ tụt hậu nếu chậm chuyển đổi.',
         ],
-        note: 'Câu trả lời của AI có giá trị tham khảo; khi cần ý kiến pháp lý chính thức, người dân liên hệ cơ quan có thẩm quyền hoặc tổ chức hành nghề luật.',
-        link: { label: 'Đặt câu hỏi', href: '/ai-phap-luat' },
-        source: 'Giao diện Cổng Pháp luật quốc gia',
+        questions: [
+            'Chuyển đổi số quốc gia là gì?', 'Vì sao Việt Nam cần chuyển đổi số?', 'Việt Nam có cơ hội chuyển đổi số không?', 'Vì sao chuyển đổi số là cơ hội lớn?',
+            'Vì sao doanh nghiệp cần chuyển đổi số?', 'Vì sao cá nhân cần chuyển đổi số?', 'Tại sao nói chuyển đổi số hay là chết?',
+        ],
+        stories: ['Ví di động gắn với SIM điện thoại', 'Câu chuyện của Kodak', 'Tự tôi, ngày nào cũng học'],
     },
     {
-        key: 'gop-y-du-thao',
-        audiences: ['nguoi-dan', 'doanh-nghiep', 'co-quan'],
-        icon: 'FilePen',
-        title: 'Góp ý dự thảo văn bản quy phạm pháp luật',
-        where: 'Cổng Pháp luật quốc gia',
-        intro: 'Cơ quan, tổ chức, cá nhân tham gia góp ý dự thảo văn bản quy phạm pháp luật đang lấy ý kiến trên Cổng.',
-        prepare: ['Tài khoản đăng nhập Cổng Pháp luật quốc gia.', 'Dự thảo còn trong thời hạn góp ý (xem mục “Hạn góp ý”).'],
-        steps: [
-            { t: 'Tìm dự thảo', d: 'Chọn mục “Dự thảo VBQPPL”; sử dụng “Bộ lọc dự thảo” theo loại văn bản, cơ quan soạn thảo, thời hạn góp ý.' },
-            { t: 'Nghiên cứu dự thảo', d: 'Mở dự thảo để đọc nội dung hoặc chọn “Tải về dự thảo”.' },
-            { t: 'Đăng nhập', d: 'Chọn “Đăng nhập để góp ý” nếu chưa đăng nhập.' },
-            { t: 'Gửi góp ý', d: 'Nhập “Nội dung góp ý”, có thể đính kèm tệp (PDF, Word, Excel, hình ảnh; tối đa 10 MB/tệp, tối đa 5 tệp), sau đó chọn “Gửi góp ý”.' },
-            { t: 'Theo dõi góp ý', d: 'Xem lại các góp ý tại mục “Góp ý đã gửi” của dự thảo.' },
+        key: 'viec-cua-ai', group: 'co-ban', title: 'Chuyển đổi số là việc của ai?', url: `${CN}chuyen-oi-so-la-viec-cua-ai-tdo4bdb73d.html`,
+        summary: [
+            'Mục này làm rõ vai trò của người lãnh đạo, chuyên gia công nghệ số và người tham gia chuyển đổi số; khẳng định chuyển đổi số không phải việc riêng của doanh nghiệp công nghệ số mà là cuộc cách mạng toàn dân; giới thiệu các loại hình doanh nghiệp công nghệ số.',
         ],
-        link: { label: 'Góp ý dự thảo', href: '/du-thao' },
-        source: 'Giao diện Cổng Pháp luật quốc gia',
+        questions: [
+            'Nhà lãnh đạo chuyển đổi số là ai?', 'Chuyên gia công nghệ số là ai?', 'Người tham gia chuyển đổi số là ai?',
+            'Chuyển đổi số có phải là chuyện riêng của các doanh nghiệp công nghệ số?', 'Có những loại hình doanh nghiệp công nghệ số nào?', 'Tại sao nói chuyển đổi số là cuộc cách mạng toàn dân?',
+        ],
+        stories: [],
     },
     {
-        key: 'phan-anh-kien-nghi',
-        audiences: ['nguoi-dan', 'doanh-nghiep', 'co-quan'],
-        icon: 'MessageSquareWarning',
-        title: 'Phản ánh, kiến nghị về văn bản quy phạm pháp luật',
-        where: 'Cổng Pháp luật quốc gia',
-        intro: 'Người dân, doanh nghiệp phản ánh quy định chồng chéo, mâu thuẫn, bất cập hoặc không khả thi để cơ quan có thẩm quyền xem xét, xử lý.',
-        prepare: ['Tài khoản VNeID hoặc tài khoản Cổng Dịch vụ công quốc gia.', 'Tài liệu chứng minh (nếu có).'],
-        steps: [
-            { t: 'Đăng nhập hệ thống', d: 'Xác thực bằng tài khoản VNeID hoặc tài khoản Cổng Dịch vụ công quốc gia.' },
-            { t: 'Điền thông tin', d: 'Nhập nội dung phản ánh, chọn cơ quan tiếp nhận và đính kèm tài liệu.' },
-            { t: 'Gửi và nhận mã', d: 'Gửi phản ánh và nhận mã theo dõi; người gửi lưu lại mã này.' },
-            { t: 'Theo dõi kết quả', d: 'Dùng mã theo dõi để tra cứu hoặc theo dõi tại mục hồ sơ cá nhân.' },
+        key: 'khi-nao', group: 'co-ban', title: 'Chuyển đổi số khi nào?', url: `${CN}chuyen-oi-so-khi-nao-tdo4cw2bca.html`,
+        summary: [
+            'Mục này phân tích thời điểm thực hiện chuyển đổi số, khẳng định chuyển đổi số là xu thế tất yếu và khoảng cách giữa tổ chức chủ động chuyển đổi với tổ chức chậm chuyển đổi ngày càng lớn; minh họa bằng kinh nghiệm chuyển đổi của một số cơ quan báo chí quốc tế.',
         ],
-        link: { label: 'Gửi phản ánh', href: '/phan-anh-kien-nghi' },
-        guide: { label: 'Hướng dẫn chi tiết', href: '/phan-anh-kien-nghi/huong-dan' },
-        source: 'Trang “Hướng dẫn phản ánh, kiến nghị về văn bản quy phạm pháp luật” trên Cổng',
+        questions: ['Chuyển đổi số trước khi khủng khoảng?', 'Hay khủng hoảng rồi mới chuyển đổi?', 'Cách tốt nhất để dự đoán tương lai là gì?'],
+        stories: [],
     },
     {
-        key: 'dang-ky-bpbd',
-        audiences: ['doanh-nghiep', 'co-quan'],
-        icon: 'ShieldCheck',
-        title: 'Đăng ký biện pháp bảo đảm bằng động sản trực tuyến',
-        where: 'Hệ thống đăng ký trực tuyến biện pháp bảo đảm (dktructuyen.moj.gov.vn)',
-        intro: 'Tổ chức, cá nhân đăng ký biện pháp bảo đảm bằng động sản và tra cứu thông tin về biện pháp bảo đảm đã đăng ký trên môi trường điện tử.',
-        prepare: [
-            'Tài khoản đăng ký trực tuyến. Người chưa có tài khoản đề nghị cấp qua chức năng “Đăng ký” hoặc gửi văn bản đề nghị theo Mẫu số 01e.',
+        key: 'nhung-gi', group: 'co-ban', title: 'Chuyển đổi số những gì?', url: `${CN}chuyen-oi-so-nhung-gi-tdo4d7d0fe.html`,
+        summary: [
+            'Mục này định hướng thứ tự ưu tiên nội dung chuyển đổi số: trước hết là các nội dung bắt buộc, ít rủi ro; tiếp đến là nội dung mang lại giá trị cao; sau đó là phát triển dịch vụ mới. Thử nghiệm quy mô nhỏ cần gắn với chiến lược rõ ràng; ứng dụng công nghệ số không chỉ nhằm cắt giảm chi phí.',
         ],
-        steps: [
-            { t: 'Đề nghị cấp tài khoản (nếu chưa có)', d: 'Tại trang chủ hệ thống, chọn “Đăng ký” để đề nghị cấp tài khoản qua Cổng Dịch vụ công quốc gia, hoặc gửi văn bản đề nghị theo Mẫu số 01e.' },
-            { t: 'Đăng nhập', d: 'Chọn “Đăng nhập”, nhập tên đăng nhập và mật khẩu; chọn “Quên mật khẩu?” khi cần lấy lại mật khẩu.' },
-            { t: 'Thực hiện đăng ký', d: 'Kê khai, nộp yêu cầu đăng ký theo hướng dẫn trên hệ thống; thanh toán phí qua chức năng “Thanh toán trực tuyến”.' },
-            { t: 'Tra cứu', d: 'Sử dụng chức năng “Tra cứu thông tin” để tra cứu biện pháp bảo đảm đã đăng ký hoặc “Tra cứu mã hồ sơ” để theo dõi hồ sơ.' },
-        ],
-        note: 'Trường hợp không sử dụng tài khoản trực tuyến, tổ chức, cá nhân có thể nộp phiếu yêu cầu đăng ký trực tiếp tại Trung tâm Đăng ký giao dịch, tài sản. Số hỗ trợ kỹ thuật của hệ thống: 0968.777.019.',
-        link: { label: 'Đăng ký trực tuyến', href: 'https://dktructuyen.moj.gov.vn', external: true },
-        source: `Trang chủ dktructuyen.moj.gov.vn, đối chiếu ngày ${CHECKED}`,
+        questions: ['Trước tiên, tiến hành các thử nghiệm quy mô nhỏ có được không?', 'Trước tiên, ứng dụng công nghệ số để giảm chi phí có được không?', 'Làm nhanh, làm nhiều là tốt?'],
+        stories: [],
     },
     {
-        key: 'du-lieu-mo',
-        audiences: ['co-quan', 'doanh-nghiep', 'nguoi-dan'],
-        icon: 'Database',
-        title: 'Khai thác dữ liệu mở ngành Tư pháp',
-        where: 'Cổng dữ liệu mở ngành Tư pháp (data.moj.gov.vn)',
-        intro: 'Cơ quan, tổ chức, cá nhân tiếp cận các nhóm dữ liệu mở, danh mục dùng chung do Bộ Tư pháp công bố phục vụ nghiên cứu và phát triển sản phẩm, dịch vụ.',
-        prepare: ['Xác định nhóm dữ liệu cần khai thác (hộ tịch, quốc tịch, thi hành án dân sự, trợ giúp pháp lý, phổ biến, giáo dục pháp luật…).'],
-        steps: [
-            { t: 'Truy cập mục Dữ liệu mở', d: 'Chọn “Dữ liệu mở” để xem các bộ dữ liệu đã công bố.' },
-            { t: 'Tra cứu danh mục', d: 'Chọn “Danh mục” để xem “Dữ liệu giao dịch” và “Danh mục dùng chung” (ví dụ: danh mục loại việc hộ tịch, loại đăng ký khai sinh).' },
-            { t: 'Đề nghị cung cấp dữ liệu', d: 'Trường hợp cần dữ liệu chưa công bố, sử dụng chức năng “Yêu cầu cung cấp dữ liệu”.' },
+        key: 'nhu-the-nao', group: 'co-ban', title: 'Chuyển đổi số như thế nào?', url: `${CN}chuyen-oi-so-nhu-the-nao-tdo4dh5e5b.html`,
+        summary: [
+            'Mục này đề xuất lộ trình chung gồm ba bước: nâng cao nhận thức; xây dựng chiến lược, kế hoạch hành động; phát triển công nghệ và năng lực. Chiến lược chuyển đổi số nên có thời hạn từ 3 đến 5 năm, do người đứng đầu trực tiếp chỉ đạo; ưu tiên sử dụng nền tảng số dùng chung thay cho xây dựng các hệ thống riêng lẻ.',
         ],
-        guide: { label: 'Hướng dẫn sử dụng của Cổng dữ liệu', href: 'https://data.moj.gov.vn/huong-dan-su-dung', external: true },
-        link: { label: 'Truy cập Cổng dữ liệu', href: 'https://data.moj.gov.vn', external: true },
-        source: `Trang chủ và trang hướng dẫn sử dụng data.moj.gov.vn, đối chiếu ngày ${CHECKED}`,
+        questions: [
+            'Có một lộ trình chung để tham khảo hay không?', 'Xây dựng chiến lược chuyển đổi số như thế nào?', 'Thuê tư vấn chuyển đổi số như thế nào?', 'Nền tảng số là gì?',
+            'Sử dụng nền tảng để chuyển đổi số như thế nào?', 'Hiểu về Make in Viet Nam như thế nào?', 'Hình thành văn hóa trong kỷ nguyên số như thế nào?',
+            'Làm thế nào để địa phương khởi động chuyển đổi số một cách dễ dàng?',
+        ],
+        stories: [],
     },
     {
-        key: 'tro-giup-phap-ly',
-        audiences: ['nguoi-dan'],
-        icon: 'HeartHandshake',
-        title: 'Tìm tổ chức, người thực hiện trợ giúp pháp lý',
-        where: 'Chuyên trang Trợ giúp pháp lý',
-        intro: 'Người thuộc diện được trợ giúp pháp lý tra cứu tổ chức, người thực hiện trợ giúp pháp lý qua danh bạ điện tử để được hỗ trợ kịp thời.',
-        prepare: [],
-        steps: [
-            { t: 'Truy cập chuyên trang Trợ giúp pháp lý', d: 'Mở chuyên trang Trợ giúp pháp lý trên Cổng Pháp luật quốc gia.' },
-            { t: 'Tra cứu danh bạ', d: 'Sử dụng danh bạ điện tử để tìm tổ chức, người thực hiện trợ giúp pháp lý tại địa phương.' },
+        key: 'ton-bao-nhieu-tien', group: 'co-ban', title: 'Chuyển đổi số tốn bao nhiêu tiền?', url: `${CN}chuyen-oi-so-ton-bao-nhieu-tien-tdo4dv33df.html`,
+        summary: [
+            'Mục này xác định chi cho chuyển đổi số là khoản đầu tư, cần được đánh giá theo giá trị tạo ra.',
+            'Đối với cơ quan nhà nước cấp bộ, cấp tỉnh, cẩm nang gợi ý mức chi cho chuyển đổi số khoảng 1% tổng chi ngân sách hằng năm, trong đó ít nhất 10% dành cho bảo đảm an toàn, an ninh mạng.',
         ],
-        link: { label: 'Mở chuyên trang', href: '/tro-giup-phap-ly' },
-        source: 'Chuyên trang Trợ giúp pháp lý trên Cổng',
+        questions: ['Chuyển đổi số giúp tạo ra thêm bao nhiêu doanh thu?', 'Chi cho chuyển đổi số thế nào cho phù hợp?', 'Có cách nào để biết chi cho chuyển đổi số có hiệu quả hay không?'],
+        stories: ['Bảo trì tiên đoán trong ngành Điện lực', 'Chăm sóc khách hàng', 'Du lịch và lưu trú'],
+    },
+    // ---------- Cẩm nang cho người dân
+    {
+        key: 'xa-hoi-so', group: 'nguoi-dan', title: 'Chuyển đổi số trong xã hội là gì?', url: `${CN}chuyen-oi-so-trong-xa-hoi-la-gi-tdo4ev4313.html`,
+        summary: [
+            'Mục này giải thích xã hội số theo nghĩa rộng và nghĩa hẹp, gắn với công dân số và văn hóa số; nêu các giai đoạn phát triển hướng tới chuyển đổi số lấy người dân làm trung tâm; làm rõ các khái niệm danh tính số, hạ tầng số.',
+        ],
+        questions: ['Thế nào là chuyển đổi số lấy người dân là trung tâm?', 'Công dân số là ai?', 'Văn hóa số là gì?', 'Danh tính số là gì?', 'Hạ tầng số là gì?'],
+        stories: ['Tham quan bảo tàng bằng công nghệ số'],
     },
     {
-        key: 'ho-tro-phap-ly-dn',
-        audiences: ['doanh-nghiep'],
-        icon: 'Briefcase',
-        title: 'Tiếp cận hỗ trợ pháp lý cho doanh nghiệp',
-        where: 'Chuyên trang Hỗ trợ pháp lý cho doanh nghiệp',
-        intro: 'Doanh nghiệp tiếp cận thông tin pháp luật, tài liệu, biểu mẫu và chính sách hỗ trợ pháp lý trên môi trường số.',
-        prepare: [],
-        steps: [
-            { t: 'Theo dõi chính sách', d: 'Xem chuyên mục “Chính sách hỗ trợ doanh nghiệp số” trên chuyên trang này để cập nhật chính sách mới.' },
-            { t: 'Khai thác chuyên trang', d: 'Mở chuyên trang Hỗ trợ pháp lý cho doanh nghiệp để tra cứu thông tin pháp luật, tài liệu, biểu mẫu.' },
+        key: 'loi-ich-nguoi-dan', group: 'nguoi-dan', title: 'Chuyển đổi số đem lại lợi ích gì cho người dân?', url: `${CN}chuyen-oi-so-em-lai-loi-ich-gi-cho-nguoi-dan-tdo4f4b46f.html`,
+        summary: [
+            'Mục này nêu lợi ích của chính phủ số, kinh tế số và xã hội số đối với người dân: tiếp cận dịch vụ, đào tạo và tri thức bình đẳng hơn, góp phần thu hẹp khoảng cách số; minh họa bằng các ví dụ về dịch vụ hành chính, thương mại điện tử, y tế, giáo dục trực tuyến và bảo đảm an ninh, trật tự.',
         ],
-        link: { label: 'Mở chuyên trang', href: '/ho-tro-phap-ly-doanh-nghiep' },
-        source: 'Chuyên trang Hỗ trợ pháp lý cho doanh nghiệp trên Cổng',
+        questions: ['Chính phủ số đem lại lợi ích gì cho người dân?', 'Kinh tế số đem lại lợi ích gì cho người dân?', 'Xã hội số đem lại lợi ích gì cho người dân?'],
+        stories: ['An ninh và trật tự an toàn xã hội', 'Người dân lên sàn giao dịch', 'Y tế và giáo dục'],
     },
     {
-        key: 'dong-gop-sang-kien',
-        audiences: ['nguoi-dan', 'doanh-nghiep', 'co-quan'],
-        icon: 'Lightbulb',
-        title: 'Đóng góp sáng kiến về chuyển đổi số',
-        where: 'Chuyên trang Chuyển đổi số',
-        intro: 'Người dân, doanh nghiệp, cơ quan, tổ chức gửi sáng kiến, giải pháp góp phần thúc đẩy chuyển đổi số trong xây dựng và thi hành pháp luật.',
-        prepare: ['Tài khoản VNeID để xác thực người gửi.'],
-        steps: [
-            { t: 'Mở khối Đóng góp sáng kiến', d: 'Trên trang chính của chuyên trang, chọn khối “Đóng góp sáng kiến trong công tác chuyển đổi số”.' },
-            { t: 'Đăng nhập VNeID', d: 'Thông tin người gửi được lấy theo tài khoản định danh điện tử.' },
-            { t: 'Hoàn thiện phiếu', d: 'Chọn lĩnh vực; nhập tên sáng kiến, nội dung sáng kiến, giải pháp đề xuất, thực trạng, vấn đề đặt ra, hiệu quả dự kiến; đính kèm tài liệu (nếu có), sau đó gửi.' },
+        key: 'thay-doi-moi-thu', group: 'nguoi-dan', title: 'Chuyển đổi số đã thay đổi mọi thứ như thế nào?', url: `${CN}chuyen-oi-so-a-thay-oi-moi-thu-nhu-the-nao-tdo4fk9ae9.html`,
+        summary: [
+            'Mục này mô tả việc con người đồng thời sống trong thế giới thực và thế giới số, qua đó làm thay đổi lối sống, giao tiếp xã hội, y tế, giáo dục và việc làm; phân tích tác động của chuyển đổi số đối với việc làm và vai trò của đào tạo lại.',
         ],
-        link: { label: 'Gửi sáng kiến', href: '#dong-gop-sang-kien', section: true },
-        source: 'Giao diện chuyên trang Chuyển đổi số',
+        questions: [
+            'Lối sống đã thay đổi như thế nào?', 'Giao tiếp xã hội đã thay đổi như thế nào?', 'Y tế đã thay đổi như thế nào?', 'Giáo dục đã thay đổi như thế nào?',
+            'Việc làm đã thay đổi như thế nào?', 'Chuyển đổi số có gây ra thất nghiệp không?',
+        ],
+        stories: ['Cắt tóc công nghệ', 'Phần mềm quản lý dữ liệu lấy mẫu xét nghiệm'],
     },
-];
-
-// Lưu ý an toàn khi sử dụng dịch vụ số (khuyến nghị chung)
-export const SAFETY_TIPS = [
-    'Chỉ truy cập dịch vụ qua địa chỉ chính thức của cơ quan nhà nước (tên miền .gov.vn) hoặc từ liên kết trên Cổng Pháp luật quốc gia.',
-    'Không cung cấp mật khẩu, mã xác thực (OTP) cho bất kỳ ai, kể cả người tự xưng là cán bộ cơ quan nhà nước.',
-    'Kiểm tra kỹ thông tin trước khi gửi; lưu lại mã hồ sơ, mã theo dõi để tra cứu kết quả.',
-    'Đăng xuất sau khi sử dụng trên máy tính, thiết bị dùng chung.',
+    {
+        key: 'an-toan-moi-truong-so', group: 'nguoi-dan', title: 'Làm sao để an toàn trong môi trường số?', url: `${CN}lam-sao-e-an-toan-trong-moi-truong-so-tdo4fueadb.html`,
+        summary: [], questions: [], stories: [],
+        pending: 'Tại thời điểm đối chiếu, trang nguồn của mục này hiển thị trùng nội dung mục “Chuyển đổi số đã thay đổi mọi thứ như thế nào?”. Nội dung tóm lược sẽ được bổ sung khi nguồn cập nhật.',
+    },
+    {
+        key: 'nguoi-dan-chuan-bi', group: 'nguoi-dan', title: 'Mỗi người dân cần chuẩn bị cho mình những gì?', url: `${CN}moi-nguoi-dan-can-chuan-bi-cho-minh-nhung-gi-tdo4g39535.html`,
+        summary: [
+            'Mục này khuyến khích mỗi người dân chủ động tự học thường xuyên, đối chiếu thông tin với nguồn tin cậy và chia sẻ kiến thức, kỹ năng số cho người xung quanh, trong đó người trẻ hỗ trợ người cao tuổi; qua đó góp phần xây dựng môi trường số an toàn.',
+        ],
+        questions: [], stories: [],
+    },
+    // ---------- Cẩm nang cho doanh nghiệp
+    {
+        key: 'doanh-nghiep-la-gi', group: 'doanh-nghiep', title: 'Chuyển đổi số doanh nghiệp là gì?', url: `${CN}chuyen-oi-so-doanh-nghiep-la-gi-tdo4gpf234.html`,
+        summary: [
+            'Mục này phân tích tác động của chuyển đổi số đối với doanh nghiệp, coi chuyển đổi số là việc suy nghĩ lại về định hướng kinh doanh, chuỗi giá trị, cách kết nối khách hàng và cơ cấu tổ chức; phân biệt việc triển khai hệ thống quản trị nguồn lực doanh nghiệp (ERP) với chuyển đổi số; định hướng chuyển đổi số cho doanh nghiệp nhỏ và vừa và giới thiệu khái niệm kinh tế số.',
+        ],
+        questions: ['Sáng tạo phá hủy là gì?', 'Triển khai ERP đã phải là chuyển đổi số chưa?', 'Doanh nghiệp nhỏ và vừa chuyển đổi số theo hướng nào?', 'Kinh tế số là gì?'],
+        stories: ['Chuyển đổi số doanh nghiệp nhỏ và vừa', 'Nền tảng quản trị doanh nghiệp tổng thể', 'Ứng dụng gọi xe thuần Việt'],
+    },
+    {
+        key: 'tu-duy-kinh-doanh', group: 'doanh-nghiep', title: 'Tư duy kinh doanh đã thay đổi như thế nào?', url: `${CN}tu-duy-kinh-doanh-a-thay-oi-nhu-the-nao-tdo4gy1e71.html`,
+        summary: [
+            'Mục này chỉ ra ranh giới giữa các ngành kinh doanh đang bị xóa mờ nhờ công nghệ số và dữ liệu; khẳng định hoạt động kinh doanh cần lấy khách hàng làm trung tâm, giá rẻ không còn là lợi thế cạnh tranh và mô hình kinh doanh phải thay đổi theo hành vi của khách hàng.',
+        ],
+        questions: [
+            'Ranh giới kinh doanh đã bị xóa mờ như thế nào?', 'Kinh doanh xoay quanh khách hàng nghĩa là như thế nào?', 'Tại sao giá rẻ không còn là lợi thế cạnh tranh?',
+            'Mô hình kinh doanh là gì và tại sao phải thay đổi?',
+        ],
+        stories: ['Kinh doanh xoay quanh khách hàng', 'Sô-cô-la Marou và trải nghiệm về một thứ quà tặng mới', 'Tối ưu hóa công tác kho vận', 'Bán trải nghiệm thay vì bán sản phẩm', 'Chuyển đổi số doanh nghiệp truyền thống'],
+    },
+    {
+        key: 'kenh-phan-phoi', group: 'doanh-nghiep', title: 'Kênh phân phối đã thay đổi như thế nào?', url: `${CN}kenh-phan-phoi-a-thay-oi-nhu-the-nao-tdo4h4df97.html`,
+        summary: [
+            'Mục này hướng dẫn doanh nghiệp sử dụng kênh trực tuyến để bổ sung sản phẩm khác biệt, khách hàng mới và cách mua hàng mới; vận hành kênh trực tuyến và kênh truyền thống theo hướng bổ trợ, hài hòa.',
+        ],
+        questions: [
+            'Sử dụng kênh trực tuyến bổ sung sản phẩm khác biệt như thế nào?', 'Sử dụng kênh trực tuyến bổ sung khách hàng mới như thế nào?',
+            'Sử dụng kênh trực tuyến bổ sung cách mua hàng mới như thế nào?', 'Hài hòa các kênh phân phối như thế nào?',
+        ],
+        stories: ['Chính sách đa kênh'],
+    },
+    {
+        key: 'khach-hang', group: 'doanh-nghiep', title: 'Khách hàng đã thay đổi như thế nào?', url: `${CN}kenh-phan-phoi-a-thay-oi-nhu-the-nao-tdo4hq27e1.html`,
+        summary: [
+            'Mục này phân tích các thời điểm quan trọng trong hành trình của khách hàng – tìm kiếm, mua hàng, sử dụng, giới thiệu và đánh giá – cùng tác động của công nghệ số tới từng thời điểm; khuyến nghị doanh nghiệp tiếp thị theo nhu cầu riêng của từng khách hàng dựa trên dữ liệu số.',
+        ],
+        questions: ['Làm thế nào để giành được khách hàng?', 'Làm sao để tiếp thị mang lại giá trị?'],
+        stories: [],
+    },
+    {
+        key: 'quan-tri-noi-bo', group: 'doanh-nghiep', title: 'Quản trị nội bộ đã thay đổi như thế nào?', url: `${CN}quan-tri-noi-bo-a-thay-oi-nhu-the-nao-tdo4ijb62c.html`,
+        summary: [
+            'Mục này đề cập vai trò của người lãnh đạo trong việc vạch ra tầm nhìn mới và vượt qua giai đoạn chuyển đổi; xác định thời gian chuyển đổi phù hợp với khách hàng, đối thủ và năng lực nội bộ; khuyến nghị chuyển đổi số trên phạm vi toàn tổ chức và coi dữ liệu là tài sản quan trọng nhất.',
+        ],
+        questions: [
+            'Vạch ra tầm nhìn mới và lựa chọn hướng đi cho tương lai như thế nào?', 'Vượt qua các chấn động của sự chuyển đổi như thế nào?', 'Giai đoạn chuyển đổi sẽ kéo dài bao lâu?',
+            'Tổ chức bộ máy như thế nào?', 'Tư duy lại về dữ liệu như thế nào?',
+        ],
+        stories: ['Tầm nhìn thay đổi tương lai', 'Cách thứ hai là “đốt cháy con thuyền” để không còn đường lui', 'Dùng xuồng cao tốc để chuyển hướng con tàu lớn'],
+    },
+    // ---------- Cẩm nang cho cơ quan nhà nước
+    {
+        key: 'co-quan-nha-nuoc-la-gi', group: 'co-quan', title: 'Chuyển đổi số cơ quan nhà nước là gì?', url: `${CN}chuyen-oi-so-co-quan-nha-nuoc-la-gi-tdo4j5c6c1.html`,
+        summary: [
+            'Mục này làm rõ các khái niệm chính phủ điện tử, chính phủ số, chính quyền số và mối quan hệ với đô thị thông minh; phân tích lý do phát triển chính phủ số; nêu các thách thức lớn (cam kết của người đứng đầu, kỹ năng số của người dân, môi trường pháp lý) và các rủi ro về chủ quyền dữ liệu, an toàn, an ninh mạng, bảo vệ dữ liệu cá nhân.',
+        ],
+        questions: [
+            'Chính phủ điện tử là gì?', 'Chính phủ số là gì?', 'Điểm khác nhau giữa chính phủ điện tử và chính phủ số là gì?', 'Chính quyền số là gì?',
+            'Mối quan hệ giữa đô thị thông minh và chính quyền số?', 'Tại sao phải phát triển chính phủ số?', 'Tại sao cần phân biệt khái niệm chính phủ điện tử và chính phủ số?',
+            'Quốc gia nào thành công trong phát triển chính phủ số?', 'Thách thức lớn nhất trong phát triển chính phủ số là gì?', 'Rủi ro gặp phải khi phát triển chính phủ số là gì?',
+            'Chính phủ số phục vụ những ai?',
+        ],
+        stories: ['Chính phủ số và chính quyền số', 'Tỉnh Bến Tre'],
+    },
+    {
+        key: 'hoat-dong-co-quan', group: 'co-quan', title: 'Chuyển đổi số trong hoạt động của cơ quan nhà nước như thế nào?', url: `${CN}chuyen-oi-so-trong-hoat-ong-cua-co-quan-nha-nuoc-nhu-the-nao-tdo4jf793d.html`,
+        summary: [
+            'Mục này hướng dẫn cơ quan nhà nước xây dựng kiến trúc, triển khai hạ tầng điện toán đám mây dùng chung, sử dụng nền tảng thay cho các hệ thống thông tin riêng lẻ, chia sẻ dữ liệu qua nền tảng tích hợp, cung cấp dịch vụ công trực tuyến; thiết lập tổ chức bộ máy và quản lý rủi ro khi phát triển chính phủ số.',
+        ],
+        questions: [
+            'Kiến trúc là gì, khung kiến trúc là gì?', 'Triển khai hạ tầng như thế nào?', 'Sử dụng các nền tảng như thế nào?', 'Chia sẻ dữ liệu như thế nào?',
+            'Cung cấp dịch vụ như thế nào?', 'Thiết lập tổ chức, bộ máy phát triển chính phủ số như thế nào?', 'Làm thế nào để quản lý rủi ro khi phát triển chính phủ số?',
+            'Tại sao phải làm nhanh?', 'Giải pháp đột phá là gì?',
+        ],
+        stories: [],
+    },
+    {
+        key: 'nganh-linh-vuc', group: 'co-quan', title: 'Chuyển đổi số trong từng ngành, lĩnh vực như thế nào?', url: `${CN}chuyen-oi-so-trong-tung-nganh-linh-vuc-nhu-the-nao-tdo4jq30ab.html`,
+        summary: [
+            'Mục này định hướng chuyển đổi số trong các ngành, lĩnh vực ưu tiên: y tế, giáo dục, tài chính – ngân hàng, nông nghiệp, giao thông vận tải và kho vận, năng lượng, tài nguyên và môi trường, sản xuất công nghiệp; khuyến khích kết nối liên ngành để tạo trải nghiệm dịch vụ mới.',
+        ],
+        questions: [
+            'Chuyển đổi số trong lĩnh vực y tế như thế nào?', 'Chuyển đổi số trong lĩnh vực giáo dục như thế nào?', 'Chuyển đổi số trong lĩnh vực tài chính - ngân hàng như thế nào?',
+            'Chuyển đổi số trong lĩnh vực nông nghiệp như thế nào?', 'Chuyển đổi số trong lĩnh vực giao thông vận tải và kho vận như thế nào?', 'Chuyển đổi số trong lĩnh vực năng lượng như thế nào?',
+            'Chuyển đổi số trong lĩnh vực tài nguyên và môi trường như thế nào?', 'Chuyển đổi số trong lĩnh vực sản xuất công nghiệp như thế nào?',
+        ],
+        stories: [],
+    },
+    {
+        key: 'ky-nang-so', group: 'co-quan', title: 'Đào tạo kỹ năng số như thế nào?', url: `${CN}ao-tao-ky-nang-so-nhu-the-nao-tdo4jw4c6d.html`,
+        summary: [
+            'Mục này nêu yêu cầu đào tạo kỹ năng số cho lãnh đạo, công chức và người dân phù hợp với vai trò của từng đối tượng; các nguồn nhân lực phát triển chính phủ số; giới thiệu trợ lý ảo phục vụ công chức và nền tảng làm việc, cộng tác trên môi trường số thế hệ mới.',
+        ],
+        questions: [
+            'Tại sao cần đào tạo kỹ năng số?', 'Tìm kiếm nhân lực phát triển chính phủ số ở đâu?', 'Trợ lý ảo phục vụ công chức là gì?',
+            'Nền tảng làm việc, cộng tác trên môi trường số thế hệ mới là gì?',
+        ],
+        stories: ['Nhu cầu trợ lý ảo'],
+    },
+    {
+        key: 'sau-chinh-phu-so', group: 'co-quan', title: 'Sau chính phủ số là gì?', url: `${CN}sau-chinh-phu-so-la-gi-tdo4kdfd6d.html`,
+        summary: [
+            'Mục này mô tả ba cấp độ phát triển của chính phủ: chính phủ điện tử, chính phủ số và chính phủ thông minh; các cấp độ này không nhất thiết diễn ra tuần tự.',
+        ],
+        questions: [], stories: [],
+    },
+    // ---------- Tổng kết
+    {
+        key: 'loi-tong-ket', group: 'tong-ket', title: 'Lời tổng kết', url: `${CN}loi-tong-ket-tdo4kqb3ab.html`,
+        summary: [
+            'Phần tổng kết nhấn mạnh chuyển đổi số trước hết là sự thay đổi về tư duy; nêu căn cứ chính sách là Nghị quyết số 52-NQ/TW ngày 27/9/2019 của Bộ Chính trị và Quyết định số 749/QĐ-TTg ngày 03/6/2020 của Thủ tướng Chính phủ; xác định cẩm nang là tài liệu mở, được tiếp tục cập nhật.',
+        ],
+        questions: [], stories: [],
+    },
+    {
+        key: 'loi-cam-on', group: 'tong-ket', title: 'Lời cảm ơn', url: `${CN}loi-cam-on-tdo4kxb907.html`,
+        summary: [
+            'Lời cảm ơn của Bộ Thông tin và Truyền thông gửi tới các cơ quan, tổ chức, hiệp hội, doanh nghiệp và chuyên gia đã đóng góp ý kiến xây dựng cẩm nang.',
+        ],
+        questions: [], stories: [],
+    },
 ];
 
 /* ===================== Tài liệu, hướng dẫn ===================== */
+
+const CHECKED = '12/12/2026';
 
 export const RESOURCE_KINDS = [
     { key: 'boi-duong', label: 'Tài liệu bồi dưỡng', icon: 'GraduationCap', tone: ['#0f766e', '#2dd4bf'] },

@@ -110,7 +110,7 @@ export default function ChuyenDoiSoSystemsPage({ mode = 'dark' }) {
                                                     <Cover item={s} className="cds-sys-cover w-full h-full transition-transform duration-500" />
                                                 </span>
                                                 <span className="flex flex-col min-w-0 gap-2 sm:py-1">
-                                                    <span className="text-[12px] font-semibold uppercase tracking-[0.1em]" style={{ color: C.gold }}>{cat?.label}</span>
+                                                    <span className="text-[12px] font-semibold uppercase tracking-[0.05em]" style={{ color: C.gold }}>{cat?.label}</span>
                                                     <span className="cds-sys-title text-[18px] md:text-[19px] font-semibold leading-snug transition-colors" style={{ color: C.text }}>{s.name}</span>
                                                     <span className="text-[14.5px] leading-relaxed line-clamp-2" style={{ color: C.meta }}>{s.summary}</span>
                                                     <span className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 text-[13px]" style={{ color: C.meta }}>

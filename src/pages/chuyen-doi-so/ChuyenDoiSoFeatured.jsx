@@ -104,10 +104,10 @@ export const FeaturedSystems = () => {
         <section id="he-thong-tieu-bieu" className="pt-14 scroll-mt-4" aria-labelledby="cds-fs-title">
             <style>{FEATURED_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-fs-title" className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight">
+                <h2 id="cds-fs-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
                     <Link to={`${base}/he-thong`} className="group inline" style={titleGradient}>
                         Hệ thống tiêu biểu
-                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
                 <div className="flex items-center gap-2 shrink-0">
@@ -243,7 +243,7 @@ export const FeaturedSystems = () => {
                         <span className="flex flex-wrap items-center gap-2">
                             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <img src="/logo.png" alt="" className="w-6 h-6" />
-                                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/95">Bộ Tư pháp</span>
+                                <span className="text-[11px] font-semibold uppercase tracking-wide text-white/95">Bộ Tư pháp</span>
                             </span>
                             <span className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white/95" style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.28)' }}>{cat?.label}</span>
                         </span>

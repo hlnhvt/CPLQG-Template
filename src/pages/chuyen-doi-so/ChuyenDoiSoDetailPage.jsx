@@ -218,7 +218,7 @@ const AwardBlock = ({ award, refIndex }) => (
                 </figcaption>
             </figure>
             <div className="p-5 md:p-7 md:pl-3 flex flex-col">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: '#f7a81b' }}>{award.program}</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.07em]" style={{ color: '#f7a81b' }}>{award.program}</p>
                 <h3 className="text-[24px] md:text-[28px] font-semibold leading-tight mt-2" style={goldText}>{award.title}</h3>
                 <dl className="mt-5 space-y-2.5 text-[14px]">
                     {[['Ngày trao giải', award.date], ['Đơn vị tổ chức', award.organizer], ['Đơn vị nhận giải', award.recipient], ['Sản phẩm được vinh danh', award.product]].map(([k, v]) => (
@@ -392,7 +392,7 @@ export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
                 {/* ================= ĐẦU TRANG ================= */}
                 <section className="grid grid-cols-1 md:grid-cols-[1fr_1fr] items-center gap-8 md:gap-12 py-10 md:py-12">
                     <div className="cds-in">
-                        <p className="text-[13px] font-semibold uppercase tracking-[0.12em] mb-3" style={{ color: '#f7a81b' }}>{cat.label}</p>
+                        <p className="text-[13px] font-semibold uppercase tracking-[0.06em] mb-3" style={{ color: '#f7a81b' }}>{cat.label}</p>
                         <h1 className="text-[30px] md:text-[38px] font-semibold leading-[1.2]" style={{ ...titleGradient, textWrap: 'balance' }}>{item.name}</h1>
                         {item.awards?.length > 0 && (
                             <a href="#giai-thuong" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium border-b border-dashed pb-0.5 opacity-90 hover:opacity-100 transition-opacity" style={{ color: 'var(--cds-gold)', borderColor: 'var(--cds-chip-border)' }}>
@@ -415,7 +415,7 @@ export default function ChuyenDoiSoDetailPage({ mode = 'dark' }) {
                         const Icon = f.icon;
                         return (
                             <div key={f.k} className={`p-5 border-white/[0.06] border-b sm:border-r ${f.wide ? 'col-span-full border-r-0' : ''}`}>
-                                <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider mb-2" style={{ color: C.metaSoft }}>
+                                <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide mb-2" style={{ color: C.metaSoft }}>
                                     <Icon size={13} /> {f.k}
                                 </p>
                                 {f.units ? (

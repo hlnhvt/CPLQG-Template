@@ -1,24 +1,18 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-    ArrowRight, ArrowUpRight, BookOpen, BookOpenCheck, Bot, Briefcase, Building2, ChevronDown, ChevronRight, Database, FilePen, FileSearch,
-    GraduationCap, HeartHandshake, Info, Lightbulb, ListChecks, MessageSquareWarning, MonitorPlay, Search, ShieldAlert,
-    ShieldCheck, Users, Wrench, X,
+    ArrowRight, ArrowUpRight, BookOpen, BookOpenCheck, Briefcase, Building2, ChevronLeft, ChevronRight, Flag, GraduationCap, HelpCircle,
+    Info, MonitorPlay, Quote, Search, Users, Wrench, X,
 } from 'lucide-react';
 import {
-    GUIDES, GUIDE_AUDIENCES, RESOURCES, RESOURCE_AUDIENCES, RESOURCE_KINDS, RESOURCE_SOURCE_NOTE, SAFETY_TIPS,
+    HANDBOOK, HANDBOOK_CHECKED, HANDBOOK_GROUPS, HANDBOOK_SOURCE, RESOURCES, RESOURCE_AUDIENCES, RESOURCE_KINDS, RESOURCE_SOURCE_NOTE,
 } from '../../data/chuyenDoiSoGuides';
 import {
     C, CdsTheme, ChuyenDoiSoStyles, FONT, Reveal, themeVars, titleGradient, useCds, useSectionFont,
 } from './ChuyenDoiSoShared';
 import PageBanner from './ChuyenDoiSoPageBanner';
 
-const ICONS = {
-    FileSearch, Bot, FilePen, MessageSquareWarning, ShieldCheck, Database, HeartHandshake, Briefcase, Lightbulb,
-    GraduationCap, Wrench, BookOpen, MonitorPlay,
-};
-const AUDIENCE_ICON = { 'nguoi-dan': Users, 'doanh-nghiep': Briefcase, 'co-quan': Building2 };
-const AUDIENCE_TONE = { 'nguoi-dan': ['#1d4ed8', '#0ea5e9'], 'doanh-nghiep': ['#0f766e', '#2dd4bf'], 'co-quan': ['#4338ca', '#a78bfa'] };
+const ICONS = { BookOpen, Users, Briefcase, Building2, Flag, GraduationCap, Wrench, MonitorPlay };
 const DIVIDER = { borderColor: 'var(--cds-badge-bg)' };
 const GOLD = { background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440' };
 const CHIP_ON = { ...GOLD, borderColor: 'transparent', boxShadow: '0 8px 20px -10px rgba(255,194,25,0.7)' };
@@ -38,14 +32,6 @@ const GUIDE_CSS = `
     .cds-light .cds-drum-img.cds-guide-drum { opacity: .12 !important; }
 `;
 
-// Liên kết: nội bộ dùng Link, bên ngoài mở tab mới, khối trên trang chính dẫn về trang chính kèm neo
-const SmartLink = ({ link, className, style, children }) => {
-    const { base } = useCds();
-    if (link.external) return <a href={link.href} target="_blank" rel="noreferrer" className={className} style={style}>{children}</a>;
-    const to = link.section ? `${base}${link.href}` : link.href;
-    return <Link to={to} className={className} style={style}>{children}</Link>;
-};
-
 const Shell = ({ mode, base, banner, children }) => (
     <CdsTheme.Provider value={{ mode, base }}>
         <div className={`cds-${mode} relative min-h-screen overflow-hidden`} style={{ ...themeVars(mode), background: C.bg, fontFamily: FONT }}>
@@ -56,77 +42,6 @@ const Shell = ({ mode, base, banner, children }) => (
         </div>
     </CdsTheme.Provider>
 );
-
-/* ===================== Cẩm nang: thẻ hướng dẫn ===================== */
-
-const GuideCard = ({ g, open, onToggle, tone }) => {
-    const Icon = ICONS[g.icon] || BookOpen;
-    const id = `guide-${g.key}`;
-    return (
-        <article id={g.key} className="cds-keep rounded-2xl border overflow-hidden scroll-mt-24" style={{ borderColor: open ? 'rgba(255,214,107,0.45)' : 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-            <h3>
-                <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={id} className="w-full flex items-center gap-4 px-5 sm:px-6 py-5 text-left">
-                    <span className="w-12 h-12 rounded-xl shrink-0 flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${tone[0]}, ${tone[1]})` }}>
-                        <Icon size={22} />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                        <span className="block text-[17px] sm:text-[18px] font-semibold leading-snug" style={{ color: C.text }}>{g.title}</span>
-                        <span className="block mt-1 text-[13px]" style={{ color: C.meta }}>Thực hiện tại: {g.where}</span>
-                    </span>
-                    <ChevronDown size={20} className={`shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} style={{ color: C.gold }} />
-                </button>
-            </h3>
-            {open && (
-                <div id={id} className="px-5 sm:px-6 pb-6 border-t" style={DIVIDER}>
-                    <p className="pt-5 text-[15px] leading-relaxed" style={{ color: C.text }}>{g.intro}</p>
-                    <div className={`mt-5 grid gap-6 ${g.prepare.length ? 'md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]' : ''}`}>
-                        {g.prepare.length > 0 && (
-                            <div className="rounded-xl border p-4 h-fit" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-panel)' }}>
-                                <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}><ListChecks size={15} /> Chuẩn bị</p>
-                                <ul className="mt-3 space-y-2">
-                                    {g.prepare.map((p) => (
-                                        <li key={p} className="flex gap-2 text-[14px] leading-relaxed" style={{ color: C.text }}>
-                                            <span className="mt-[9px] w-1.5 h-1.5 rounded-full shrink-0" style={{ background: C.gold }} />{p}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                        <ol className="relative">
-                            {g.steps.map((s, i) => (
-                                <li key={s.t} className="relative flex gap-4 pb-5 last:pb-0">
-                                    {i < g.steps.length - 1 && <span className="absolute left-[15px] top-9 bottom-0 w-px" style={{ background: 'var(--cds-chip-border)' }} aria-hidden="true" />}
-                                    <span className="relative w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[14px] font-bold" style={GOLD}>{i + 1}</span>
-                                    <span className="min-w-0 pt-1">
-                                        <span className="block text-[15.5px] font-semibold" style={{ color: C.text }}>{s.t}</span>
-                                        <span className="block mt-1 text-[14.5px] leading-relaxed" style={{ color: C.meta }}>{s.d}</span>
-                                    </span>
-                                </li>
-                            ))}
-                        </ol>
-                    </div>
-                    {g.note && (
-                        <p className="mt-5 flex gap-2.5 rounded-xl border px-4 py-3 text-[14px] leading-relaxed" style={{ borderColor: 'rgba(255,214,107,0.35)', background: 'rgba(255,194,25,0.07)', color: C.text }}>
-                            <Info size={17} className="shrink-0 mt-0.5" style={{ color: C.gold }} />{g.note}
-                        </p>
-                    )}
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
-                        <SmartLink link={g.link} className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-transform hover:-translate-y-0.5" style={GOLD}>
-                            {g.link.label}
-                            {g.link.external ? <ArrowUpRight size={15} /> : <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />}
-                        </SmartLink>
-                        {g.guide && (
-                            <SmartLink link={g.guide} className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[14px] font-semibold border" style={CHIP_OFF}>
-                                {g.guide.label} {g.guide.external ? <ArrowUpRight size={14} /> : <ArrowRight size={14} />}
-                            </SmartLink>
-                        )}
-                    </div>
-                    <p className="mt-4 text-[12.5px]" style={{ color: C.meta }}>Nguồn hướng dẫn: {g.source}.</p>
-                </div>
-            )}
-        </article>
-    );
-};
 
 const ResourceRow = ({ r }) => {
     const k = kindOf(r.kind);
@@ -143,20 +58,96 @@ const ResourceRow = ({ r }) => {
     );
 };
 
-/* ===================== Trang Cẩm nang sử dụng dịch vụ pháp lý số ===================== */
+/* ===================== Trang Cẩm nang chuyển đổi số ===================== */
+
+const groupOf = (k) => HANDBOOK_GROUPS.find((g) => g.key === k);
+const itemsOf = (g) => HANDBOOK.filter((it) => it.group === g);
+
+const HandbookArticle = ({ item, onGo }) => {
+    const g = groupOf(item.group);
+    const list = itemsOf(item.group);
+    const idx = HANDBOOK.findIndex((x) => x.key === item.key);
+    const prev = HANDBOOK[idx - 1];
+    const next = HANDBOOK[idx + 1];
+    const pos = list.findIndex((x) => x.key === item.key) + 1;
+    return (
+        <article className="cds-keep relative overflow-hidden rounded-2xl border p-5 sm:p-7" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+            <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-40 -top-40 w-[460px] h-[460px] max-w-none opacity-[0.1] pointer-events-none" />
+            <p className="relative text-[13px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}>{g.label} · Mục {pos}/{list.length}</p>
+            <h2 className="relative mt-2 text-[24px] sm:text-[28px] font-semibold leading-tight" style={titleGradient}>{item.title}</h2>
+
+            {item.pending ? (
+                <p className="relative mt-5 flex gap-2.5 rounded-xl border px-4 py-3 text-[14.5px] leading-relaxed" style={{ borderColor: 'rgba(255,214,107,0.35)', background: 'rgba(255,194,25,0.07)', color: C.text }}>
+                    <Info size={17} className="shrink-0 mt-0.5" style={{ color: C.gold }} />{item.pending}
+                </p>
+            ) : (
+                <div className="relative mt-4 space-y-3">
+                    {item.summary.map((p) => <p key={p} className="text-[15.5px] leading-[1.75]" style={{ color: C.text }}>{p}</p>)}
+                </div>
+            )}
+
+            {item.questions.length > 0 && (
+                <div className="relative mt-7">
+                    <p className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}><HelpCircle size={16} /> Các câu hỏi trong mục</p>
+                    <ol className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {item.questions.map((q, i) => (
+                            <li key={q} className="flex gap-3 rounded-xl border px-3.5 py-3" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-panel)' }}>
+                                <span className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[12px] font-bold" style={GOLD}>{i + 1}</span>
+                                <span className="text-[14.5px] leading-snug pt-0.5" style={{ color: C.text }}>{q}</span>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            )}
+
+            {item.stories.length > 0 && (
+                <div className="relative mt-6">
+                    <p className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}><Quote size={15} /> Câu chuyện minh họa</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        {item.stories.map((s) => <span key={s} className="rounded-full border px-3.5 py-1.5 text-[13.5px]" style={{ borderColor: 'var(--cds-chip-border)', color: C.text, background: 'var(--cds-badge-bg)' }}>{s}</span>)}
+                    </div>
+                </div>
+            )}
+
+            <div className="relative mt-7 flex flex-wrap items-center gap-3">
+                <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-transform hover:-translate-y-0.5" style={GOLD}>
+                    Đọc toàn văn <ArrowUpRight size={15} />
+                </a>
+                <span className="text-[12.5px]" style={{ color: C.meta }}>Nguồn: {HANDBOOK_SOURCE}. Đối chiếu ngày {HANDBOOK_CHECKED}.</span>
+            </div>
+
+            <div className="relative mt-7 pt-5 border-t grid grid-cols-2 gap-3" style={DIVIDER}>
+                {prev ? (
+                    <button type="button" onClick={() => onGo(prev.key)} className="group text-left min-w-0">
+                        <span className="flex items-center gap-1 text-[12.5px]" style={{ color: C.meta }}><ChevronLeft size={14} /> Mục trước</span>
+                        <span className="block mt-1 text-[14.5px] font-semibold leading-snug group-hover:underline" style={{ color: C.text }}>{prev.title}</span>
+                    </button>
+                ) : <span />}
+                {next && (
+                    <button type="button" onClick={() => onGo(next.key)} className="group text-right min-w-0">
+                        <span className="flex items-center justify-end gap-1 text-[12.5px]" style={{ color: C.meta }}>Mục tiếp theo <ChevronRight size={14} /></span>
+                        <span className="block mt-1 text-[14.5px] font-semibold leading-snug group-hover:underline" style={{ color: C.text }}>{next.title}</span>
+                    </button>
+                )}
+            </div>
+        </article>
+    );
+};
 
 export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
     const base = mode === 'light' ? '/chuyen-doi-so-sang' : '/chuyen-doi-so';
     useSectionFont();
     const [params, setParams] = useSearchParams();
-    const aud = GUIDE_AUDIENCES.some((a) => a.key === params.get('doi-tuong')) ? params.get('doi-tuong') : 'nguoi-dan';
-    const guides = useMemo(() => GUIDES.filter((g) => g.audiences.includes(aud)), [aud]);
-    const resources = useMemo(() => SORTED_RES.filter((r) => r.audiences.includes(aud)).slice(0, 4), [aud]);
-    const [openKeys, setOpenKeys] = useState(() => new Set([guides[0]?.key]));
-    useEffect(() => { document.title = 'Cẩm nang chuyển đổi số - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
-    useEffect(() => { setOpenKeys(new Set([guides[0]?.key])); }, [aud]); // eslint-disable-line react-hooks/exhaustive-deps
-    const toggle = (k) => setOpenKeys((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
-    const tone = AUDIENCE_TONE[aud];
+    const byKey = HANDBOOK.find((x) => x.key === params.get('muc'));
+    const groupKey = byKey ? byKey.group : (groupOf(params.get('nhom')) ? params.get('nhom') : 'co-ban');
+    const item = byKey || itemsOf(groupKey)[0];
+    useEffect(() => { document.title = `${item.title} - Cẩm nang chuyển đổi số - Cổng Pháp luật quốc gia`; }, [item.key]);
+    useEffect(() => { window.scrollTo(0, 0); }, []);
+    const go = (key) => {
+        setParams({ muc: key }, { replace: false });
+        document.getElementById('cds-hb-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    const list = itemsOf(groupKey);
 
     return (
         <Shell
@@ -166,92 +157,46 @@ export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
                 <PageBanner
                     crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyển đổi số', to: base }, { label: 'Cẩm nang chuyển đổi số' }]}
                     title="Cẩm nang chuyển đổi số"
-                    desc="Hướng dẫn từng bước giúp người dân, doanh nghiệp, cơ quan, tổ chức tiếp cận và sử dụng các dịch vụ pháp lý trên môi trường số một cách thuận tiện, an toàn."
+                    desc="Giải đáp những câu hỏi cơ bản về chuyển đổi số và hướng dẫn cách tiếp cận chuyển đổi số đối với người dân, doanh nghiệp và cơ quan nhà nước."
                 />
             )}
         >
-            {/* Chọn đối tượng */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="tablist" aria-label="Chọn đối tượng">
-                {GUIDE_AUDIENCES.map((a) => {
-                    const on = a.key === aud;
-                    const Icon = AUDIENCE_ICON[a.key];
-                    const t = AUDIENCE_TONE[a.key];
-                    const count = GUIDES.filter((g) => g.audiences.includes(a.key)).length;
+            {/* Nhóm cẩm nang */}
+            <div id="cds-hb-top" className="cds-chip-scroll flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0 scroll-mt-6" role="tablist" aria-label="Nhóm cẩm nang">
+                {HANDBOOK_GROUPS.map((g) => {
+                    const on = g.key === groupKey;
+                    const Icon = ICONS[g.icon] || BookOpen;
                     return (
-                        <button
-                            key={a.key}
-                            type="button"
-                            role="tab"
-                            aria-selected={on}
-                            onClick={() => setParams({ 'doi-tuong': a.key }, { replace: true })}
-                            className="cds-aud-card cds-keep relative overflow-hidden text-left rounded-2xl border p-4 sm:p-5 flex items-start gap-3.5"
-                            style={on
-                                ? { borderColor: 'rgba(255,214,107,0.7)', background: `linear-gradient(135deg, ${t[0]}, ${t[1]})`, boxShadow: '0 18px 36px -22px rgba(0,0,0,0.8)' }
-                                : { borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}
-                        >
-                            <span className="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center" style={on ? { background: 'rgba(255,255,255,0.2)', color: '#fff' } : { background: `linear-gradient(135deg, ${t[0]}, ${t[1]})`, color: '#fff' }}><Icon size={21} /></span>
-                            <span className="min-w-0">
-                                <span className="flex items-center gap-2 text-[17px] font-semibold" style={{ color: on ? '#fff' : C.text }}>
-                                    {a.label}
-                                    <span className="text-[11.5px] min-w-[22px] h-[20px] px-1.5 rounded-full flex items-center justify-center" style={on ? { background: 'rgba(255,255,255,0.22)', color: '#fff' } : { background: 'var(--cds-badge-bg)', color: 'var(--cds-badge-fg)' }}>{count}</span>
-                                </span>
-                                <span className="block mt-1 text-[13px] leading-snug" style={{ color: on ? 'rgba(255,255,255,0.88)' : C.meta }}>{a.desc}</span>
-                            </span>
+                        <button key={g.key} type="button" role="tab" aria-selected={on} onClick={() => setParams({ nhom: g.key }, { replace: true })} className="shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold border transition-all" style={on ? CHIP_ON : CHIP_OFF}>
+                            <Icon size={15} /> {g.label}
+                            <span className="text-[11.5px] min-w-[20px] h-[20px] px-1.5 rounded-full flex items-center justify-center" style={on ? { background: 'rgba(5,20,64,0.16)' } : { background: 'var(--cds-badge-bg)', color: 'var(--cds-badge-fg)' }}>{itemsOf(g.key).length}</span>
                         </button>
                     );
                 })}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 pt-8">
-                <div key={aud} className="flex flex-col gap-4 min-w-0">
-                    {guides.map((g, i) => (
-                        <Reveal key={g.key} delay={Math.min(i, 4) * 50}>
-                            <GuideCard g={g} tone={tone} open={openKeys.has(g.key)} onToggle={() => toggle(g.key)} />
-                        </Reveal>
-                    ))}
-                </div>
-
-                <aside className="flex flex-col gap-5 lg:sticky lg:top-6 h-fit">
-                    <div className="rounded-2xl border p-5" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                        <p className="text-[13px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}>Nội dung hướng dẫn</p>
-                        <ul className="mt-3 space-y-1">
-                            {guides.map((g, i) => (
-                                <li key={g.key}>
-                                    <button
-                                        type="button"
-                                        onClick={() => { setOpenKeys((s) => new Set(s).add(g.key)); setTimeout(() => document.getElementById(g.key)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }}
-                                        className="w-full flex gap-2.5 text-left py-1.5 text-[14px] leading-snug hover:underline"
-                                        style={{ color: C.text }}
-                                    >
-                                        <span className="text-[12.5px] font-semibold w-5 shrink-0 pt-px" style={{ color: C.gold }}>{String(i + 1).padStart(2, '0')}</span>{g.title}
+            <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-6 lg:gap-8 pt-6">
+                {/* Mục lục của nhóm */}
+                <nav aria-label={`Các mục của ${groupOf(groupKey).label}`} className="lg:sticky lg:top-6 h-fit rounded-2xl border p-3" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+                    <p className="px-2 pt-1 pb-2 text-[13px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}>{groupOf(groupKey).label}</p>
+                    <ul className="space-y-1">
+                        {list.map((it, i) => {
+                            const on = it.key === item.key;
+                            return (
+                                <li key={it.key}>
+                                    <button type="button" onClick={() => go(it.key)} aria-current={on ? 'page' : undefined} className="w-full flex gap-2.5 text-left rounded-xl px-2.5 py-2.5 text-[14.5px] leading-snug transition-colors" style={on ? { background: 'rgba(255,194,25,0.14)', color: C.text, boxShadow: 'inset 3px 0 0 #ffc219' } : { color: C.text }}>
+                                        <span className="text-[12.5px] font-semibold w-5 shrink-0 pt-px" style={{ color: C.gold }}>{String(i + 1).padStart(2, '0')}</span>
+                                        <span className={on ? 'font-semibold' : ''}>{it.title}</span>
                                     </button>
                                 </li>
-                            ))}
-                        </ul>
-                    </div>
+                            );
+                        })}
+                    </ul>
+                </nav>
 
-                    <div className="cds-keep relative overflow-hidden rounded-2xl border p-5" style={{ borderColor: 'rgba(248,113,113,0.35)', background: 'var(--cds-card-bg)' }}>
-                        <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-24 -bottom-24 w-[240px] h-[240px] max-w-none opacity-[0.12] pointer-events-none" />
-                        <p className="relative flex items-center gap-2 text-[15px] font-semibold" style={{ color: C.text }}><ShieldAlert size={18} className="text-rose-400" /> An toàn khi sử dụng dịch vụ số</p>
-                        <ul className="relative mt-3 space-y-2.5">
-                            {SAFETY_TIPS.map((t) => (
-                                <li key={t} className="flex gap-2 text-[13.5px] leading-relaxed" style={{ color: C.meta }}>
-                                    <span className="mt-[8px] w-1.5 h-1.5 rounded-full shrink-0 bg-rose-400" />{t}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {resources.length > 0 && (
-                        <div className="rounded-2xl border p-5" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                            <p className="text-[13px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}>Tài liệu tham khảo</p>
-                            <div className="mt-1 [&>a+a]:border-t">
-                                {resources.map((r) => <ResourceRow key={r.key} r={r} />)}
-                            </div>
-                            <Link to={`${base}/tai-lieu`} className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold" style={{ color: C.gold }}>Tất cả tài liệu chuyển đổi số <ArrowRight size={14} /></Link>
-                        </div>
-                    )}
-                </aside>
+                <div key={item.key} className="min-w-0">
+                    <Reveal><HandbookArticle item={item} onGo={go} /></Reveal>
+                </div>
             </div>
         </Shell>
     );
@@ -268,7 +213,7 @@ const ResourceCard = ({ r }) => {
             <span className="relative flex items-center gap-3">
                 <span className="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${k.tone[0]}, ${k.tone[1]})` }}><Icon size={20} /></span>
                 <span className="min-w-0">
-                    <span className="block text-[12.5px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}>{k.label}</span>
+                    <span className="block text-[12.5px] font-semibold uppercase tracking-[0.04em]" style={{ color: C.gold }}>{k.label}</span>
                     <span className="block text-[12.5px]" style={{ color: C.meta }}>{r.issuer} · {r.date}</span>
                 </span>
             </span>
@@ -363,10 +308,10 @@ export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
 
 const HalfHead = ({ to, title }) => (
     <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-        <h2 className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight">
+        <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
             <Link to={to} className="group inline" style={titleGradient}>
                 {title}
-                <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
             </Link>
         </h2>
     </div>
@@ -374,6 +319,7 @@ const HalfHead = ({ to, title }) => (
 
 export const GuideResourcesBlock = () => {
     const { base } = useCds();
+    const groups = HANDBOOK_GROUPS.filter((g) => !g.minor);
     return (
         <section className="pt-14" aria-label="Cẩm nang và tài liệu chuyển đổi số">
             <style>{GUIDE_CSS}</style>
@@ -381,19 +327,16 @@ export const GuideResourcesBlock = () => {
                 {/* Cẩm nang chuyển đổi số */}
                 <Reveal id="cam-nang-chuyen-doi-so" className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
                     <HalfHead to={`${base}/cam-nang`} title="Cẩm nang chuyển đổi số" />
-                    <div className="flex flex-col gap-3 flex-1">
-                        {GUIDE_AUDIENCES.map((a) => {
-                            const Icon = AUDIENCE_ICON[a.key];
-                            const t = AUDIENCE_TONE[a.key];
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {groups.map((g) => {
+                            const Icon = ICONS[g.icon] || BookOpen;
                             return (
-                                <Link key={a.key} to={`${base}/cam-nang?doi-tuong=${a.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex-1 flex items-center gap-4 rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-24 top-1/2 -translate-y-1/2 w-[280px] h-[280px] max-w-none opacity-[0.14] pointer-events-none" />
-                                    <span className="relative w-12 h-12 rounded-xl shrink-0 flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${t[0]}, ${t[1]})` }}><Icon size={22} /></span>
-                                    <span className="relative min-w-0 flex-1">
-                                        <span className="block text-[16.5px] font-semibold" style={{ color: C.text }}>Dành cho {a.label.toLowerCase()}</span>
-                                        <span className="block mt-0.5 text-[13.5px] leading-snug" style={{ color: C.meta }}>{a.desc}</span>
-                                        <span className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>Xem hướng dẫn <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" /></span>
-                                    </span>
+                                <Link key={g.key} to={`${base}/cam-nang?nhom=${g.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex flex-col rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-20 -bottom-20 w-[240px] h-[240px] max-w-none opacity-[0.14] pointer-events-none" />
+                                    <span className="relative w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${g.tone[0]}, ${g.tone[1]})` }}><Icon size={20} /></span>
+                                    <span className="relative mt-3 block text-[16px] font-semibold leading-snug" style={{ color: C.text }}>{g.label}</span>
+                                    <span className="relative mt-1 block text-[13px] leading-snug" style={{ color: C.meta }}>{g.desc}</span>
+                                    <span className="relative mt-auto pt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>Xem cẩm nang <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" /></span>
                                 </Link>
                             );
                         })}

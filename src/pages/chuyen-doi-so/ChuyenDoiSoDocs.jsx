@@ -35,10 +35,10 @@ const DocThumb = ({ doc, size = 'md', className = '' }) => {
             <div className={`relative h-full flex flex-col justify-between ${sm ? 'p-2.5' : lg ? 'p-6' : 'p-4'}`}>
                 <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <img src="/logo.png" alt="" className={sm ? 'w-3.5 h-3.5' : 'w-5 h-5'} />
-                    <span className={`font-semibold uppercase tracking-wider text-white/90 ${sm ? 'text-[7.5px]' : 'text-[10px]'}`}>Văn bản</span>
+                    <span className={`font-semibold uppercase tracking-wide text-white/90 ${sm ? 'text-[7.5px]' : 'text-[10px]'}`}>Văn bản</span>
                 </span>
                 <span>
-                    <span className={`block font-bold uppercase text-white tracking-wide leading-none ${sm ? 'text-[13px]' : lg ? 'text-[30px]' : 'text-[22px]'}`}>{doc.type}</span>
+                    <span className={`block font-bold uppercase text-white tracking-[0.01em] leading-none ${sm ? 'text-[13px]' : lg ? 'text-[30px]' : 'text-[22px]'}`}>{doc.type}</span>
                     <span className={`block mt-1 font-semibold text-[#ffd66b] ${sm ? 'text-[9.5px]' : 'text-[13px]'}`}>{doc.number}</span>
                 </span>
             </div>
@@ -68,10 +68,10 @@ export const DocumentsBlock = () => {
         <section id="van-ban-phap-luat" className="pt-14 scroll-mt-6" aria-labelledby="cds-docs-title">
             <style>{DOC_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-docs-title" className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight">
+                <h2 id="cds-docs-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
                     <Link to={listUrl} className="group inline" style={titleGradient}>
                         Văn bản pháp luật về chuyển đổi số
-                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
                 <Link to={listUrl} className="group shrink-0 hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
@@ -365,7 +365,7 @@ export function ChuyenDoiSoDocDetail({ mode = 'dark' }) {
                     <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 rounded-xl border overflow-hidden" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
                         {rows.map(([k, v], i) => (
                             <div key={k} className={`px-5 py-3.5 ${i ? 'border-t' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''}`} style={DIVIDER}>
-                                <dt className="text-[12px] uppercase tracking-wider" style={{ color: C.meta }}>{k}</dt>
+                                <dt className="text-[12px] uppercase tracking-wide" style={{ color: C.meta }}>{k}</dt>
                                 <dd className="mt-1 text-[15px] font-semibold" style={{ color: C.text }}>{v}</dd>
                             </div>
                         ))}
@@ -384,7 +384,7 @@ export function ChuyenDoiSoDocDetail({ mode = 'dark' }) {
                     {sw && (
                         <Link to={`${base}/${sw.slug}`} className="group mb-8 flex items-center justify-between gap-4 rounded-xl border px-5 py-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
                             <span className="min-w-0">
-                                <span className="block text-[12px] uppercase tracking-wider" style={{ color: C.meta }}>Hệ thống liên quan</span>
+                                <span className="block text-[12px] uppercase tracking-wide" style={{ color: C.meta }}>Hệ thống liên quan</span>
                                 <span className="block mt-1 text-[15px] font-semibold leading-snug" style={{ color: C.text }}>{sw.name}</span>
                             </span>
                             <ArrowRight size={18} className="shrink-0 transition-transform group-hover:translate-x-1" style={{ color: C.gold }} />

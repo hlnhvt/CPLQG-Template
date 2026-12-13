@@ -166,7 +166,7 @@ const CycleOverview = () => {
                                     <Icon size={24} className="cds-cy-icon" style={{ color: '#ffd66b' }} />
                                 </a>
                                 <div className="min-w-0 xl:mt-4 flex flex-col xl:items-center">
-                                    <span className="text-[12px] font-bold tracking-[0.16em] text-white/45">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className="text-[12px] font-bold tracking-[0.08em] text-white/45">{String(i + 1).padStart(2, '0')}</span>
                                     <h3 className="cds-cy-title mt-0.5 xl:min-h-[44px] text-[16px] font-bold leading-snug text-white transition-colors">
                                         <a href={`#${stageId(i)}`} onClick={scrollToStage(i)}>{st.title}</a>
                                     </h3>
@@ -336,7 +336,7 @@ const TocSidebar = () => {
     const go = (id) => (e) => { e.preventDefault(); jumpTo(id); };
     return (
         <nav aria-label="Mục lục trang" className="sticky top-6 max-h-[calc(100vh-48px)] overflow-y-auto rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-            <p className="flex items-center gap-2 px-2 pb-3 mb-2 border-b text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ ...DIVIDER, color: C.gold }}>
+            <p className="flex items-center gap-2 px-2 pb-3 mb-2 border-b text-[13px] font-semibold uppercase tracking-[0.06em]" style={{ ...DIVIDER, color: C.gold }}>
                 <ListTree size={16} /> Mục lục
             </p>
             {TOC.map((p) => {
@@ -517,7 +517,7 @@ const IntroPanel = () => (
                 </blockquote>
                 <div className="w-12 h-0.5 mx-auto my-4" style={{ background: C.gold }} />
                 <figcaption className="relative">
-                    <span className="block text-[14px] font-bold uppercase tracking-wide" style={{ color: C.gold }}>— {INTRO.quoteBy} —</span>
+                    <span className="block text-[14px] font-bold uppercase tracking-[0.01em]" style={{ color: C.gold }}>— {INTRO.quoteBy} —</span>
                     <span className="block mt-2 text-[12.5px] italic" style={{ color: C.meta }}>{INTRO.quoteNote}</span>
                 </figcaption>
             </figure>

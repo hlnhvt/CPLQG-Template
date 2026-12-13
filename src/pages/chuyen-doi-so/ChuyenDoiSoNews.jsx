@@ -37,7 +37,7 @@ const NewsThumb = ({ item, large = false, medium = false, className = '' }) => {
             <div className={`relative h-full flex flex-col justify-between ${large ? 'p-6' : medium ? 'p-4' : 'p-2'}`}>
                 <span className="flex items-center gap-1.5 whitespace-nowrap">
                     <img src="/logo.png" alt="" className={large ? 'w-7 h-7' : medium ? 'w-5 h-5' : 'w-3.5 h-3.5'} />
-                    <span className={`font-semibold uppercase whitespace-nowrap text-white/95 ${large ? 'text-[12px] tracking-wider' : medium ? 'text-[10.5px] tracking-wider' : 'text-[7.5px] tracking-wide'}`}>Bộ Tư pháp</span>
+                    <span className={`font-semibold uppercase whitespace-nowrap text-white/95 ${large ? 'text-[12px] tracking-wide' : medium ? 'text-[10.5px] tracking-wide' : 'text-[7.5px] tracking-[0.01em]'}`}>Bộ Tư pháp</span>
                 </span>
                 {large && (
                     <span className="self-start rounded-full px-3 py-1 text-[12px] font-medium text-white/95 backdrop-blur" style={{ background: 'rgba(5,20,64,0.35)', border: '1px solid rgba(255,255,255,0.25)' }}>
@@ -83,10 +83,10 @@ export const FeaturedNews = () => {
         <section id="tin-tuc-noi-bat" className="pt-10 scroll-mt-6" aria-labelledby="cds-news-title">
             <style>{NEWS_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
-                <h2 id="cds-news-title" className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight">
+                <h2 id="cds-news-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
                     <Link to={listUrl} className="group inline" style={titleGradient}>
                         Tin tức chuyển đổi số
-                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
                 <Link to={listUrl} className="group shrink-0 hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
@@ -152,10 +152,10 @@ const TopicBlock = ({ topic, delay = 0 }) => {
     return (
         <Reveal id={`chuyen-muc-${topic.key}`} delay={delay} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
             <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-                <h2 className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight lg:whitespace-nowrap">
+                <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
                     <Link to={url} className="group inline" style={titleGradient}>
                         {topic.title}
-                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
             </div>
@@ -209,13 +209,12 @@ export const TopicWideBlock = ({ topicKey }) => {
             <style>{NEWS_CSS}</style>
             <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
                 <div>
-                    <h2 id={`cds-topic-${topic.key}`} className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight">
+                    <h2 id={`cds-topic-${topic.key}`} className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
                         <Link to={url} className="group inline" style={titleGradient}>
                             {topic.title}
-                            <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                            <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                         </Link>
                     </h2>
-                    <p className="mt-1 text-[14.5px]" style={{ color: C.meta }}>{topic.desc}</p>
                 </div>
                 <Link to={url} className="group shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[13px] font-semibold border transition-colors" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
                     Xem tất cả <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -390,7 +389,7 @@ export function ChuyenDoiSoNewsDetail({ mode = 'dark' }) {
                             {related && (
                                 <Link to={`${base}/${related.slug}`} className="group mt-6 flex items-center justify-between gap-4 rounded-xl border px-5 py-4 transition-colors" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
                                     <span className="min-w-0">
-                                        <span className="block text-[12px] uppercase tracking-wider" style={{ color: C.meta }}>Hệ thống liên quan</span>
+                                        <span className="block text-[12px] uppercase tracking-wide" style={{ color: C.meta }}>Hệ thống liên quan</span>
                                         <span className="block mt-1 text-[16px] font-semibold" style={{ color: C.text }}>{related.name}</span>
                                     </span>
                                     <ArrowRight size={18} className="shrink-0 transition-transform group-hover:translate-x-1" style={{ color: C.gold }} />

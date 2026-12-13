@@ -24,7 +24,7 @@ export default function PageBanner({ crumbs = [], title, desc, children, wide = 
                     ))}
                 </nav>
                 <div className="pt-6 pb-9 md:pt-8 md:pb-11 max-w-[760px] cds-in">
-                    <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em]" style={{ color: C.gold }}>
+                    <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}>
                         <span className="w-6 h-px" style={{ background: C.gold }} /> Chuyển đổi số
                     </span>
                     <h1 className="mt-2 text-[32px] md:text-[42px] font-semibold leading-[1.1] tracking-tight" style={titleGradient}>{title}</h1>
