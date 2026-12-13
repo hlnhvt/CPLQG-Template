@@ -385,7 +385,6 @@ export const GuideResourcesBlock = () => {
                         {GUIDE_AUDIENCES.map((a) => {
                             const Icon = AUDIENCE_ICON[a.key];
                             const t = AUDIENCE_TONE[a.key];
-                            const count = GUIDES.filter((g) => g.audiences.includes(a.key)).length;
                             return (
                                 <Link key={a.key} to={`${base}/cam-nang?doi-tuong=${a.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex-1 flex items-center gap-4 rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
                                     <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-24 top-1/2 -translate-y-1/2 w-[280px] h-[280px] max-w-none opacity-[0.14] pointer-events-none" />
@@ -393,7 +392,7 @@ export const GuideResourcesBlock = () => {
                                     <span className="relative min-w-0 flex-1">
                                         <span className="block text-[16.5px] font-semibold" style={{ color: C.text }}>Dành cho {a.label.toLowerCase()}</span>
                                         <span className="block mt-0.5 text-[13.5px] leading-snug" style={{ color: C.meta }}>{a.desc}</span>
-                                        <span className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>{count} hướng dẫn <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" /></span>
+                                        <span className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: C.gold }}>Xem hướng dẫn <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" /></span>
                                     </span>
                                 </Link>
                             );

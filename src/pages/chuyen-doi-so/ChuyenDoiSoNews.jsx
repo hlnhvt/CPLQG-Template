@@ -152,7 +152,7 @@ const TopicBlock = ({ topic, delay = 0 }) => {
     return (
         <Reveal id={`chuyen-muc-${topic.key}`} delay={delay} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
             <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-                <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+                <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight xl:whitespace-nowrap">
                     <Link to={url} className="group inline" style={titleGradient}>
                         {topic.title}
                         <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
@@ -162,7 +162,8 @@ const TopicBlock = ({ topic, delay = 0 }) => {
             <div className="min-w-0">
             {first && (
                 <NewsLink item={first} className="flex flex-col">
-                    <NewsThumb item={first} medium className="rounded-xl border border-white/10" />
+                    {/* Ảnh tin đầu cao bằng nhau ở 2 cột (kể cả khi tỉ lệ cột khác nhau) */}
+                    <NewsThumb item={first} medium className="rounded-xl border border-white/10 xl:aspect-auto xl:h-[280px]" />
                     <span className="cds-news-title mt-3 text-[17px] font-semibold leading-snug line-clamp-2 transition-colors" style={{ color: C.text }}>{first.title}</span>
                     <span className="mt-1.5"><Meta item={first} size={12} /></span>
                     {first.sapo && <span className="mt-1.5 text-[14px] leading-relaxed line-clamp-2" style={{ color: C.meta }}>{first.sapo}</span>}
@@ -185,11 +186,13 @@ const TopicBlock = ({ topic, delay = 0 }) => {
 };
 
 // topics: danh sách key chuyên mục hiển thị cạnh nhau (mỗi khối 50%)
+// cols: tỉ lệ cột riêng (mặc định 50/50); cặp Kinh nghiệm / Học tập số dùng 5:7 để tiêu đề dài không xuống dòng
+const PAIR_COLS = { 'hoc-tap-so': 'xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-8' };
 export const TopicNewsBlocks = ({ topics = ['kinh-nghiem-chuyen-doi-so', 'hoc-tap-so'] }) => (
     <section className="pt-14" aria-label="Chuyên mục tin">
         <style>{NEWS_CSS}</style>
         {/* Tiêu đề 2 khối cùng hàng luôn cao bằng nhau (subgrid) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-y-0">
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-y-0 ${topics.map((k) => PAIR_COLS[k] || '').join(' ')}`}>
             {topics.map(getTopic).filter(Boolean).map((t, i) => <TopicBlock key={t.key} topic={t} delay={i * 80} />)}
         </div>
     </section>
