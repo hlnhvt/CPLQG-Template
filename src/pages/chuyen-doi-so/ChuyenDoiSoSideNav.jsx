@@ -38,6 +38,10 @@ const NAV_CSS = `
     @keyframes cdsPanelIn { from { opacity: 0; transform: translateX(-12px) scale(.98); } to { opacity: 1; transform: none; } }
     .cds-panel-in { animation: cdsPanelIn .28s cubic-bezier(.22,.8,.24,1) both; }
     @media (prefers-reduced-motion: reduce) { .cds-panel-in { animation: none; } }
+    .cds-nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,194,25,0.55) transparent; }
+    .cds-nav-scroll::-webkit-scrollbar { width: 6px; }
+    .cds-nav-scroll::-webkit-scrollbar-thumb { background: rgba(255,194,25,0.55); border-radius: 999px; }
+    .cds-nav-scroll::-webkit-scrollbar-track { background: transparent; margin: 12px 0; }
 `;
 const GOLD_FILL = { background: 'linear-gradient(135deg, #ffd85a, #ffc219 50%, #f59e0b)', color: '#051440' };
 const TIP_CLS = 'cds-rail-tip absolute left-[calc(100%+12px)] top-1/2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold shadow-lg';
@@ -151,16 +155,16 @@ export default function SideNav() {
             {open && (
                 <nav
                     aria-label="Menu chuyên trang"
-                    className="cds-panel-in w-[560px] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border p-3 backdrop-blur-xl shadow-[0_30px_60px_-24px_rgba(0,0,0,0.8)]"
+                    className="cds-panel-in cds-nav-scroll w-[300px] max-h-[min(620px,calc(100vh-4rem))] overflow-y-auto overscroll-contain rounded-2xl border p-3 pt-0 backdrop-blur-xl shadow-[0_30px_60px_-24px_rgba(0,0,0,0.8)]"
                     style={{ background: 'var(--cds-pop-bg)', borderColor: 'var(--cds-chip-border)' }}
                 >
-                    <div className="flex items-center justify-between pl-2 pr-0.5 pb-2 mb-1 border-b" style={{ borderColor: 'var(--cds-badge-bg)' }}>
+                    <div className="sticky top-0 z-10 flex items-center justify-between pl-2 pr-0.5 pt-3 pb-2 mb-1 border-b" style={{ borderColor: 'var(--cds-badge-bg)', background: 'var(--cds-pop-bg)' }}>
                         <span className="text-[11px] font-semibold uppercase tracking-[0.08em]" style={{ color: C.gold }}>Chuyển đổi số</span>
                         <button type="button" onClick={() => setOpen(false)} aria-label="Thu gọn menu" className="w-8 h-8 rounded-full flex items-center justify-center transition-colors hover:bg-white/[0.08]" style={{ color: C.text }}>
                             <X size={16} />
                         </button>
                     </div>
-                    <ul className="grid grid-cols-2 gap-x-1 gap-y-0.5">
+                    <ul className="space-y-0.5">
                         {SECTIONS.map((s) => {
                             const on = active === s.id;
                             const Icon = s.icon;
@@ -170,7 +174,7 @@ export default function SideNav() {
                                         type="button"
                                         onClick={() => goTo(s.id)}
                                         aria-current={on ? 'location' : undefined}
-                                        className="w-full h-full flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-left text-[13.5px] font-medium leading-snug transition-colors hover:bg-white/[0.06]"
+                                        className="w-full flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13.5px] font-medium leading-snug transition-colors hover:bg-white/[0.06]"
                                         style={{ color: on ? C.gold : C.text, background: on ? 'rgba(255,194,25,0.12)' : undefined }}
                                     >
                                         <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={on ? GOLD_FILL : { background: 'var(--cds-badge-bg)', color: C.meta }}>
@@ -183,12 +187,12 @@ export default function SideNav() {
                         })}
                     </ul>
                     <p className="px-2.5 mt-3 mb-1 text-[11px] font-semibold uppercase tracking-[0.07em]" style={{ color: C.meta }}>Trang chuyên mục</p>
-                    <ul className="grid grid-cols-2 gap-x-1">
+                    <ul>
                         {PAGES.map((pg) => {
                             const Icon = pg.icon;
                             return (
                                 <li key={pg.path}>
-                                    <Link to={`${base}${pg.path}`} onClick={() => setOpen(false)} className="group flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-[13.5px] font-medium transition-colors hover:bg-white/[0.06]" style={{ color: C.text }}>
+                                    <Link to={`${base}${pg.path}`} onClick={() => setOpen(false)} className="group flex items-center gap-3 rounded-xl px-2.5 py-2 text-[13.5px] font-medium transition-colors hover:bg-white/[0.06]" style={{ color: C.text }}>
                                         <span className="w-8 flex justify-center shrink-0"><Icon size={15} style={{ color: C.meta }} /></span>
                                         <span className="flex-1 min-w-0">{pg.label}</span>
                                         <ArrowUpRight size={14} className="shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
