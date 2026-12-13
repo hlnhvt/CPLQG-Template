@@ -105,6 +105,7 @@ import DanhSachCauHoiCaNhanPage from './pages/dashboard/DanhSachCauHoiCaNhanPage
 import CauHoiCaNhanDetailPage from './pages/dashboard/CauHoiCaNhanDetailPage';
 import UserPetitionsPage from './pages/dashboard/UserPetitionsPage';
 import UserHienKePage from './pages/dashboard/UserHienKePage';
+import UserCdsInitiativesPage from './pages/dashboard/UserCdsInitiativesPage';
 
 // Onboarding import
 import OnboardingPage from './pages/onboarding/OnboardingPage';
@@ -639,6 +640,7 @@ const AppLayout = () => {
                         <Route path="cau-hoi-ca-nhan" element={<DanhSachCauHoiCaNhanPage />} />
                         <Route path="cau-hoi-ca-nhan/:id" element={<CauHoiCaNhanDetailPage />} />
                         <Route path="hien-ke" element={<UserHienKePage />} />
+                        <Route path="sang-kien-chuyen-doi-so" element={<UserCdsInitiativesPage />} />
                         <Route path="phan-anh-kien-nghi" element={<UserPetitionsPage />} />
                     </Route>
 

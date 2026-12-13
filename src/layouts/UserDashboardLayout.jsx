@@ -60,6 +60,7 @@ const UserDashboardLayout = () => {
         { path: '/ca-nhan/dang-ky-cong-tac-vien', icon: PenTool, label: 'Đăng ký cộng tác viên' },
         { path: '/ca-nhan/cau-hoi-ca-nhan', icon: HelpCircle, label: 'Quản lý câu hỏi của tôi' },
         { path: '/ca-nhan/hien-ke', icon: Lightbulb, label: 'Hiến kế của tôi' },
+        { path: '/ca-nhan/sang-kien-chuyen-doi-so', icon: Lightbulb, label: 'Sáng kiến chuyển đổi số của tôi' },
         { path: '/ca-nhan/phan-anh-kien-nghi', icon: FileText, label: 'Phản ánh kiến nghị của tôi' },
     ];
 

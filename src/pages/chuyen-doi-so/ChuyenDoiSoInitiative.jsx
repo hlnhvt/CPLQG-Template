@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Fingerprint, Lightbulb, Paperclip, Send, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { saveInitiative } from '../../data/cdsInitiativeStore';
 import { C, Reveal, titleGradient } from './ChuyenDoiSoShared';
 
 const DRUM_IMG = '/images/chuyen-doi-so/trong-dong-line.webp';
 const DIVIDER = { borderColor: 'var(--cds-badge-bg)' };
 const OPEN_FLAG = 'cds-open-initiative';
 
-// Lĩnh vực dùng để phân loại sáng kiến khi tiếp nhận
+// Lĩnh vực của sáng kiến
 const TOPICS = [
     'Hoàn thiện thể chế, chính sách về chuyển đổi số trong lĩnh vực pháp luật',
     'Xây dựng, quản lý, khai thác dữ liệu pháp luật',
@@ -45,7 +46,11 @@ const InitiativeForm = ({ user, onLogin }) => {
         if (!form.solution.trim()) err.solution = 'Vui lòng nhập nội dung sáng kiến, giải pháp đề xuất.';
         if (!form.agree) err.agree = 'Vui lòng xác nhận cam kết trước khi gửi.';
         setErrors(err);
-        if (!Object.keys(err).length) setDone(true);
+        if (!Object.keys(err).length) {
+            // Lưu sáng kiến vào trang cá nhân của người gửi, kèm thư cảm ơn của Cổng
+            saveInitiative(user.cccd, user.name, { topic: form.topic, title: form.title.trim(), issue: form.issue.trim(), solution: form.solution.trim(), effect: form.effect.trim(), file });
+            setDone(true);
+        }
     };
     const reset = () => { setForm(empty); setFile(''); setErrors({}); setDone(false); };
 
@@ -55,8 +60,9 @@ const InitiativeForm = ({ user, onLogin }) => {
                 <span className="mx-auto w-14 h-14 rounded-full flex items-center justify-center" style={{ background: 'rgba(52,211,153,0.15)', color: '#34d399' }}><CheckCircle2 size={30} /></span>
                 <h4 className="mt-4 text-[19px] font-semibold" style={{ color: C.text }}>Gửi sáng kiến thành công</h4>
                 <p className="mt-2 text-[14.5px] leading-relaxed max-w-[520px] mx-auto" style={{ color: C.meta }}>
-                    Trân trọng cảm ơn Ông/Bà đã đóng góp sáng kiến. Sáng kiến sẽ được chuyển đến đơn vị chuyên môn để nghiên cứu, tổng hợp và phản hồi theo quy định.
+                    Cổng Pháp luật quốc gia trân trọng cảm ơn Ông/Bà đã đóng góp sáng kiến cho công tác chuyển đổi số. Sáng kiến và thư cảm ơn của Cổng đã được lưu tại mục “Sáng kiến chuyển đổi số của tôi” trong trang cá nhân.
                 </p>
+                <p className="mt-4"><Link to="/ca-nhan/sang-kien-chuyen-doi-so" className="text-[14px] font-semibold underline underline-offset-4" style={{ color: C.gold }}>Xem trong trang cá nhân</Link></p>
                 <button type="button" onClick={reset} className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold border" style={{ color: C.text, borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
                     Gửi sáng kiến khác
                 </button>
@@ -125,7 +131,7 @@ const InitiativeForm = ({ user, onLogin }) => {
                     <div>
                         <label className="flex items-start gap-2.5 text-[13.5px] leading-relaxed cursor-pointer max-w-[720px]" style={{ color: C.text }}>
                             <input type="checkbox" checked={form.agree} onChange={set('agree')} className="mt-1 accent-amber-400" />
-                            <span>Tôi cam kết thông tin cung cấp là trung thực và đồng ý để cơ quan tiếp nhận sử dụng nội dung sáng kiến phục vụ công tác nghiên cứu, hoàn thiện chính sách, pháp luật.</span>
+                            <span>Tôi cam kết thông tin cung cấp là trung thực và đồng ý để Cổng Pháp luật quốc gia sử dụng nội dung sáng kiến.</span>
                         </label>
                         {err('agree')}
                     </div>
@@ -140,7 +146,8 @@ const InitiativeForm = ({ user, onLogin }) => {
 
 /* ===================== Khối "Đóng góp sáng kiến trong công tác chuyển đổi số" ===================== */
 
-export const InitiativeBlock = () => {
+// bare: chỉ hiển thị phiếu gửi (dùng khi trang đã có tiêu đề, lời mời riêng)
+export const InitiativeBlock = ({ bare = false }) => {
     const { user } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
@@ -160,6 +167,14 @@ export const InitiativeBlock = () => {
         try { sessionStorage.setItem(OPEN_FLAG, '1'); } catch { /* bỏ qua */ }
         navigate('/dang-nhap', { state: { from: location } });
     };
+
+    if (bare) {
+        return (
+            <div ref={ref} id="dong-gop-sang-kien" className="scroll-mt-6 rounded-2xl border p-6 md:p-8" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+                <InitiativeForm user={user} onLogin={login} />
+            </div>
+        );
+    }
 
     return (
         <section ref={ref} id="dong-gop-sang-kien" className="pt-14 scroll-mt-6" aria-labelledby="cds-init-title">

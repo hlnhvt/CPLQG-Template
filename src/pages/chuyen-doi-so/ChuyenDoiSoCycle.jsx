@@ -263,7 +263,7 @@ const INTRO = {
         'Thông tin về kết quả, định hướng chuyển đổi số được công khai, cập nhật thường xuyên.',
         'Người dân, doanh nghiệp được hỗ trợ sử dụng các hệ thống thông tin, dịch vụ pháp lý số.',
         'Kinh nghiệm, kết quả nghiên cứu về chuyển đổi số được chia sẻ rộng rãi.',
-        'Ý kiến, sáng kiến của toàn xã hội được tiếp nhận, tổng hợp kịp thời.',
+        'Ý kiến, sáng kiến của toàn xã hội được ghi nhận, lưu tại trang cá nhân của người gửi kèm lời cảm ơn của Cổng.',
     ],
     values: 'Dữ liệu được kết nối, chia sẻ và sử dụng thống nhất; người dân, doanh nghiệp là trung tâm phục vụ; các giải pháp số hướng tới nâng cao chất lượng, hiệu quả công tác xây dựng và thi hành pháp luật.',
     // Trích nhiệm vụ nêu tại Nghị quyết số 66-NQ/TW (theo trích dẫn trong bài dcplBaoCaoKas, Tạp chí Dân chủ và Pháp luật, 25/9/2026)
@@ -283,7 +283,7 @@ const SECTIONS_LIST = [
     { title: 'Nghiên cứu chuyển đổi số', path: '/chuyen-muc/nghien-cuu-chuyen-doi-so', desc: 'Chuyên mục đăng tải kết quả nghiên cứu, trao đổi về thể chế, dữ liệu và giải pháp chuyển đổi số trong lĩnh vực pháp luật.' },
     { title: 'An toàn, an ninh thông tin', path: '/chuyen-muc/an-toan-an-ninh-thong-tin', desc: 'Chuyên mục cung cấp thông tin về bảo đảm an toàn, an ninh thông tin mạng và bảo vệ dữ liệu trong quá trình chuyển đổi số.' },
     { title: 'Chính sách hỗ trợ doanh nghiệp số', path: '/chuyen-muc/chinh-sach-ho-tro-doanh-nghiep-so', desc: 'Chuyên mục cập nhật chính sách hỗ trợ doanh nghiệp chuyển đổi số, ứng dụng công nghệ số và tiếp cận pháp luật trên môi trường số.' },
-    { title: 'Đóng góp sáng kiến', path: '#dong-gop-sang-kien', desc: 'Chuyên mục tiếp nhận ý kiến, sáng kiến của người dân, doanh nghiệp, cơ quan, tổ chức về công tác chuyển đổi số.' },
+    { title: 'Đóng góp sáng kiến', path: '#dong-gop-sang-kien', desc: 'Chuyên mục để người dân, doanh nghiệp, cơ quan, tổ chức gửi sáng kiến về công tác chuyển đổi số; sáng kiến được lưu tại trang cá nhân của người gửi kèm thư cảm ơn của Cổng.' },
 ];
 const PARTS = [
     { id: 'gioi-thieu-chung', title: 'Giới thiệu chung' },

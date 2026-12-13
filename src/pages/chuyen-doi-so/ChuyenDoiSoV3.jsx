@@ -3,7 +3,7 @@
    Dựng theo bản thiết kế BTP_CPLQG_ThietKe_ChuyenTrang_ChuyenDoiSo_v1.1.html:
    3 màn hình (Trang chủ chuyên trang, Chỉ đạo – điều hành, Chi tiết video).
    - Dùng dữ liệu thật của chuyên trang: tin tức, văn bản, hệ thống, dịch vụ, chuyên trang liên quan.
-   - Video đào tạo, tiến độ nhiệm vụ, trạng thái sáng kiến chưa có dữ liệu thật: hiển thị dữ liệu minh họa
+   - Video đào tạo, tiến độ nhiệm vụ chưa có dữ liệu thật: hiển thị dữ liệu minh họa
      theo bản thiết kế, gắn nhãn "Dữ liệu minh họa".
    ===================================================================== */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -455,32 +455,15 @@ const IdeaBlock = () => {
     return (
         <section id="sang-kien" className="mt-12 scroll-mt-4">
             <Head title="Đóng góp sáng kiến" />
-            <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] border" style={{ borderColor: RULE }}>
-                <div className="p-6 sm:p-7 border-b lg:border-b-0 lg:border-r" style={{ borderColor: RULE }}>
+            <div className="border flex flex-col md:flex-row md:items-center gap-5 justify-between p-6 sm:p-7" style={{ borderColor: RULE }}>
+                <div className="min-w-0">
                     <h3 className="text-[20px] font-bold leading-snug" style={{ color: INK }}>Bạn có sáng kiến chuyển đổi số trong xây dựng và thi hành pháp luật?</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed max-w-[60ch]" style={{ color: BODY }}>Đăng nhập VNeID để gửi sáng kiến. Mỗi sáng kiến được cấp mã tiếp nhận để theo dõi trạng thái xử lý.</p>
-                    <button type="button" onClick={() => setForm((v) => !v)} className="mt-5 px-6 py-3 text-[14.5px] font-semibold text-white hover:opacity-90" style={{ background: INK }}>{form ? 'Đóng phiếu sáng kiến' : 'Gửi sáng kiến'}</button>
-                    <p className="mt-3 text-[12.5px]" style={{ color: MUTED }}>Tệp đính kèm PDF, DOCX tối đa 10 MB. Thông tin cá nhân chỉ dùng để phản hồi sáng kiến.</p>
+                    <p className="mt-2 text-[15px] leading-relaxed max-w-[70ch]" style={{ color: BODY }}>Cổng Pháp luật quốc gia trân trọng mời người dân, doanh nghiệp, cơ quan, tổ chức đóng góp sáng kiến. Người gửi đăng nhập bằng tài khoản VNeID.</p>
+                    <p className="mt-2 text-[12.5px]" style={{ color: MUTED }}>Tệp đính kèm PDF, DOCX tối đa 10 MB. Sáng kiến được lưu tại trang cá nhân của người gửi, kèm thư cảm ơn của Cổng Pháp luật quốc gia.</p>
                 </div>
-                <div className="p-6 sm:p-7" style={{ background: '#fafbfc' }}>
-                    <p className="text-[15px] font-semibold" style={{ color: INK }}>Tra cứu trạng thái sáng kiến <Demo /></p>
-                    <div className="flex mt-3 border" style={{ borderColor: '#c9ced6' }}>
-                        <input aria-label="Mã tiếp nhận" defaultValue="SK-2026-000128" className="flex-1 min-w-0 px-3 py-2.5 bg-white outline-none tabular-nums" />
-                        <button type="button" className="px-5 text-[14px] font-semibold text-white" style={{ background: INK }}>Tra cứu</button>
-                    </div>
-                    <ol className="mt-5 space-y-2.5 list-none p-0">
-                        {[['Đã tiếp nhận', '02/12', 'done'], ['Đang xem xét', '', 'cur'], ['Đã phản hồi', '', ''], ['Được ghi nhận', '', '']].map(([l, d, s]) => (
-                            <li key={l} className="flex items-center gap-3 text-[14px]">
-                                <span className="w-2.5 h-2.5 rounded-full shrink-0 border-2" style={{ borderColor: s === 'done' ? '#15803d' : s === 'cur' ? ACC : '#c9ced6', background: s === 'done' ? '#15803d' : '#fff' }} />
-                                <span style={{ color: s ? INK : MUTED, fontWeight: s === 'cur' ? 600 : 400 }}>{l}</span>
-                                {d && <span className="text-[12.5px] tabular-nums" style={{ color: MUTED }}>{d}</span>}
-                            </li>
-                        ))}
-                    </ol>
-                    <p className="mt-4 text-[12.5px]" style={{ color: MUTED }}>Trạng thái khác có thể gặp: Cần bổ sung, Không tiếp nhận (kèm lý do).</p>
-                </div>
+                <button type="button" onClick={() => setForm((v) => !v)} aria-expanded={form} className="shrink-0 px-7 py-3 text-[14.5px] font-semibold text-white hover:opacity-90" style={{ background: INK }}>{form ? 'Đóng phiếu sáng kiến' : 'Gửi sáng kiến'}</button>
             </div>
-            {form && <div className="mt-2"><InitiativeBlock /></div>}
+            {form && <div className="mt-4"><InitiativeBlock bare /></div>}
         </section>
     );
 };
@@ -551,7 +534,7 @@ export function ChuyenDoiSoV3DirectivePage() {
             <div className="mt-6 flex gap-6 overflow-x-auto border-b [scrollbar-width:none]" style={{ borderColor: RULE }}>
                 {CDDH_TABS.map((t, i) => <Tab key={t} on={tab === i} onClick={() => setTab(i)}>{t}</Tab>)}
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-[2.1fr_1fr] gap-10 items-start mt-6">
+            <div className="mt-6 max-w-[920px]">
                 <div className="min-w-0">
                     {tab === 0 && (
                         <>
@@ -579,9 +562,6 @@ export function ChuyenDoiSoV3DirectivePage() {
                     ))}
                     {tab === 3 && <TaskPanel items={DEMO_TASKS.items} title="Nhiệm vụ theo Kế hoạch năm 2026" />}
                 </div>
-                <aside className="lg:sticky lg:top-6">
-                    <TaskPanel items={DEMO_TASKS.items.filter((x) => x.st !== 'ok')} title="Nhiệm vụ cần theo dõi" />
-                </aside>
             </div>
         </Shell>
     );
@@ -594,7 +574,7 @@ export function ChuyenDoiSoV3VideoPage() {
     useEffect(() => { document.title = 'Video đào tạo - Chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
     return (
         <Shell base={base} crumbs={[{ label: 'Trang chủ', to: '/' }, { label: 'Chuyên trang' }, { label: 'Chuyển đổi số', to: base }, { label: 'Video đào tạo' }, { label: DEMO_COURSE.title }]}>
-            <div className="grid grid-cols-1 lg:grid-cols-[2.1fr_1fr] gap-10 items-start mt-2">
+            <div className="mt-2 max-w-[920px]">
                 <article className="min-w-0">
                     <Player big />
                     <p className="mt-5 text-[13px]" style={{ color: MUTED }}>Khóa học “{DEMO_COURSE.title}” · Bài 2/6 <Demo /></p>
@@ -605,14 +585,6 @@ export function ChuyenDoiSoV3VideoPage() {
                         {['Tải slide (PDF)', 'Tài liệu hướng dẫn (DOCX)', 'Bản ghi lời nói', 'Chia sẻ'].map((x) => <button key={x} type="button" className="inline-flex items-center gap-1.5 text-[14px] font-medium hover:underline" style={{ color: ACC }}><FileText size={14} /> {x}</button>)}
                     </div>
                 </article>
-                <aside>
-                    <div className="border-t-2 pt-3" style={{ borderColor: INK }}>
-                        <p className="text-[16px] font-semibold" style={{ color: INK }}>Nội dung khóa học</p>
-                        <p className="text-[12.5px]" style={{ color: MUTED }}>6 bài · 1 giờ 25 phút · đã xem 2/6</p>
-                        <div className="mt-3 h-1 bg-[#eceef2]"><i className="block h-full w-1/3 bg-green-600" /></div>
-                    </div>
-                    <div className="mt-2">{DEMO_COURSE.lessons.map((l, i) => <LessonRow key={l.n} l={l} first={i === 0} done={l.n === 1} cur={l.n === 2} />)}</div>
-                </aside>
             </div>
         </Shell>
     );
