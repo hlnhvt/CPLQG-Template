@@ -150,15 +150,16 @@ const TopicBlock = ({ topic, delay = 0 }) => {
     const items = NEWS.filter((n) => topic.keys.includes(n.key)).slice(0, 3);
     const [first, ...rest] = items;
     return (
-        <Reveal id={`chuyen-muc-${topic.key}`} delay={delay} className="flex flex-col min-w-0 scroll-mt-6">
+        <Reveal id={`chuyen-muc-${topic.key}`} delay={delay} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
             <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-                <h2 className="text-[20px] sm:text-[21px] md:text-[23px] font-semibold leading-snug">
+                <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
                     <Link to={url} className="group inline" style={titleGradient}>
                         {topic.title}
-                        <ChevronRight size={22} className="inline-block ml-1 -mt-1 align-middle transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                        <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
                 </h2>
             </div>
+            <div className="min-w-0">
             {first && (
                 <NewsLink item={first} className="flex flex-col">
                     <NewsThumb item={first} medium className="rounded-xl border border-white/10" />
@@ -178,6 +179,7 @@ const TopicBlock = ({ topic, delay = 0 }) => {
                     </NewsLink>
                 ))}
             </div>
+            </div>
         </Reveal>
     );
 };
@@ -186,7 +188,8 @@ const TopicBlock = ({ topic, delay = 0 }) => {
 export const TopicNewsBlocks = ({ topics = ['kinh-nghiem-chuyen-doi-so', 'hoc-tap-so'] }) => (
     <section className="pt-14" aria-label="Chuyên mục tin">
         <style>{NEWS_CSS}</style>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        {/* Tiêu đề 2 khối cùng hàng luôn cao bằng nhau (subgrid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-y-0">
             {topics.map(getTopic).filter(Boolean).map((t, i) => <TopicBlock key={t.key} topic={t} delay={i * 80} />)}
         </div>
     </section>

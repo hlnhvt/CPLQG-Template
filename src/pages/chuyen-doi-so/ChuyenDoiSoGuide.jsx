@@ -363,10 +363,10 @@ export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
 
 const HalfHead = ({ to, title }) => (
     <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-        <h2 className="text-[20px] sm:text-[21px] md:text-[23px] font-semibold leading-snug">
+        <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
             <Link to={to} className="group inline" style={titleGradient}>
                 {title}
-                <ChevronRight size={22} className="inline-block ml-1 -mt-1 align-middle transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
             </Link>
         </h2>
     </div>
@@ -377,9 +377,9 @@ export const GuideResourcesBlock = () => {
     return (
         <section className="pt-14" aria-label="Cẩm nang và tài liệu chuyển đổi số">
             <style>{GUIDE_CSS}</style>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-y-0">
                 {/* Cẩm nang chuyển đổi số */}
-                <Reveal id="cam-nang-chuyen-doi-so" className="flex flex-col min-w-0 scroll-mt-6">
+                <Reveal id="cam-nang-chuyen-doi-so" className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
                     <HalfHead to={`${base}/cam-nang`} title="Cẩm nang chuyển đổi số" />
                     <div className="flex flex-col gap-3 flex-1">
                         {GUIDE_AUDIENCES.map((a) => {
@@ -388,7 +388,7 @@ export const GuideResourcesBlock = () => {
                             const count = GUIDES.filter((g) => g.audiences.includes(a.key)).length;
                             return (
                                 <Link key={a.key} to={`${base}/cam-nang?doi-tuong=${a.key}`} className="cds-aud-card cds-keep group relative overflow-hidden flex-1 flex items-center gap-4 rounded-2xl border p-4" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
-                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-16 top-1/2 -translate-y-1/2 w-[190px] h-[190px] max-w-none opacity-[0.12] pointer-events-none" />
+                                    <img src={DRUM_IMG} alt="" aria-hidden="true" className="cds-drum-img cds-guide-drum absolute -right-24 top-1/2 -translate-y-1/2 w-[280px] h-[280px] max-w-none opacity-[0.14] pointer-events-none" />
                                     <span className="relative w-12 h-12 rounded-xl shrink-0 flex items-center justify-center text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)]" style={{ background: `linear-gradient(135deg, ${t[0]}, ${t[1]})` }}><Icon size={22} /></span>
                                     <span className="relative min-w-0 flex-1">
                                         <span className="block text-[16.5px] font-semibold" style={{ color: C.text }}>Dành cho {a.label.toLowerCase()}</span>
@@ -402,7 +402,7 @@ export const GuideResourcesBlock = () => {
                 </Reveal>
 
                 {/* Tài liệu chuyển đổi số */}
-                <Reveal id="tai-lieu-chuyen-doi-so" delay={80} className="flex flex-col min-w-0 scroll-mt-6">
+                <Reveal id="tai-lieu-chuyen-doi-so" delay={80} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-2 min-w-0 scroll-mt-6">
                     <HalfHead to={`${base}/tai-lieu`} title="Tài liệu chuyển đổi số" />
                     <div className="[&>a+a]:border-t -mt-3.5">
                         {SORTED_RES.slice(0, 5).map((r) => <ResourceRow key={r.key} r={r} />)}
