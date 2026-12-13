@@ -363,10 +363,10 @@ export function ChuyenDoiSoResourcesPage({ mode = 'dark' }) {
 
 const HalfHead = ({ to, title }) => (
     <div className="flex items-end justify-between gap-3 pb-3 mb-5 border-b" style={DIVIDER}>
-        <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
+        <h2 className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight">
             <Link to={to} className="group inline" style={titleGradient}>
                 {title}
-                <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
+                <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
             </Link>
         </h2>
     </div>

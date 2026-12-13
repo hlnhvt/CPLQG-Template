@@ -74,7 +74,7 @@ export const RelatedSitesBlock = () => (
     <section id="chuyen-trang-lien-quan" className="pt-14 scroll-mt-6" aria-labelledby="cds-related-title">
         <style>{'.cds-light .cds-drum-img.cds-rel-drum { opacity: .14 !important; }'}</style>
         <div className="pb-3 mb-6 border-b" style={DIVIDER}>
-            <h2 id="cds-related-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight" style={titleGradient}>Chuyên trang liên quan</h2>
+            <h2 id="cds-related-title" className="text-[22px] lg:text-[25px] xl:text-[28px] font-semibold leading-tight" style={titleGradient}>Chuyên trang liên quan</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {RELATED_SITES.map((s, i) => <RelatedCard key={s.key} site={s} delay={i * 70} />)}
