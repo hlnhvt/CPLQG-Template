@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarCheck2, CalendarDays, ChevronRight, FileText, Landmark, Loader2, Search, X } from 'lucide-react';
 import { DOC_GROUPS, DOCUMENTS, getDocument, getSoftware } from '../../data/chuyenDoiSoData';
 import {
@@ -62,14 +62,15 @@ const DocLink = ({ doc, className = '', style, children }) => {
 
 export const DocumentsBlock = () => {
     const { base } = useCds();
-    const listUrl = `${base}/van-ban`;
-    const items = SORTED.slice(0, 6);
+    const [tab, setTab] = useState(DOC_GROUPS[0].key);
+    const listUrl = `${base}/van-ban?nhom=${tab}`;
+    const items = SORTED.filter((d) => d.group === tab).slice(0, 6);
     return (
         <section id="van-ban-phap-luat" className="pt-14 scroll-mt-6" aria-labelledby="cds-docs-title">
             <style>{DOC_CSS}</style>
             <div className="flex items-end justify-between gap-4 pb-3 mb-6 border-b" style={DIVIDER}>
                 <h2 id="cds-docs-title" className="text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-tight">
-                    <Link to={listUrl} className="group inline" style={titleGradient}>
+                    <Link to={`${base}/van-ban`} className="group inline" style={titleGradient}>
                         Văn bản pháp luật về chuyển đổi số
                         <ChevronRight size={26} className="inline-block ml-1.5 -mt-1 align-middle w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] transition-transform duration-300 group-hover:translate-x-1" style={{ color: C.gold }} />
                     </Link>
@@ -78,7 +79,20 @@ export const DocumentsBlock = () => {
                     Xem tất cả <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
             </div>
-            <ul className="rounded-xl border overflow-hidden" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
+            {/* 2 tab theo nhóm văn bản */}
+            <div className="cds-chip-scroll flex flex-nowrap gap-1 overflow-x-auto mb-4 p-1 rounded-full border w-fit max-w-full" role="tablist" aria-label="Nhóm văn bản" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-badge-bg)' }}>
+                {DOC_GROUPS.map((g) => {
+                    const on = tab === g.key;
+                    const count = SORTED.filter((d) => d.group === g.key).length;
+                    return (
+                        <button key={g.key} type="button" role="tab" aria-selected={on} onClick={() => setTab(g.key)} className="shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold transition-all" style={on ? { background: 'linear-gradient(135deg, #ffd85a, #ffc219 45%, #f59e0b)', color: '#051440' } : { color: C.text }}>
+                            {g.label}
+                            <span className="text-[11.5px] min-w-[20px] h-[20px] px-1.5 rounded-full flex items-center justify-center" style={on ? { background: 'rgba(5,20,64,0.16)' } : { background: 'var(--cds-badge-bg)', color: 'var(--cds-badge-fg)' }}>{count}</span>
+                        </button>
+                    );
+                })}
+            </div>
+            <ul key={tab} role="tabpanel" className="rounded-xl border overflow-hidden" style={{ borderColor: 'var(--cds-chip-border)', background: 'var(--cds-card-bg)' }}>
                 {items.map((d, i) => {
                     const [from, to] = TYPE_TONE[d.type] || TYPE_TONE['Quyết định'];
                     return (
@@ -147,7 +161,8 @@ export default function ChuyenDoiSoDocsPage({ mode = 'dark' }) {
     const [size, setSize] = useState(10);
     const [q, setQ] = useState('');
     const [type, setType] = useState('all');
-    const [group, setGroup] = useState('all');
+    const [params] = useSearchParams();
+    const [group, setGroup] = useState(() => (DOC_GROUPS.some((g) => g.key === params.get('nhom')) ? params.get('nhom') : 'all'));
     useEffect(() => { document.title = 'Văn bản pháp luật về chuyển đổi số - Cổng Pháp luật quốc gia'; window.scrollTo(0, 0); }, []);
     useEffect(() => { setPage(1); }, [q, type, group, size]);
     const list = useMemo(() => {

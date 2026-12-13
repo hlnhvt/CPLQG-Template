@@ -159,13 +159,13 @@ export default function ChuyenDoiSoGuidePage({ mode = 'dark' }) {
             )}
         >
             {/* Nhóm cẩm nang */}
-            <div id="cds-hb-top" className="cds-chip-scroll flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0 scroll-mt-6" role="tablist" aria-label="Nhóm cẩm nang">
+            <div id="cds-hb-top" className="cds-chip-scroll flex flex-nowrap gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 scroll-mt-6" role="tablist" aria-label="Nhóm cẩm nang">
                 {HANDBOOK_GROUPS.map((g) => {
                     const on = g.key === groupKey;
                     const Icon = ICONS[g.icon] || BookOpen;
                     return (
                         <button key={g.key} type="button" role="tab" aria-selected={on} onClick={() => setParams({ nhom: g.key }, { replace: true })} className="shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-semibold border transition-all" style={on ? CHIP_ON : CHIP_OFF}>
-                            <Icon size={15} /> {g.label}
+                            <Icon size={15} /> {g.short}
                             <span className="text-[11.5px] min-w-[20px] h-[20px] px-1.5 rounded-full flex items-center justify-center" style={on ? { background: 'rgba(5,20,64,0.16)' } : { background: 'var(--cds-badge-bg)', color: 'var(--cds-badge-fg)' }}>{itemsOf(g.key).length}</span>
                         </button>
                     );

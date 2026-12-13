@@ -5,11 +5,11 @@
    ===================================================================== */
 
 export const HANDBOOK_GROUPS = [
-    { key: 'co-ban', label: 'Cẩm nang cơ bản', icon: 'BookOpen', tone: ['#c2410c', '#fbbf24'], desc: 'Khái niệm, sự cần thiết, chủ thể, thời điểm, nội dung, cách thức và chi phí của chuyển đổi số.' },
-    { key: 'nguoi-dan', label: 'Cẩm nang cho người dân', icon: 'Users', tone: ['#1d4ed8', '#0ea5e9'], desc: 'Xã hội số, lợi ích của chuyển đổi số và những điều mỗi người dân cần chuẩn bị.' },
-    { key: 'doanh-nghiep', label: 'Cẩm nang cho doanh nghiệp', icon: 'Briefcase', tone: ['#0f766e', '#2dd4bf'], desc: 'Thay đổi về tư duy kinh doanh, kênh phân phối, khách hàng và quản trị nội bộ.' },
-    { key: 'co-quan', label: 'Cẩm nang cho cơ quan nhà nước', icon: 'Building2', tone: ['#4338ca', '#a78bfa'], desc: 'Chính phủ số, chuyển đổi số trong hoạt động của cơ quan nhà nước và từng ngành, lĩnh vực.' },
-    { key: 'tong-ket', label: 'Tổng kết', icon: 'Flag', tone: ['#0b2a7a', '#3b82f6'], desc: 'Những điểm cốt lõi của chuyển đổi số.', minor: true },
+    { key: 'co-ban', label: 'Cẩm nang cơ bản', short: 'Cơ bản', icon: 'BookOpen', tone: ['#c2410c', '#fbbf24'], desc: 'Khái niệm, sự cần thiết, chủ thể, thời điểm, nội dung, cách thức và chi phí của chuyển đổi số.' },
+    { key: 'nguoi-dan', label: 'Cẩm nang cho người dân', short: 'Người dân', icon: 'Users', tone: ['#1d4ed8', '#0ea5e9'], desc: 'Xã hội số, lợi ích của chuyển đổi số và những điều mỗi người dân cần chuẩn bị.' },
+    { key: 'doanh-nghiep', label: 'Cẩm nang cho doanh nghiệp', short: 'Doanh nghiệp', icon: 'Briefcase', tone: ['#0f766e', '#2dd4bf'], desc: 'Thay đổi về tư duy kinh doanh, kênh phân phối, khách hàng và quản trị nội bộ.' },
+    { key: 'co-quan', label: 'Cẩm nang cho cơ quan nhà nước', short: 'Cơ quan nhà nước', icon: 'Building2', tone: ['#4338ca', '#a78bfa'], desc: 'Chính phủ số, chuyển đổi số trong hoạt động của cơ quan nhà nước và từng ngành, lĩnh vực.' },
+    { key: 'tong-ket', label: 'Tổng kết', short: 'Tổng kết', icon: 'Flag', tone: ['#0b2a7a', '#3b82f6'], desc: 'Những điểm cốt lõi của chuyển đổi số.', minor: true },
 ];
 
 // Mỗi mục: intro (giới thiệu), qa ([câu hỏi, trả lời]) hoặc body (nội dung dạng đoạn văn khi mục không có câu hỏi)
